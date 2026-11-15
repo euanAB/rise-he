@@ -1,0 +1,5 @@
+﻿CONTENT-VERIFIED local alternative (hash differs from chat upload b462053b…)
+File: ORIGINAL-LOCAL-SBD_Academy_Platform_Showcase.pdf
+Source: C:\Users\euanm\Downloads\SBD_Academy_Platform_Showcase.pdf
+Local SHA256: e8a82ea6d33e8cdcc145536459cd502d2857d7a1487136b5aa0f889d38c349e4
+Verification: pdfinfo Pages=25; title showcase.html; created 2026-10-28; page1 = "Platform Showcase / Pulse · Educator · Student · Teach / OCTOBER 2026 / SBD London"; last pages Teach Portal. Same subject as requested Pulse Platform Showcase 25-page PDF.

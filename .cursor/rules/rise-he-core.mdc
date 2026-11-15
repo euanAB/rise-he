@@ -1,0 +1,37 @@
+---
+description: RISE HE Portal - core project rules (always on)
+alwaysApply: true
+---
+
+# RISE HE Portal - follow these every time
+
+You are building the **RISE HE Portal**: a multi-tenant web portal for UK universities (graduate-outcomes analytics + targeted careers support). The primary user is the university's data analyst; Careers is a separate adviser workspace.
+
+## Sources of truth (in priority order)
+1. `docs/webportal-project.md` - FEATURES, DATA MODEL, LOGIC, PHASES, ACCEPTANCE CRITERIA. If it's not in here, don't invent it.
+2. `docs/design/portal-v2.html` - VISUAL DESIGN. Match layout, spacing, hierarchy, labels and screen structure screen by screen.
+3. `docs/pulse-ui-kit/` - COMPONENTS + DESIGN TOKENS (OKLCH tokens in `00-design/globals.css`, shadcn components in `02-components-ui`, admin patterns in `03-admin-patterns`, shell in `04-ready-to-use`). Use these components; never hand-roll a component the kit already has.
+4. `docs/design/archive/rise-he-portal-41-screens.html` - OLDER mockup. Only use it for screens/details missing from v2. If it conflicts with v2, **v2 wins**.
+5. `docs/refs/` - screenshots, branding, older specs, business models. Reference only.
+
+When the brief and the v2 HTML disagree: **brief wins on behaviour/logic, v2 wins on look and layout.** Note the conflict in `docs/DECISIONS.md`.
+
+## Non-negotiables
+- One codebase, multi-tenant, one subdomain per university. Tenant isolation at the database level. Never leak data across tenants.
+- RISE HE logo top-left, client university logo top-right.
+- Main tabs: Dashboard, Profiles, Campaigns, Careers, Settings, Billing (see brief for sub-pages).
+- White workspace, navy accents, right-docked AI panel (Klaviyo Composer style).
+- Look real and polished - not generic "AI template" blocks.
+- Use only Pulse tokens for colour, radius, shadow and type. No new hex colours.
+- Do NOT copy the mockup inconsistencies listed in section 9 of the brief.
+- GDPR: personal data minimised, audit log on every change, 90-day lock is mandatory (not a toggle).
+- All demo/seed data must be synthetic and labelled as example data.
+- Pricing and anything tagged "assumption" or "open" in the brief must not be hard-coded as fact.
+
+## How to work
+- Build one phase at a time from section 10 of the brief. Don't start the next phase until the current phase's acceptance criteria pass.
+- Before coding a screen, re-read its section in the brief AND open the matching screen in `portal-v2.html`.
+- If something is unclear or missing, STOP and add it to `docs/OPEN-QUESTIONS.md` - don't guess.
+- Log every design/logic decision in `docs/DECISIONS.md` (date, decision, why, source).
+- When a requirement changes, update `docs/webportal-project.md` first, then the code.
+- At the end of each task, list which brief sections and v2 screens you implemented and anything left undone.

@@ -1,0 +1,1 @@
+﻿pulse.zip (10,174,891 bytes) on Desktop is a full Next.js/shadcn Pulse app archive (app/, components/ui/, etc.), not the curated pulse-ui-kit the user pointed at ("look in here" / "use this"). Not copied into REFS to avoid unrelated full-project dump. Path left on Desktop: C:\Users\euanm\OneDrive\Desktop\pulse.zip

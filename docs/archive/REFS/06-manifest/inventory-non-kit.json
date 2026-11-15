@@ -1,0 +1,188 @@
+﻿[
+    {
+        "Rel":  "02-pulse-ui-kit\\NOTE-pulse-zip-not-copied.txt",
+        "Bytes":  320,
+        "SHA256":  "7e676bf84a87cd582928235f87e421763e8141e3309c1d1c51a681a84cd7e9f2",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "02-pulse-ui-kit\\pulse-ui-kit.zip",
+        "Bytes":  99604,
+        "SHA256":  "cfea6dbd787f01deb7ecdfaeb77c2c82ea48f47d215e310684dc306afdcd7e2e",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\BNU-HE-Question-Set.pdf",
+        "Bytes":  839893,
+        "SHA256":  "129f32a045e1352040ceb51aff601aab2d2d0edbb573fc9ea03281976f75ff44",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\project-pack-docs\\01-project-business-plan.md",
+        "Bytes":  5371,
+        "SHA256":  "f544442d9cf0e3a12e1b59bb684d31cba5b627f0a1ae2db26d845b2eb112b9d2",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\project-pack-docs\\02-launch-sales-plan.md",
+        "Bytes":  32351,
+        "SHA256":  "369e9b7e41b10dc0f95c84a8861386a96eb81628582d0c52463b9f302850b900",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\project-pack-docs\\03-hosting-technical-plan.md",
+        "Bytes":  7579,
+        "SHA256":  "8e61bac265649f4be6080b572509c83f4621054d8f7b93c3b3ec5a45dd5b2a8d",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\project-pack-docs\\04-sprint-delivery-plan.md",
+        "Bytes":  7675,
+        "SHA256":  "1d024742d0384e5e85eef3ad70c872903edfb6bd678be878e77e9c05f2f83302",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\project-pack-docs\\05-methodology-survey-governance.md",
+        "Bytes":  6517,
+        "SHA256":  "7943a2d25f5e81fc902b8f301ba5a45cb2938a2f146468f58805fa1ac04d8f41",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\RISE-Graduates-HE-Stakeholder-overview.pdf",
+        "Bytes":  234398,
+        "SHA256":  "a3cebc23ce9495838bff224480b827098ceea3bcfc927a733eae04ce4c2ebabb",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\RISE-Graduates-HE-Stakeholder-overview-small.pdf",
+        "Bytes":  41026,
+        "SHA256":  "967cb7294086f3d03d450d86c29e3e137a1416b9bb34dce557d2837f0978a78d",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\RISE-Graduates-HE-Stakeholder-overview-v2.pdf",
+        "Bytes":  234847,
+        "SHA256":  "d79153015f07ae52508ff3108fd348ee62c87f0185f5eb64cb46c3b679a99677",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\RISE-HE-Cursor-Build-Specification.md",
+        "Bytes":  86338,
+        "SHA256":  "349c7d7fbf39362aae419dfc870fcd0ff99a994c5dfa940907e3685d75c0b596",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\RISE-HE-Cursor-Build-Specification-alt-hash.md",
+        "Bytes":  93963,
+        "SHA256":  "dec2874e3fc78570d8d04df4cd40637f9895be0efcee89a96f198f61cfd2075a",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\rise-he-cursor-build-spec-workspace.md",
+        "Bytes":  93963,
+        "SHA256":  "dec2874e3fc78570d8d04df4cd40637f9895be0efcee89a96f198f61cfd2075a",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\RISE-HE-Internal-Onboarding-Notes-NOT-FOR-SIGNATURE.docx",
+        "Bytes":  41036,
+        "SHA256":  "5d574427afbb40e83bb44d13b2728fdc52c81adce563d74ea299583083ef54ec",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\RISE-HE-Internal-Onboarding-Notes-NOT-FOR-SIGNATURE.pdf",
+        "Bytes":  65554,
+        "SHA256":  "f62fb910fbc96824d3038780793909ef45c1d021376bf97fd05f6eb18bbf40aa",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\RISE-HE-University-Admin-FINAL-Specification-2026-11-09.md",
+        "Bytes":  26938,
+        "SHA256":  "6a0b444f73a143a28a42910be5e89f958939b6552ba34e1bab36956d57645c60",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\RISE-HE-University-Service-Agreement-DRAFT-TEMPLATE.docx",
+        "Bytes":  70815,
+        "SHA256":  "e2d280584fd2444910b170c94a712b7963bd7ec90f3711b5f3edc21769aea1f9",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\RISE-HE-University-Service-Agreement-DRAFT-TEMPLATE.pdf",
+        "Bytes":  360298,
+        "SHA256":  "b8d7044d488cffd323904d6de75deb83b9dd015cea5ca5b650b19864e58d3617",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "03-docs-specs\\RISE-Portal-sidebar-guide.pdf",
+        "Bytes":  234617,
+        "SHA256":  "a74cabbf9465782202c2fc0a637985c3ff2a050e8255fff3938ecc660772e4ed",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "04-branding-assets\\bnu-logo.svg",
+        "Bytes":  5666,
+        "SHA256":  "adca14bac81e9dc527258c020ce2ffd47a2cf7af8f403a52f4593fb421fd9933",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "04-branding-assets\\logo-small.png",
+        "Bytes":  5746,
+        "SHA256":  "f827335e1ab4828cab2b523ea261ff3a83766c0a881f6028337a536abf02e845",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "04-branding-assets\\rise-he-header.png",
+        "Bytes":  3078,
+        "SHA256":  "2f811bc898ebab76b340123668fc2e3eefb2acffb5d48713cbf93720be365def",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "04-branding-assets\\rise-he-logo.png",
+        "Bytes":  196096,
+        "SHA256":  "4958a95b264af3ed971c0de411db367be5b823870c566e8661fe024c1cc12cc1",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "04-branding-assets\\rise-he-portal-preview.webp",
+        "Bytes":  120546,
+        "SHA256":  "7b47d1be05feca491e885148aaa71a576b2bdc2e767a292147165a749c29176b",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "05-other-user-refs\\3269f456-attachment.png",
+        "Bytes":  155436,
+        "SHA256":  "3269f456d4c5f6641ecbddde5ba34ddeb0295ccd262904cd6ae81ea64cbc1c92",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "05-other-user-refs\\4958a95b-attachment.png",
+        "Bytes":  196096,
+        "SHA256":  "4958a95b264af3ed971c0de411db367be5b823870c566e8661fe024c1cc12cc1",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "05-other-user-refs\\7b47d1be-portal-preview.webp",
+        "Bytes":  120546,
+        "SHA256":  "7b47d1be05feca491e885148aaa71a576b2bdc2e767a292147165a749c29176b",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "05-other-user-refs\\9d54f6ae-attachment.jpg",
+        "Bytes":  190800,
+        "SHA256":  "9d54f6ae426e52d26fdac45b5b5e0c124850f472c93e9a4a8b35a634971beaed",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "05-other-user-refs\\Rise-client-income-vs-outgoings-model.xlsx",
+        "Bytes":  30311,
+        "SHA256":  "05c043932ca005b69dae9188b650b16af3348b6f23855dd9139e96f7e6d61687",
+        "SourceNote":  ""
+    },
+    {
+        "Rel":  "06-manifest\\box-stage-sha256.txt",
+        "Bytes":  3372,
+        "SHA256":  "828e6eec7da707361572a908cf06c007592a6096614ba3476733c735816a88e1",
+        "SourceNote":  ""
+    }
+]

@@ -1,0 +1,12 @@
+﻿CONTENT-MATCH STATUS (hashes differ from chat upload; local Screenshots used)
+FOUND by visual content: 5/8
+  01 Pulse SBD Academy Dashboard (Hi Euan, Needs attention / finance) — LOCAL from Screenshot 2026-11-08 002800.png
+  02 Klaviyo Profiles Total 2337 / Active 2042 / Suppressed 288 — LOCAL from Screenshot 2026-11-09 012025.png
+  03 Flow Abandoned Checkout Reminder - Standard — LOCAL from Screenshot 2026-11-09 012100.png
+  04 Profile Elana Dodd Details (consent + custom properties + timeline) — LOCAL from Screenshot 2026-11-09 012117.png
+  08 Klaviyo Home "How can I help you grow today, Euan?" — LOCAL from Screenshot 2026-11-08 001043.png (revenue strip £3265.81 not visible in this crop)
+STILL MISSING by content in scoped Screenshots/Downloads:
+  05 Elena metrics (14 Active on Site, 2 email, 2 text, £572.9 CLV, nail products)
+  06 Elena Messages (3-row messages table + right timeline)
+  07 Klaviyo Billing (profile 81%, email 7%, Nov 3–Dec 3 2026)
+NOTE: Filenames Elana (as in UI) not Elena. These are content-verified alternatives, NOT byte-identical to chat attachment hashes.

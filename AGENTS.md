@@ -1,0 +1,15 @@
+# AGENTS.md - RISE HE Portal
+
+**What this is:** RISE HE Portal, a multi-tenant SaaS portal for UK universities. It gives institutional data analysts graduate-outcomes analytics (TEF post-study indicators: progression, use of skills, earnings; Jisc Graduate Outcomes timing buffers; RAG risk per graduate) and gives careers teams a CRM-style workspace to contact and support graduates (email, phone, WhatsApp campaigns). One codebase, one subdomain per university.
+
+**Read before doing anything:**
+1. `.cursor/rules/rise-he-core.mdc` - the rules.
+2. `docs/webportal-project.md` - the full build brief (features, data model, logic, phases, acceptance criteria).
+3. `docs/design/portal-v2.html` - the visual source of truth. Open it in a browser.
+4. `docs/pulse-ui-kit/README.md` - the component and token kit to build with.
+
+**Priority when sources conflict:** brief for behaviour and logic; `portal-v2.html` for look and layout; the archive mockup only fills gaps.
+
+**Working loop:** pick the next phase in brief section 10, then build it, check it against the acceptance criteria, compare it with v2 screens, log decisions in `docs/DECISIONS.md` and log unknowns in `docs/OPEN-QUESTIONS.md`.
+
+**Milestones:** demo-ready 15 Jan 2027, demos from 18 Jan 2027, first two universities live and ready to message students by 28 Feb 2027.
