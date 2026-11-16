@@ -76,7 +76,7 @@ export function GoalsScreen() {
         </Panel>
         <Banner>
           <strong>Two lights for every graduate.</strong>{" "}
-          <span className="text-muted-foreground">The TEF light is the early RISE proxy for student outcomes. The Uni light measures answers against the objectives above. They sit side by side and are never merged. Neither is an official TEF grade.</span>
+          <span className="text-muted-foreground">The TEF light is the early RISE proxy for student outcomes. The League table light measures answers against the objectives above. They sit side by side and are never merged. Neither is an official TEF grade.</span>
         </Banner>
         <p className="text-sm">
           <Link href="/traffic-lights" className="text-primary hover:underline">Open traffic lights</Link>

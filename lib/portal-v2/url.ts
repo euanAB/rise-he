@@ -8,6 +8,9 @@ export type DemoSnap = {
   ibk?: string
   acctTab?: string
   search?: string
+  listId?: string | null
+  listPage?: string | null
+  estate?: string | null
 }
 
 const ANALYTICS: Record<string, string> = {
@@ -18,8 +21,7 @@ const ANALYTICS: Record<string, string> = {
   custom: "custom",
 }
 const STUDENTS: Record<string, string> = {
-  profiles: "",
-  cohorts: "cohorts",
+  lists: "",
   upload: "upload",
   linking: "linking",
   live: "live",
@@ -105,10 +107,18 @@ export function urlFor(snap: DemoSnap) {
     const tab = snap.tabs.analytics || "dash"
     if (tab === "metrics" && snap.metric) return `/analytics/metrics/${snap.metric}`
     const part = slug(ANALYTICS, tab, "dash")
-    return part ? `/analytics/${part}` : "/analytics"
+    const path = part ? `/analytics/${part}` : "/analytics"
+    const estate = tab === "dash" ? snap.estate : ""
+    return estate ? `${path}?state=${encodeURIComponent(estate)}` : path
   }
+  if (route === "profiles") return snap.search ? `/profiles?q=${encodeURIComponent(snap.search)}` : "/profiles"
   if (route === "students") {
-    const part = slug(STUDENTS, snap.tabs.students, "profiles")
+    const tab = snap.tabs.students || "lists"
+    if (snap.listId && (tab === "lists" || tab === "profiles" || tab === "cohorts")) {
+      return snap.listPage === "settings" ? `/students/lists/${snap.listId}/settings` : `/students/lists/${snap.listId}`
+    }
+    if (tab === "lists" || tab === "profiles" || tab === "cohorts" || tab === "all") return "/students"
+    const part = slug(STUDENTS, tab, "lists")
     return part ? `/students/${part}` : "/students"
   }
   if (route === "traffic-lights") return "/traffic-lights"
@@ -158,6 +168,9 @@ export type DemoNav = {
   ibk?: string
   acct?: string
   q?: string
+  listId?: string | null
+  listPage?: string | null
+  estate?: string | null
 }
 
 export function decodePath(pathname: string, search = ""): DemoNav {
@@ -169,9 +182,14 @@ export function decodePath(pathname: string, search = ""): DemoNav {
   const [head, a, b, c] = parts
   if (head === "analytics") {
     const tab = FROM_ANALYTICS[a || ""] || "dash"
-    return { route: "analytics", tabs: { analytics: tab }, metric: tab === "metrics" ? b || null : null, campaign }
+    return { route: "analytics", tabs: { analytics: tab }, metric: tab === "metrics" ? b || null : null, campaign, estate: params.get("state") }
   }
-  if (head === "students") return { route: "students", tabs: { students: FROM_STUDENTS[a || ""] || "profiles" }, q }
+  if (head === "profiles") return { route: "profiles", q }
+  if (head === "students" && a === "cohorts") return { route: "students", tabs: { students: "lists" }, q }
+  if (head === "students" && a === "lists" && b) {
+    return { route: "students", tabs: { students: "lists" }, listId: b, listPage: c === "settings" ? "settings" : "members", q }
+  }
+  if (head === "students") return { route: "students", tabs: { students: FROM_STUDENTS[a || ""] || "lists" }, q }
   if (head === "traffic-lights") return { route: "traffic-lights" }
   if (head === "goals") return { route: "goals" }
   if (head === "graduates" && a) return { route: "graduate", grad: a, tabs: { grad: FROM_GRADUATE[b || ""] || "details" } }

@@ -19,6 +19,7 @@ export type NavChild = {
   slug: string
   label: string
   description: string
+  href?: string
 }
 
 export type NavItem = {
@@ -59,11 +60,11 @@ export const PORTAL_NAV: NavItem[] = [
     label: "Students",
     icon: "students",
     group: "Insight",
-    description: "Graduates in this tenant.",
+    description: "Lists a campaign can send to, and every stored graduate.",
     children: [
-      { slug: "", label: "Profiles", description: "Every graduate, with their signals and timing. The table arrives in a later phase." },
-      { slug: "cohorts", label: "Cohorts & lists", description: "Cohorts and the lists a campaign can use." },
-      { slug: "upload", label: "Upload", description: "File import. A dry run writes nothing. The wizard arrives in a later phase." },
+      { slug: "", label: "Lists", description: "Lists a campaign can send to. Each list has its own allowance on the example plan." },
+      { slug: "all", href: "/profiles", label: "All students", description: "Every stored graduate. Storage is not the send cap." },
+      { slug: "upload", label: "Upload", description: "Upload a file, name the list, then set the Jisc window and the last date of allowed contact." },
       { slug: "linking", label: "Student linking", description: "Possible duplicates, reviewed by a person. Names are never merged on their own." },
       { slug: "live", label: "Live connection", description: "A live link to the student records system is not agreed yet. Use a file until it is." },
     ],
@@ -144,7 +145,7 @@ export const PORTAL_NAV: NavItem[] = [
     children: [
       { slug: "institution", label: "Institution", description: "The university name, UKPRN and timezone." },
       { slug: "users", label: "Users & roles", description: "Who can sign in, and the 90-day lock. The lock cannot be switched off." },
-      { slug: "cohorts", label: "Cohorts & timing", description: "The Jisc window and the outreach buffer. Dates are calculated, not typed in as a result." },
+      { slug: "cohorts", label: "Cohorts & timing", description: "A rollup of each list's Jisc window. Edit the dates on the list." },
       { slug: "branding", label: "Branding & domain", description: "Logo, survey domain and the hosted-page look." },
       { slug: "security", label: "Security & SSO", description: "Single sign-on and sign-in rules." },
       { slug: "data", label: "Data & GDPR", description: "Consent, retention and subject-access requests." },
@@ -202,6 +203,7 @@ export const ACCOUNT_SECTIONS: NavChild[] = [
 ]
 
 export function childHref(item: NavItem, child: NavChild) {
+  if (child.href) return child.href
   return child.slug ? `${item.href}/${child.slug}` : item.href
 }
 
@@ -264,7 +266,7 @@ export function portalPaths() {
   for (const tab of REPORT_TABS) paths.push(reportHref(campaignId, tab.slug))
   for (const tab of GRADUATE_TABS) paths.push(graduateHref(graduateId, tab.slug))
   for (const section of ACCOUNT_SECTIONS) paths.push(accountHref(section.slug))
-  paths.push("/careers/phone/joel", "/inbox/amara")
+  paths.push("/careers/phone/joel", "/inbox/amara", "/students/lists/l1", "/students/lists/l1/settings")
   return [...new Set(paths)]
 }
 

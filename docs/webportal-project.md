@@ -166,7 +166,7 @@ Everything in this section is a **[REC]** unless it is tagged otherwise. The 8 N
 | Object storage | S3-compatible private buckets, tenant-prefixed, signed URLs | Logos, imports, attachments |
 | Auth | Email + password + MFA for local users, plus **SAML 2.0 / OIDC SSO per tenant (required)**. Use a library or service that supports per-tenant SAML (e.g. a SAML/OIDC broker) [REC] | [SPEC-8NOV §2] |
 | AI | LLM gateway adapter with **tool-level RBAC**, parameterised analytics queries (no free-form SQL), PII minimisation and no training on tenant data [REC] | [SPEC-8NOV App. A §8] |
-| Messaging | Provider adapters: **WhatsApp** (Twilio researched and recommended, **not selected or purchased**), **transactional email** (provider TBD) and **phone** (manual logging; telephony integration OPEN). **No SMS** channel [ADMIN-9NOV §5.9] | |
+| Messaging | **WhatsApp via Twilio** (adapter chosen 16 Nov 2026, **not purchased**; demo and sandbox stay on the simulation sink). Transactional email (provider TBD) and **phone** (manual logging; telephony integration OPEN). SMS only when the tenant switches it on, default off | |
 | DNS | **Cloudflare API** for platform subdomains [REQ-MEM 8 Nov] | §6.5 |
 | Hosting | One shared app with wildcard subdomain plus custom-domain support and managed TLS. The candidate platform is OPEN: a managed platform (e.g. Vercel / Render / Cloudflare) **or** self-managed Plesk/VPS **only if** the tech owner can operate it [project-pack hosting plan]. Data residency must be checked per university contract (UK-only is not a universal UK GDPR requirement) | |
 | Monitoring | Error tracking, uptime, structured logs **without PII**, alerting | |
@@ -313,7 +313,8 @@ erDiagram
 | **Graduate: required client-file fields** [Call with Mo, 15 Nov 2026 (recording)] | Every client import must supply, and `Graduate` must store: `hesa_sid` (**HESA SID/HUSID**, unique per tenant when present); `student_id` (institution student ID, unique per tenant, the primary match key); `given_name` (**First name**); `family_name` (**Last name**); `phone_e164` (**Phone number**); `student_population` (**Taught or registered student?** enum `taught`/`registered`); `email`; `course_mode` (**Course Mode**, enum `FT`/`PT`); `course_level_detailed` (**Course Level**: detailed level, e.g. `first_degree`, preferred) **and** `course_level_band` (`UG`/`PG`, derived from the detailed level or supplied directly when only UG/PG is known); `domicile` (code + label, e.g. UK/EU/non-EU or the HESA domicile code the client holds; the code list is [OPEN]); `course_name` (**Course Name**, the university's internal course); `cah2_code` (**CAH2 subject**, supplied if available, otherwise resolved from `CourseCah2Mapping`) | The Subject tab (§4.2A.2) cannot place a graduate without a CAH2 code. Graduates with no CAH2 code are listed as **"Unmapped subject"** and excluded from subject rows until mapped |
 | **Cah2Subject** (reference, global) [Call with Mo, 15 Nov 2026 (recording)] | `code` (e.g. CAH11-01), `label` (e.g. "Computing"), `cah1_code`, `version` | Loaded from the published HESA CAH list. Global, read-only; not tenant data |
 | **CourseCah2Mapping** (per tenant) [Call with Mo, 15 Nov 2026 (recording)] | `tenant_id`, `course_name` (normalised), `course_code` (optional internal code), `cah2_code`, `source` (`client_file`/`manual`/`suggested`), `confirmed_by`, `confirmed_at`, `version` | Universities map internal courses to CAH2 sector subjects. One course maps to exactly one CAH2 code per mapping version. A suggested mapping never takes effect until a person confirms it |
-| **ListMembership** | `graduate_id`, `list_name` | Mockup "List memberships: 2026 cohort · Main survey wave · Careers support" |
+| **List** [Chat, 16 Nov 2026] | `name`, `kind` (`cohort`/`manual`), `jisc_window_opens` (date, the list's W), `jisc_source` (text), `verification_state` (`unverified`/`verified`), `last_contact_on` (date; do not contact this list after), `created_at` | A list is what a campaign can send to. Each list has its own allowance from the plan. Dates are edited on the list's settings page |
+| **ListMembership** | `graduate_id`, `list_id` | A graduate may be on more than one list and counts once toward each list. The mockup line "2026 cohort · Main survey wave · Careers support" is these memberships |
 | **ConsentRecord / Suppression** | `graduate_id`, `channel` (`email`/`whatsapp`/`phone`/`all`), `purpose`, `lawful_basis`, `status` (`granted`/`withdrawn`/`suppressed`), `source` (import/hosted page/staff/inbound STOP), `captured_at`, `evidence` | Channel preference ≠ consent [MOCK set-gdpr] |
 | **BufferStatus** (derived, stored for querying) | `graduate_id`, `campaign_id`, `W`, `I`, `campaign_start`, `campaign_end`, `runway_days`, `status` (`needs_verification`/`on_track`/`at_risk`/`overdue`/`completed`), `reason`, `timing_policy_version`, `computed_at` | §5.3 |
 
@@ -327,7 +328,7 @@ erDiagram
 | **SurveyVersion** | `survey_id`, `version`, `status` (`draft`/`published`/`retired`), `published_at`, `published_by`, `he_specialist_reviewed bool`, `review_note` | Publishing never rewrites historical answers |
 | **QuestionVersion** | `key` (e.g. `activity`, `empType`, `salary`, `useSkills`, `fitPlans`, `life`), `type` (`choice`/`text`/`scale`/`likert`), `text`, `dynamic_text_rule` (e.g. `activityNoun`), `options[]` (`value`, `label`), `metric_tags[]` (e.g. `progression_input`, `skills_use`, `future_fit`, `earnings_band`) | Seeded from Appendix S |
 | **BranchRule** | `from_question_key`, `condition` (JSON: equals / in / ≥), `to_question_key`, `order` | Plain-language rendering: "If answer is X, then ask Y" |
-| **Campaign** | `name`, `cohort_id`, `kind` (`main_wave`/`continuation`/`phone_followup`/`pilot`/`warm_up`/`baseline`/`follow_up`), `channel_strategy` (`hosted_page`/`hosted_page+whatsapp`/`whatsapp`/`careers_phone`/`email+whatsapp`/`email`), `status` (`draft`/`in_review`/`approved`/`live`/`paused`/`closed`/`archived`), `starts_on`, `ends_on`, `completion_target int`, `budget_allowance`, `current_version_id` | Mockup statuses: Live / Draft / Closed |
+| **Campaign** | `name`, `cohort_id`, `list_ids[]`, `kind` (`main_wave`/`continuation`/`phone_followup`/`pilot`/`warm_up`/`baseline`/`follow_up`), `channel_strategy` (`hosted_page`/`hosted_page+whatsapp`/`whatsapp`/`careers_phone`/`email+whatsapp`/`email`), `status` (`draft`/`in_review`/`approved`/`live`/`paused`/`closed`/`archived`), `starts_on`, `ends_on`, `completion_target int`, `budget_allowance`, `current_version_id` | Mockup statuses: Live / Draft / Closed. Audience is the unique graduates across `list_ids`. That count cannot pass `Plan.list_allowance` |
 | **CampaignVersion** | `campaign_id`, `version`, `survey_version_id`, `flow_graph` jsonb (nodes/edges, see §4.8), `audience_filter` jsonb, `templates` (email/WhatsApp ids), `reminder_policy` (cooldown, cap, quiet hours), `routing_policy` (§5.6), `approved_by`, `approved_at` | An approved live version is immutable |
 | **CampaignMember** | `campaign_id`, `graduate_id`, `engagement_state` (see §5.5), `invited_at`, `first_click_at`, `started_at`, `completed_at`, `excluded_reason` | |
 | **SurveyState** | unique (`tenant`, `graduate`, `campaign`, `survey_version`); `position_question_key`, `next_question_key`, `answered_count`, `applicable_count`, `progress_pct`, `last_channel`, `status` (`not_started`/`partial`/`complete`/`opted_out`/`cancelled`), `last_inbound_whatsapp_at`, `wa_window_expires_at` | One shared state across web, WhatsApp and phone [SPEC-8NOV §3.5] |
@@ -379,7 +380,7 @@ erDiagram
 
 | Entity | Key fields |
 |---|---|
-| **Plan** | `name` (mockup "Graduate Outcomes · Standard"), `annual_price_ex_vat`, `profile_allowance`, `whatsapp_message_allowance`, `services[]` (e.g. early survey, individual performance intelligence, official outcomes analysis; see §5.12) |
+| **Plan** | `name` (mockup "Graduate Outcomes · Standard"), `annual_price_ex_vat`, `profile_allowance`, `list_allowance` (graduates allowed **on each list**, and the same cap on one campaign's unique audience; example 2,500, not a signed price), `whatsapp_message_allowance`, `services[]` (e.g. early survey, individual performance intelligence, official outcomes analysis; see §5.12) | Stored graduate records are not capped by `list_allowance`. A tenant may hold many records (the worked example is 10,000 across five lists of 2,000) while each list stays within `list_allowance` |
 | **Subscription** | `plan_id`, `cycle_start`, `cycle_end` (mockup 1 Sep 2026 – 31 Aug 2027), `payment_method` (`invoice_po`/`card`), `po_number`, `status`, `contract_ref` |
 | **UsageCounter** | `subscription_id`, `metric` (`profiles`/`whatsapp_messages`/`completions`), `used`, `allowance`, `as_of` |
 | **Invoice** | `number` (e.g. INV-2026-0091), `issued_on`, `description`, `amount_net`, `vat`, `currency`, `status` (`draft`/`issued`/`due`/`paid`/`void`), `due_on`, `provider_ref`, `pdf_asset_id` |
@@ -449,29 +450,21 @@ Layout from the mockup [MOCK]. Desktop grid: **left rail 180 px | main (fluid, c
 **Left rail (sidebar):**
 - **Brand block** at top: small RISE HE logo (32 px rounded square) + "RISE HE Portal" + tenant display name (mockup "Northbridge Institute").
 - **Global search** sits under the brand block and above Home. The field says Search. `Ctrl+K` or `/` focuses it. An empty field lists create actions and recent queries. Typing searches the catalogue. Choosing a result only opens the screen. [Euan, 15 Nov 2026]
-- The menu has three desktop states. **Rail** (default, 60px) shows icons. **Preview** floats the 200px menu over the page on hover and does not move the page. **Open** pins it and pushes the page. The pinned width can be dragged from 200 to 400px. There is no Insight or Action label. The Ask RISE prompt card sits above Notifications when the menu is previewed or pinned, and is hidden on the icon rail. The card and the search field grow and shrink on the same 420ms curve as the menu. Notifications and Support stay in the footer. [Euan, 16 Nov 2026]
+- The menu has three desktop states. **Rail** (default, 60px) shows icons. **Preview** opens the full menu on hover and pushes the page aside, so the menu never covers the content. **Open** pins that same width. The pinned width can be dragged from 200 to 400px. There is no Insight or Action label. The Ask RISE prompt card sits above Notifications when the menu is previewed or pinned, and is hidden on the icon rail. The card and the search field grow and shrink on the same 420ms curve as the menu. Notifications and Support stay in the footer. [Euan, 16 Nov 2026]
 - **Nav items** with lucide-style icons: Dashboard, Reports, Profiles, Traffic lights, Campaigns, Careers | separator | Settings, Billing.
   - Active item uses `bg-sidebar-accent`; hover uses a tint; focus-visible shows a 2 px ring.
   - Items the user's role cannot access are **hidden**, e.g. Billing role sees only Billing; Careers sees Dashboard, Profiles (scoped), Traffic lights (scoped) and Careers.
 - **Footer**: avatar initials (e.g. "RP"), name ("Dr R. Patel") and role ("University admin").
   - Clicking opens a user menu [DESIGN-ADD]: Profile, MFA, Notification preferences, Switch institution (if the user has multiple memberships), Sign out. Support stays a sidebar item only. The account menu does not repeat it as "Help and support".
 
-**Top bar (sticky, blurred background, min-height ~52–56 px).** Left-to-right order, exactly as in the mockup:
-1. **RISE HE logo, far left** (`logo-rise`, ~40 px high) [REQ-CHAT 9 Nov; REQ-MEM 9 Nov].
-2. **Global search** has moved to the left rail, above Home. It is not in this bar. [Euan, 15 Nov 2026]
-3. **Account label**: "{Tenant} · {Role}" (navy, semibold).
-4. **Environment/demo note**, pushed right (`margin-left:auto`). Mockup text: "Static design demo · synthetic data · nothing is sent or saved". Production: show it only for **Demo** and **Sandbox** tenants ("Sandbox · simulated sends only"); hide it in production [DESIGN-ADD].
-5. **Client university logo, far right** (`logo-bnu`, ~36 px high). The demo uses the official **Buckinghamshire New University** logo (bucks.ac.uk). Production uses the tenant logo from Settings → Branding.
-   - History: Euan first said "top left is the uni logo … top right is the rise HE logo", then corrected it: "in fact other way around". The final rule is **RISE HE top-left, university top-right** [REQ-CHAT 9 Nov].
-6. Notifications bell and help menu sit just left of the university logo [DESIGN-ADD/OPEN].
+**Top bar (sticky, 64px).** Left to right: the page title, then that page's actions, then Tours, Ask RISE and the university logo. Nested screens put a back control in front of the title. When a page has an as-of time, it sits on the same line as the title, not on a line of its own. The RISE wordmark is in the sidebar. The university logo stays at the far right of this bar. [Euan, 16 Nov 2026]
+- **Global search** is in the left rail, above Home. It is not in this bar. [Euan, 15 Nov 2026]
+- **Client university logo, far right** (`logo-bnu`, ~36 px high). The demo uses the official **Buckinghamshire New University** logo (bucks.ac.uk). Production uses the tenant logo from Settings → Branding. The RISE wordmark is the left brand; the university logo is the right brand [REQ-CHAT 9 Nov].
+- **Environment/demo note.** Production shows it only for **Demo** and **Sandbox** tenants ("Sandbox · simulated sends only") and hides it otherwise [DESIGN-ADD].
 
 **Right dock: "RISE HE Assistant"** (§4.17). Present on every page with page-specific context and suggested prompts.
 
-**Page header pattern** (`phead`, from Pulse `page-header.tsx`):
-- eyebrow (uppercase, e.g. "INSTITUTION ADMIN · REPORTS")
-- H1 title (24 px/600)
-- subtitle (muted, max 640 px)
-- right-aligned action buttons (secondary + one primary navy)
+**Page header pattern.** The title (about 20px/600) and the page actions live in the top bar. There is no eyebrow, no second title band, and no purpose sentence under the title. The page content starts under the bar. The graduate record still has its tool rows (lights, phone, channel buttons) under the bar; the person's name is the top-bar title. [Euan, 16 Nov 2026]
 
 **Global states (apply to every data view):**
 - **Loading:** skeletons for cards, tables and charts (Pulse `skeleton.tsx`). Never show a spinner-only blank page.
@@ -676,16 +669,38 @@ Sub-label rule: **always show numerator ÷ denominator under each rate.**
 - cost per completion for this campaign (if the role permits, §5.11)
 - drill-down from each funnel stage to the graduate list
 
-### 4.5 Profiles (`#profiles`)
+### 4.5 Profiles (`/profiles`) and Students lists (`/students`)
+
+`/profiles` is every graduate stored for the university. Storage is not the send cap. `/students` is the list library. The two URLs are not aliases. `/students/cohorts` redirects to `/students`.
+
+#### 4.5.1 Students lists (`/students`) [Chat, 16 Nov 2026]
+
+**Header:** H1 "Students". A Cards | List toggle. Primary action **Upload a list**.
+
+Above the lists: how many lists, how many graduates are stored, the example allowance, how many lists still need a verified Jisc window, and how many lists a campaign already uses. Search by name or rule. Filter by type (Cohort or List) and by window (Verified or Needs verification). No tags and no favourites.
+
+Each card or row: name, rule, kind, members / `list_allowance` with a bar, places left, answered, need support, suppressed, Jisc window, last allowed contact date, created date, and the campaigns that use it. Opening a list does not send. Settings stays a separate control.
+
+- `/students/lists/[id]` shows usage (n of the allowance, places left) and the graduates on that list. A row opens the graduate record.
+- `/students/lists/[id]/settings` edits the list name, Jisc window open date, source note, verified state, and last allowed contact date. Save is audited. It does not change a live campaign; that still needs a schedule revision (§4.13.3).
+- Settings → Cohorts & timing is a rollup of these dates and links to the list settings page. Dates are edited in one place.
+
+**Upload order:** file, then list name, then Jisc window and last allowed contact date. Confirm is refused when the file has more rows than `list_allowance`. The demo uses an example file and adds the list in memory.
+
+Worked example, not seed data and not a price: five lists, about 2,000 graduates each, 10,000 records stored, 2,500 allowed per list. The demo shows the synthetic pool's real membership against the example allowance, so the card count matches the table.
+
+#### 4.5.2 All students (`/profiles`)
 
 **Header:**
-- eyebrow "INSTITUTION ADMIN · PROFILES"
-- H1 "Profiles"
-- subtitle "Every graduate in your {cohort} cohort, with their answers, signals and support history."
+- H1 "All students"
+- The page says storage is not the send cap, and names the example list allowance.
+- Each row shows which lists that graduate is on.
 
 **Actions:**
 - **"Export filtered CSV"** (secondary): exports exactly the current filter set; audited; data/admin roles only; PII columns need confirmation.
-- **"Upload graduate data"** (primary): opens the Import wizard (§4.6.1).
+- **"Upload a list"** (primary): opens the list upload on `/students/upload` (§4.5.1).
+
+The filter bar, table columns, bulk select and empty states below still apply to this directory. The import wizard (§4.6.1) is the file step of Upload a list.
 
 **Count strip (5 tiles):** Total profiles · Active in campaigns · Completed · Need support · **Do-not-contact**.
 - Mockup values: 1,000 / 840 / 1,000 / 184 / 12. The demo numbers are inconsistent ("Completed 1,000" = total), so **do not copy them**.
@@ -791,20 +806,20 @@ A dedupe review queue lists candidate matches (same student ID / same email / fu
 - **League-table lens**
 - **Red & Amber only**
 
-Note under the chips: "Overall signal can be switched off in Settings". When Settings → Security → "Show overall traffic light" is **off**, hide the Overall chip and column everywhere [REQ-CHAT "toggleable on/off"; MOCK].
+Note under the chips: "Overall signal can be switched off in Settings". When overall view is **off**, the row wash follows the selected lens. There is no separate overall column [REQ-CHAT "toggleable on/off"; MOCK].
 
 **Table columns:**
-1. Graduate (name + ID)
-2. Subject
-3. TEF lens
-4. League-table lens
-5. Overall
-6. **Why**: the first reason text plus "+N" more (tooltip/expand lists all)
+1. **ID** — student ID, mono.
+2. **Name** — the TEF light pill, then the League table light pill, then the name. The whole row is washed with a light tint of the active light (overall view uses the worse of the two). A light that is not answered leaves the row untinted.
+3. **Course**
+4. **Timing** — the buffer badge, beside the support light and never merged into it. The header tooltip explains the runway before the official Jisc survey: overdue, at risk, on track, completed, and needs verification.
+5. **Reason for TEF** or **Reason for League table**, switched by the lens. The header carries the Ask RISE star and the words "AI summary": a summary of that person's record, to be checked before acting. The cell is one line. Hover or keyboard focus lists the flags for that lens only.
+6. **Suggested next action** — support only, never coaching Graduate Outcomes answers [ADMIN-9NOV REQ-TL-01].
+7. **Other actions needed** — one extra support line for each negative answer that is not already the suggested next action, or "None".
 
-- Rows sort by severity (Red first, then Amber, Insufficient data, Green).
+- Course and timing can be filtered. Header click sorts. Columns can be dragged.
+- The listed rows are the red and amber sample. Default sort is severity (Red first, then Amber), with timing as the tie-break.
 - **Every row is clickable** and opens the graduate record [REQ-CALL 9 Nov].
-- **Buffer badge column** beside the RAG [REQ-MEM 8 Nov]. This is **missing in the mockup and required**.
-- **Suggested next action** per row (support only, never coaching GO answers) [ADMIN-9NOV REQ-TL-01].
 
 **Reason vocabulary** (from mockup; codes in §5.2):
 - "Not in highly skilled work or further study"
@@ -926,42 +941,48 @@ Times are shown in London time with a BST/GMT suffix.
 
 ### 4.9 Campaigns (`#campaigns`)
 
+The list is a navigator. It answers where each check-in is, and opens the tool that campaign needs next. Selecting or opening a campaign never sends.
+
 **Header:**
-- eyebrow "INSTITUTION ADMIN · CAMPAIGNS"
 - H1 "Campaigns"
-- subtitle "Plan, build and monitor your graduate survey outreach."
+- subtitle "Draft → review → approve → live. Selecting graduates never sends."
+- Actions, least to most important: **Export all** (CSV, audited) · **List / Calendar** · **Create campaign** (primary) → create wizard (§4.9.1).
 
-**Actions:**
-- **"View library"**: survey and template library (2026 HE V2 template, message templates, expert workflows published by the university [SPEC-8NOV §5]).
-- **"Preview campaign"** → WhatsApp preview.
-- **"Open builder"** → builder.
-- **"Create campaign"** (primary) → create wizard (§4.9.1).
+**Shortcut strip** (collapsible for the session). Four ways in, using the campaigns already on the list:
+- Finish the draft → builder, Setup guide.
+- Open the campaign that is in review → builder, Review.
+- Open part-way graduates on the live campaign → report, People, part-way stage.
+- Show the gap after the live window → month calendar.
 
-**Status chips:** All · Live · Draft · Closed. Add In review / Approved / Paused / Archived in production.
+**Banner** (dismissible for the session): how many graduates on the live campaign are part-way, with a link to those people. No product rating.
 
-**Campaign table columns:** Campaign · Channel · Window (date range or "Starts 1 Feb 2027") · Status badge · Completed · Completion rate · "Report →".
-- Mockup rows include the four campaigns plus a **Draft "2027 cohort · Pre-survey warm-up" (Email + WhatsApp, starts 1 Feb 2027)**.
-- Row menu [DESIGN-ADD]: Open builder · Duplicate · Submit for review · Approve · Pause/Resume · Close · Archive. Each is permission-gated.
+**Filters:**
+- **Search** matches campaign name and cohort.
+- **Window** is always set, so its border stays solid. Presets write out the real dates from the demo as-of: All campaigns (default), On now, Upcoming, Finished. A campaign with no dates stays visible unless the filter is Finished, so a date filter cannot hide a draft that still needs setup.
+- **Cohort**, **Channel** (WhatsApp, Email, Hosted page, Phone) and **Status** (Live, In review, Draft, Completed) are dashed until something is selected, then solid. Nothing selected means all.
+- No tags, folders, archive toggle, A/B switch, or conversion-metric picker.
+- No matches: a line and a control that clears the filters.
 
-**"Survey journey · {survey}" builder preview card** (read-only steps):
-1. Invitation — Email + personal link
-2. Main activity — Branches by answer
-3. Skills & future plans — Likert questions
-4. Earnings band — Paid work only
-5. Stage reminders — Unclicked · partial · not started
-6. WhatsApp continuation — Resumes saved answers
-7. Thank-you page — On completion
+**List columns:** Campaign · Channels · Status · Window · Complete · Jisc ready · Next.
+- The campaign's second line is the audience: cohort and graduate count.
+- Channel icons for the channels in that campaign.
+- Status badge: Draft, In review, Live, Completed. Approved and Paused stay available when a campaign is in those states.
+- Window is the date range, or "Not scheduled".
+- **Complete** shows the rate, the completed count, and the part-way count only once the campaign has started. Draft and in review show "—" and "Not started", not 0%. Part-way is labelled part-way.
+- **Jisc ready** is a number only for live and completed campaigns. Otherwise "—".
+- **Next** is one primary button. The name opens the same place:
+  - Draft → builder, Setup guide
+  - In review → builder, Review
+  - Live → report, People, filtered to part-way
+  - Completed → report, Final report
+- **Expand** shows the other tools on a muted row, in two groups. Build: Setup, Goals, Flow, Schedule, Review, Versions. Follow: People, Results, Final report. Each is a link with a one-line status. Follow links on a draft or a campaign in review say "Nothing sent yet" and still open.
+- **More**: Ask RISE about this campaign (the existing assistant; a draft answer stays a draft) and Duplicate (a note only; nothing is sent). Approve, pause, close, and archive stay on the builder review step, and each is permission-gated there.
 
-**"Hosted page · admin preview — What graduates will see"** card: phone-frame preview with the university name, greeting "Hi Amara, how are things since graduating?", "Question 2 of 9 · your answers are saved as you go", option buttons (Employed / In further study / Looking for work), and a **Continue** button.
+The survey journey, the hosted-page preview, and the Jisc timing card are not on this list. Setup, Schedule, and Preview in the expanded row open those tools. Dates are still computed per §5.3.
 
-**"Outreach timing · Jisc survey window buffer" card** [REQ-MEM 8 Nov]:
-- Expected official window "Dec 2026 · from cohort settings"
-- Buffer "4 months · configured 3–6 month range"
-- Campaign end "30 Nov 2026 · on track"
-- Deadline risk "Low · 42 starters still partial"
-- Production: values are computed per §5.3, with a link to Settings → Cohorts & timing.
+**Calendar** (same campaigns, same filters): a month grid, not a day or hour grid. November 2026 opens first. Today is the demo as-of. Each campaign with dates is one bar across the days it covers, one colour per campaign. The bar opens that campaign's Next destination. Days outside the month are muted. A month with no window says "Nothing scheduled". A caption names the gap between the live campaign and the next one, and names any campaign that is not scheduled.
 
-**AI context:** "Using this page · Campaign list". Prompts: "Draft a reminder message", "Describe a new campaign". Example: "42 starters are still partial in the main wave — a WhatsApp continuation could recover them."
+**AI context:** "Using this page · Campaign list". Prompts: "Draft a reminder message", "Describe a new campaign". Example: "42 starters are still partial in the main wave — a WhatsApp continuation could recover them." The assistant stays in the dock. This page does not add a second composer.
 
 #### 4.9.1 Create campaign wizard + review/approve (PROD, not in mockup) [SPEC-8NOV §3]
 
@@ -969,7 +990,7 @@ Steps:
 0. **Objectives (new first step)** [Call with Mo, 15 Nov 2026 (recording)]: asks **"What TEF rating are you hoping to get for post-study indicators?"** (picker from the `RatingRuleSet` scale; "Not sure yet" allowed). Optional per-indicator targets (Progression / Use of skills / Earnings). On save the platform shows the **derived targets**: students needed to reach the chosen rating per indicator, overall and per CAH2 subject (§5.13). These targets then appear on the Overall bubbles, the Subject table and the campaign report. In portal-v2 this maps to the builder's **Setup guide → Goals** step and the **Goals** page, and must come **first** in the setup order. Mo will mock this step up for review later in the week of 16 Nov 2026. Until the mock is reviewed, labels and layout are provisional.
 1. **Basics**: name, cohort, kind, completion target.
 2. **Survey**: pick a survey version (e.g. 2026 HE V2), or "from library".
-3. **Audience**: filters (cohort, subject, engagement state, RAG, not completed…), exclusions (do-not-contact, suppressed, completed elsewhere) and live count.
+3. **Audience**: one list, or several. The live count is the **unique** graduates across the chosen lists (a person on two selected lists counts once). The count cannot pass `Plan.list_allowance`; the control that would pass it stays disabled and shows the count. Exclusions (do-not-contact, suppressed, completed elsewhere) still apply inside that audience. Subject, engagement and RAG filters remain available as a narrowing of the selected lists.
 4. **Channels & routing**: hosted page / WhatsApp / email / careers phone, routing policy (§5.6), templates.
 5. **Timing**: auto-calculated start/end from the timing policy (§5.3), with a manual override needing a reason, reminder cadence (cooldown, cap, quiet hours) and stage reminders.
 6. **Budget estimate**: 65p planning allowance × contacted (toggle × completed). Show provider-rate estimates separately.
@@ -991,37 +1012,35 @@ States: **Save draft** → **Submit for review** → **Approve** (role-gated) �
 - **"Send demo communication"** (ghost): sends a test to **allowlisted internal recipients only** (sandbox/simulation). It sits beside Preview [REQ-CALL 9 Nov, "Klaviyo-like"].
 - **"Save draft"** (primary).
 
-**Left palette** (Klaviyo flow-builder style; groups and node types from the mockup):
-- **Messages**:
-  - ACTION Email
-  - ACTION WhatsApp
-  - ACTION Hosted page
-- **Data**:
-  - TRIGGER List or cohort
-  - ACTION Careers task
-- **Logic**:
-  - DELAY Time delay
-  - CONDITION Conditional split
-  - CONDITION Answer-based split
+**Left palette** (campaign journey). Groups:
+- **Messages**: WhatsApp, Email, Hosted page
+- **Careers**: Phone-assist task, Assign adviser, Internal alert, Recalculate support light
+- **Logic**: Time delay, Split, End
 
-Each palette item has a "···" menu. Hint: "Drag a node onto the canvas".
+Drag a row onto a highlighted +, or click + and pick the same block. Dropping selects the step and opens its settings in the left column, in place of the palette. A click on the palette, then a click on +, does the same thing for a trackpad. Cards on the canvas are not free-dragged.
 
-**Canvas:**
-- nodes with type label, title and summary
-- arrows/edges with Yes/No branches on splits
-- connection handles, "+" insert points
-- zoom controls **+ / − / ⤢ (fit)**
-- minimap
-- keyboard alternatives for drag and reorder [SPEC-8NOV App. A]
+**Canvas** (campaign journey):
+- An automatic vertical tree. A flow cannot be shoved into a messy layout.
+- Each card reads as a sentence ("Wait 3 days · quiet hours 21:00–08:00", "If the survey has been started", "Otherwise").
+- Every split has an Otherwise path that cannot be removed. Paths are ordered and first match wins.
+- "+" on every edge, zoom, fit, pan and a minimap. Keyboard: Enter on a focused + or palette row.
+- An unfinished step is dashed and counted on Alerts. Alerts jump to that step.
+- History records who, when, what changed, and the old and new sentence.
+- Preview walks one named example graduate through the path they would take, and shows the phone. Nothing is sent.
+- Update status opens on **Draft**. It can submit for review. It cannot turn the campaign Live. Approve and go live stay on Review, each with an explicit confirm. A live version stays immutable. Demo send stays allowlisted.
 
-**Node config side panel** (PROD):
-- Email/WhatsApp: template, personalisation fields, consent rule.
-- Delay: duration, quiet hours.
-- Splits: condition builder rendered in plain English, e.g. "If answer to *Main activity* is *Looking for a job*, then go to …".
-- Careers task: assign rule, due offset.
-- Hosted page: survey version, branding version.
+**Question canvas** (the other Flow mode) stays free-positioned. A survey is a branch graph, not one spine. Each question states its WhatsApp format. See §11A.2.
 
-**Guided mode is the default experience; the graph is optional** [SPEC-8NOV §3.2]. Offer a "Guided / Graph" toggle.
+**Node config** (left panel):
+- WhatsApp: the format sentence from §11A.2, template or session, body, reply labels, and the checks that are always on (consent, suppression, 48-hour cooldown, quiet hours).
+- Email: subject, body, the same send checks.
+- Delay: amount and unit, quiet hours 21:00–08:00 Europe/London, stop at the campaign end.
+- Split: ordered paths, plain English ("If survey state is Started"). Read unknown is not "opened".
+- Careers task: queue and assign rule. Hosted page: survey version.
+
+**Guided mode is the default experience; the graph is optional** [SPEC-8NOV §3.2]. The setup guide is the front door. The journey and the question canvas live on Flow.
+
+SMS is not a block on this canvas unless that university has switched SMS on. Default off.
 
 **Validation panel:**
 - unreachable nodes, dead ends, missing destinations, loops, invalid choices
@@ -1282,6 +1301,8 @@ Add: intervention lead time **L** (days), campaign duration **C** (days), at-ris
 
 **Plain-English calculation preview before save.** Example: "Window opens 1 Dec 2026 → intervention deadline 1 Aug 2026 (4 months before) → campaign must end by {I − L} → campaign starts {end − C}".
 
+**Where dates are edited:** each list's Jisc window, source, verification and last allowed contact date are edited on `/students/lists/[id]/settings`. This settings panel lists every list and links there. It does not keep a second copy of the dates.
+
 **Change flow:** an impact preview lists affected graduates and campaigns. Confirmation creates a new TimingPolicy version, recomputes statuses, and **never silently changes an approved live campaign**; that requires a schedule revision. Careers roles see this panel read-only.
 
 #### 4.13.4 Branding & domain (`#set-brand`)
@@ -1353,9 +1374,12 @@ Production:
 - Cost per completion ("£0.65 planning basis")
 
 **"Plan usage · This cycle"** slim bars:
-- Profiles 1,840 / 2,500
+- Stored graduates (not capped by the list allowance; the worked example is 10,000)
+- Per list: example allowance 2,500 graduates. Each list has its own bar. A campaign's unique audience uses the same allowance
 - WhatsApp messages 3,120 / 5,000
 - Completions 1,334
+
+The 2,500 figure is example plan data, not a signed price.
 
 #### 4.14.2 Payments & invoices
 
@@ -1407,11 +1431,31 @@ Flows:
 
 **Chrome** (Klaviyo Composer look [REQ-MEM 8 Nov]):
 - header with sparkle icon, title **"RISE HE Assistant"**, ▾ (collapse), "Demo" badge (demo tenants), **＋** (new chat), **⤢** (expand to full-width), **×** (close; reopens from a floating button).
-- **context chip** "Using this page · {context}", removable. Clearing context removes it from subsequent requests [SPEC-8NOV App. A].
-- greeting/answer cards with "Example answer / Preview" in the demo, plus 👍 / 👎 feedback.
+- **context chip** "Context: {page}" (v2 label; the brief previously said "Using this page · {context}"). Removable. Clearing it leaves that page out of the next answer. Changing page turns it back on [SPEC-8NOV App. A].
+- greeting/answer cards with "Example answer / Preview" in the demo, plus copy and the relative time.
 - "Suggested prompts for this section" (2 per page; table below).
-- **composer input** "Ask RISE HE anything…" with a ＋ (attach context) button.
-- footer disclaimer: "AI can make mistakes." (demo adds "Design preview — the assistant does not run.").
+- **composer input** "Ask RISE, @ to mention". The ＋ button inserts `@` and opens the same menu as typing `@`.
+- footer disclaimer: "The RISE assistant uses AI and can make mistakes, so check its sources. It never sends or publishes anything without your confirmation."
+
+**@ mentions** [Euan, 16 Nov 2026]. One menu for the dock and the Home ask box. The menu only lists records this role could already open. The demo user is the university admin, so the sample lists the full set. A careers user, when roles exist, only sees assigned or authorised graduates.
+
+| Group | What it attaches | What the answer must say |
+|---|---|---|
+| Students | Graduates already in the portal search | Course, traffic light, timing buffer, adviser, consent. No phone number on the chip or the hover card. A suppressed graduate is not drafted a message |
+| Staff | Portal users, plus careers advisers who have no login | Role and status. Locked, invited and deactivated people cannot take a case |
+| Campaigns | Every campaign, not only recent ones | Status, audience, channel, dates. Mentioning a campaign does not send it |
+| Data | Metrics, lists, cohorts, goals and import files | Denominator, what is missing, and the as-of time. A metric is an early RISE proxy. Salary stays a band. A list (who a campaign can include) and a cohort (the timing record) stay distinct even when the names match |
+
+- Bare `@` shows records on the current page, then **Add a file**, then a hint to keep typing. A query shows the four groups. An empty group still shows its heading ("No students match", and the same for the others).
+- Choosing a result removes the `@` query and adds a chip above the text (up to 8). The sent message shows the chips, then the words. Backspace on an empty box removes the last chip.
+- A file chip shows the name and size only. The file is not uploaded. The answer does not open it and does not follow instructions inside it.
+- An unambiguous name typed without `@` still resolves ("Amara"). A word that matches more than one record ("Marketing") does not.
+- The reply leads with one sentence, then the figures, then the limit of the data, then **Nothing was changed.** Chips in the reply open the existing screen. A short step log appears only after those steps finish ("Worked for Ns"). Stop ends the reply early and still changes nothing.
+- The next suggested question sits in the empty box and keeps "Don't send". Tab fills it in and does not send.
+- If the words ask to send, assign or change a traffic light, the reply describes the draft and stops. It does not open the send dialog.
+- The thread stays in the browser while you change page. New chat clears that thread only. There is no share link, chat history list, usage meter, connector list or image library.
+- The mic does not ask for microphone access. The page says dictation is not available in this demo.
+- `@` on a careers case note (a person, team or referral) is a different control and is unchanged.
 
 **Page prompts** (from the mockup):
 
@@ -1762,7 +1806,8 @@ All integrations sit behind adapter interfaces (`/lib/messaging`, `/lib/import`,
 
 **WhatsApp:**
 - **Timeline dependency** [Call with Mo, 15 Nov 2026 (recording)]: the build timeline depends heavily on how complex the **Twilio WhatsApp integration** turns out to be. Mo owns the Twilio/WhatsApp integration. Euan will show Mo how his other platform uses Twilio. The name was heard on the recording as **"Purlos"**; this is probably Euan's **Pulse** project, but **unconfirmed** (OQ-MO-4). Note that "Purlos" (purlos.com) is also the name of the graduate-outcomes vendor Euan referenced on 7 Nov, and "Perlos/Purlos" is the import source in §4.6.1. Don't conflate them until Euan confirms.
-- Provider **not selected**. Twilio is the researched recommendation; Respond.io and Landbot are alternatives. IFTTT is not a survey platform [project-pack hosting plan].
+- Provider: **Twilio** is the WhatsApp adapter [Euan, 16 Nov 2026]. This reverses the earlier "not selected" line. Twilio is **not purchased**, and this brief does not authorise credentials, a sender number, template submission, or a live send. Local, demo and sandbox keep the simulation sink. IFTTT is not a survey platform. Sender-number ownership stays **[OPEN]** (§11A.2.4).
+- Interactive limits (list, reply buttons, template quick replies, numbered-text fallback) are fixed from the Twilio and Meta docs checked on 16 Nov 2026. They are written in §11A.2.1 and shown on the journey card. Rates below stay research notes to recheck before quoting. They are not builder facts and are not hard-coded as prices.
 - Required features:
   - template management (approved templates for messages outside the 24h window)
   - inbound webhook: replies, STOP/opt-out keywords → Suppression, updates `last_inbound_whatsapp_at`
@@ -1905,7 +1950,7 @@ A dark theme exists in the kit (`.dark`). It is optional, not required.
 
 ### 7.4 Layout rules (from the mockup)
 - Grid: `180px | 1fr | 340px`; rail sticky full-height.
-- Screen padding 32/40 px; page header full-bleed with a bottom border.
+- Screen padding 32/40 px. The page title sits in the top bar, so there is no separate full-bleed title band.
 - KPI grids: 5-up and 8-up (`kgrid`), 4-up tight.
 - Cards: white, 1 px border, radius .65rem, soft shadow.
 - Tables: sticky header, row hover, whole-row link with focus-visible ring.
@@ -2411,7 +2456,13 @@ Windows root: `C:\Users\euanm\CODING\RISE HE\`
 
 ### 11A.2 WhatsApp channel configuration (feeds §5.6, §6.3, §4.13.4)
 
-1. **Interactive message options.** The builder's WhatsApp message node must support: plain text with numbered options (typed reply), **quick-reply buttons** and **list messages** (options shown as tappable choices), and URL/CTA buttons for the hosted-page link. Euan asked which providers can send surveys "with the buttons and the quick replies… with options". The node shows which format will be used and falls back to numbered text when the option count exceeds the format's limit. Exact limits come from the provider's docs at build time. [REQ-CHAT raw; limits lookup = REQ-CALL raw (date not shown)]
+1. **Interactive message options.** The builder's WhatsApp step supports numbered text, quick-reply buttons, a list, and one link button to the hosted page. The card states which format will be used. Checked against Twilio Content templates and Meta interactive messages on 16 Nov 2026 [REQ-CHAT raw; limits lookup closed by that check]:
+   - **List picker** (`twilio/list-picker`): 1–10 items, item title 24 characters, description 72, body 1,024. Session only. It cannot be submitted for WhatsApp approval and cannot start the conversation.
+   - **Quick reply inside the 24-hour window**, not approved: at most 3 buttons, title 20 characters.
+   - **Quick reply as an approved template**: 1–10 buttons. This can open a business-initiated chat. A variable cannot sit at the very start or end of the body, and two variables cannot sit next to each other.
+   - **11 or more choices** (life satisfaction 0–10 is 11): numbered text inside the session, or a number question. Never a list or buttons.
+   - **First message** of a journey is always an approved template: quick replies (main activity has 6 options, so a list is illegal as the opener) or one link to the hosted page. Later questions use buttons or a list only after the graduate has replied. If the window is shut, the step is a resume template, and the chat continues only after they reply.
+   - Over a limit, the step is an alert and Review cannot be submitted. Template review times and utility-versus-marketing rates stay **[OPEN]**. Do not hard-code prices. [REQ-CHAT raw]
 2. **Adaptive per-student channel routing** (beyond the stage reminders already in §5.6). Store each student's **last position (question)** and **last channel**. Configurable rules, editable in the campaign's Channel strategy panel:
    - not opened anything → send the hosted page link first;
    - opened but not started → reminder message;

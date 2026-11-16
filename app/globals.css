@@ -145,6 +145,19 @@
   --sidebar-ring: var(--brand-navy);
 }
 
+@keyframes rise-sheet {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rise-sheet-in {
+  animation: rise-sheet 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-sheet-in { animation: none; }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -34,7 +34,7 @@ Seeded from brief section 11. Add new ones as they come up. Decisions from the 1
 
 ### Before Traffic lights and live RAG
 
-- [ ] On-screen name: "Uni light" (v2) or "League-table lens" (brief)? All three lenses stay: TEF, the second lens, and optional overall.
+- [x] On-screen name: **League table light** (16 Nov 2026). The stored lens value stays `uni`, and the function stays `uniLight`. TEF, League table, and optional overall all stay.
 - [ ] RAG thresholds, including the illustrative £27k earnings flag, approved and versioned by the HE owner.
 - [ ] Who codes job title to SOC (manual, assisted, or AI-suggested with a human confirm)? `qualReq` alone does not prove skill level.
 - [ ] Earnings: salary bands labelled as an estimate, or an approved numeric salary field?

@@ -91,7 +91,7 @@ export function LightPair({ tef, uni }: { tef: Rag; uni: Rag }) {
   return (
     <span className="inline-flex gap-1">
       <RagBadge rag={tef} label={`TEF ${ragLabel[tef]}`} />
-      <RagBadge rag={uni} label={`Uni ${ragLabel[uni]}`} />
+      <RagBadge rag={uni} label={`League table ${ragLabel[uni]}`} />
     </span>
   )
 }

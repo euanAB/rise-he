@@ -13,7 +13,7 @@ export function RouteTabs({
   return (
     <nav className="flex gap-1 overflow-x-auto border-b" aria-label={label}>
       {tabs.map((tab) => {
-        const active = current === tab.href
+        const active = current === tab.href.split("?")[0]
         return (
           <Link
             key={tab.href}

@@ -6,13 +6,17 @@ import { Button } from "@/components/ui/button"
 import { Workspace, demoToast } from "@/components/rise/bits"
 import { PageHeader } from "@/components/admin/page-header"
 import { RouteTabs } from "@/components/rise/route-tabs"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { REPORT_TABS, reportHref } from "@/lib/navigation"
 import { fmt, type Campaign } from "@/lib/demo/data"
+import { withReportQuery, type GoalLens } from "@/lib/demo/report-lens"
+import { useReportQuery } from "@/components/rise/campaigns/use-report-query"
 
 export function ReportChrome({ campaign, children }: { campaign: Campaign; children: React.ReactNode }) {
   const pathname = usePathname()
+  const { lens, search, setReportQuery } = useReportQuery()
   const pct = campaign.audience ? ((campaign.completed / campaign.audience) * 100).toFixed(1) : "0.0"
-  const tabs = REPORT_TABS.map((tab) => ({ href: reportHref(campaign.id, tab.slug), label: tab.label }))
+  const tabs = REPORT_TABS.map((tab) => ({ href: withReportQuery(reportHref(campaign.id, tab.slug), search), label: tab.label }))
   return (
     <div>
       <PageHeader
@@ -27,7 +31,28 @@ export function ReportChrome({ campaign, children }: { campaign: Campaign; child
         }
       />
       <Workspace>
-        <RouteTabs tabs={tabs} current={pathname} label="Report" />
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <RouteTabs tabs={tabs} current={pathname} label="Report" />
+          </div>
+          <div className="flex flex-col items-end gap-1">
+            <span className="text-xs font-medium text-muted-foreground">Goals</span>
+            <ToggleGroup
+              type="single"
+              variant="outline"
+              size="sm"
+              value={lens}
+              aria-label="Filter by goals"
+              onValueChange={(value) => {
+                if (value === "tef" || value === "uni" || value === "both") setReportQuery({ lens: value as GoalLens })
+              }}
+            >
+              <ToggleGroupItem value="tef">TEF goals</ToggleGroupItem>
+              <ToggleGroupItem value="uni">League table goals</ToggleGroupItem>
+              <ToggleGroupItem value="both">Both</ToggleGroupItem>
+            </ToggleGroup>
+          </div>
+        </div>
         {children}
       </Workspace>
     </div>

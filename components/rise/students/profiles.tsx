@@ -177,7 +177,7 @@ export function ProfilesScreen({ initialQuery }: { initialQuery: string }) {
             <thead className="text-left text-xs text-muted-foreground">
               <tr className="border-b">
                 <th className="px-3 py-2" />
-                {["Profile", "Student ID", "Course", "Progress", "TEF · Uni", "Timing", "Next action", "Adviser"].map((heading) => (
+                {["Profile", "Student ID", "Course", "Progress", "TEF · League table", "Timing", "Next action", "Adviser"].map((heading) => (
                   <th key={heading} className="px-3 py-2 font-medium">{heading}</th>
                 ))}
               </tr>

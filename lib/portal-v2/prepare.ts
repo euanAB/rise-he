@@ -41,7 +41,10 @@ window.__riseState = () => ({
   call: state.call,
   ibk: state.ibk,
   acctTab: state.acctTab,
-  search: state.search || ""
+  search: state.search || "",
+  listId: state.listId || null,
+  listPage: state.listPage || null,
+  estate: state.estate || null
 });
 window.__riseApply = (nav) => {
   window.__riseRoute = nav.route || "home";
@@ -53,6 +56,9 @@ window.__riseApply = (nav) => {
   if (nav.ibk) { state.ibk = nav.ibk; state.__ibkeep = true; state.ibv = "all"; }
   if (nav.acct) state.acctTab = nav.acct;
   if (typeof nav.q === "string") { state.search = nav.q; state.sq = nav.q; }
+  if ("estate" in nav) state.estate = nav.estate || null;
+  state.listId = nav.listId || null;
+  state.listPage = nav.listPage || null;
 };
 `
 

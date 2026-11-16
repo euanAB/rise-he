@@ -7,7 +7,7 @@ import { OBJECTIVES } from "@/lib/demo/data"
 export function BuilderGoals() {
   const [goals, setGoals] = useState<string[]>(["o1", "o2", "o3", "o6"])
   return (
-    <Panel title="What this campaign is for" subtitle="The Uni light and the final report measure against the ones you tick.">
+    <Panel title="What this campaign is for" subtitle="The League table light and the final report measure against the ones you tick.">
       <ul className="space-y-2">
         {OBJECTIVES.map((objective) => {
           const on = goals.includes(objective.id)

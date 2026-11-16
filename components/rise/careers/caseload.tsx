@@ -6,8 +6,8 @@ import { BufferBadge, GraduateLink, Panel, RagBadge } from "@/components/rise/bi
 import { ScreenFrame } from "@/components/rise/screen-frame"
 import { GRADUATES } from "@/lib/demo/data"
 
-export function CaseloadScreen() {
-  const [owner, setOwner] = useState("All")
+export function CaseloadScreen({ initialOwner = "All" }: { initialOwner?: string }) {
+  const [owner, setOwner] = useState(initialOwner)
   const owners = ["All", "Euan M", "Jas Patel", "Sinead Byrne", "Marcus Lee", "Unassigned"]
   const rows = GRADUATES.filter((graduate) => graduate.rag === "red" || graduate.rag === "amber" || graduate.engagement === "partial" || graduate.adviser === "Unassigned")
     .filter((graduate) => owner === "All" || (owner === "Unassigned" ? graduate.adviser === "Unassigned" : graduate.adviser === owner))

@@ -65,7 +65,7 @@ Global chrome on every portal page: left rail (`sidebar` pattern from the kit sh
 | Students · Live connection | §6.2, scope open | Empty state. File upload is the path until a vendor exists | `empty` |
 | Traffic lights | §4.7 | TEF versus league-table toggle, optional overall switch, four count cards, sortable table: graduate, course, TEF light, uni light, timing, reason, suggested next action, adviser | `toggle`, `switch`, `table`, `badge`, `sheet`. RISE: `LensChips`, `RagBadge`, `BufferBadge`, `MethodologySheet` |
 | Goals | no dedicated section; nearest is §5.1 and §5.10 (not v1) | Org mission, Jisc-ready funnel, objectives table with a light against a target. Copy says these are not official TEF grades | `table`, `progress`, `card`, `badge`. RISE: `Funnel` |
-| Campaigns | §4.9 | Live / in review / Jisc-ready stats, campaign table with progress and channel icons, create drawer, export-all dialog | `table`, `sheet`, `badge`, `progress`, `dialog`, `dropdown-menu` |
+| Campaigns | §4.9 | List or month calendar. Shortcut strip, part-way banner, filters, expandable rows into the builder and the report. Create drawer and export dialog stay | `table`, `badge`, `progress`, `dialog`, `button` |
 | Builder · Setup guide | §4.10, §4.9.1 | Six steps with a progress ring, links into the other builder tabs | `card`, `progress`, `button` |
 | Builder · Goals | §4.10 | Objectives ticked for this campaign, completion and Jisc-ready targets | `checkbox`, `card` |
 | Builder · Flow | §4.10, §7.5 | Question-flow canvas or campaign journey (invite, delay, split, phone queue). Palette drag is disabled in the mock | `tabs`, `scroll-area`, `card`, `sheet`. RISE: `FlowCanvas` |

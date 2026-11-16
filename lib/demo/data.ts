@@ -63,13 +63,18 @@ export const KPIS = [
 ]
 
 export const ENGAGEMENT_STATES = [
-  { state: "Not sent / failed", n: 36, tone: "destructive" as const },
-  { state: "Delivered, read unknown", n: 312, tone: "warning" as const },
-  { state: "Read, not clicked", n: 241, tone: "muted" as const },
-  { state: "Clicked, not started", n: 156, tone: "teal" as const },
-  { state: "Partially completed", n: 213, tone: "info" as const },
-  { state: "Fully completed", n: 842, tone: "navy" as const },
+  { key: "failed" as const, state: "Not sent / failed", n: 36, tone: "destructive" as const },
+  { key: "delivered" as const, state: "Delivered, read unknown", n: 312, tone: "warning" as const },
+  { key: "read" as const, state: "Read, not clicked", n: 241, tone: "muted" as const },
+  { key: "clicked" as const, state: "Clicked, not started", n: 156, tone: "teal" as const },
+  { key: "partial" as const, state: "Partially completed", n: 213, tone: "info" as const },
+  { key: "full" as const, state: "Fully completed", n: 842, tone: "navy" as const },
 ]
+
+export function engagementByKey(value: string | null | undefined): Engagement | null {
+  const found = ENGAGEMENT_STATES.find((item) => item.key === value)
+  return found ? found.key : null
+}
 
 export const FUNNEL = [
   { label: "Sent", n: 1764 },
@@ -164,7 +169,7 @@ const employed = (via = "Hosted page") => [
 ]
 
 export const GRADUATES: Graduate[] = [
-  person({ id: "amara", name: "Amara Okafor", sid: "BNU-2025-04417", phone: "07700 900101", course: "BA Marketing", subject: "Marketing", month: "Jul 2025", rag: "red", uni: "red", league: "red", buffer: "overdue", days: 12, engagement: "full", adviser: "Jas Patel", last: "8 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Looking for work · 2 rejections after interview", next: "Book interview-practice session", completion: 100, activity: "Looking for a job", answers: [
+  person({ id: "amara", name: "Amara Okafor", sid: "22004417", phone: "07700 900101", course: "BA Marketing", subject: "Marketing", month: "Jul 2025", rag: "red", uni: "red", league: "red", buffer: "overdue", days: 12, engagement: "full", adviser: "Jas Patel", last: "8 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Looking for work · 2 rejections after interview", next: "Book an interview practice session", completion: 100, activity: "Looking for a job", answers: [
     { n: "01", question: "Main activity", answer: "Looking for a job", via: "WhatsApp" },
     { n: "02", question: "Jobs sought", answer: "Junior marketing roles in London", via: "WhatsApp" },
     { n: "03", question: "Had interviews", answer: "Yes", via: "WhatsApp" },
@@ -172,79 +177,80 @@ export const GRADUATES: Graduate[] = [
     { n: "05", question: "Fits future plans", answer: "Disagree", via: "Hosted page" },
     { n: "06", question: "Life satisfaction", answer: "4 / 10", via: "Hosted page" },
   ] }),
-  person({ id: "daniel", name: "Daniel Price", sid: "BNU-2025-03318", phone: "07700 900102", course: "BA Film & TV", subject: "Film & TV", month: "Jul 2025", rag: "red", uni: "amber", league: "amber", buffer: "risk", days: 19, engagement: "full", adviser: "Sinead Byrne", last: "6 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Plans don't fit current activity; asked for support", next: "Call to discuss portfolio routes", completion: 100, activity: "Working on a portfolio", answers: [
+  person({ id: "daniel", name: "Daniel Price", sid: "22003318", phone: "07700 900102", course: "BA Film & TV", subject: "Film & TV", month: "Jul 2025", rag: "red", uni: "amber", league: "amber", buffer: "risk", days: 19, engagement: "full", adviser: "Sinead Byrne", last: "6 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Plans don't fit current activity; asked for support", next: "Call about portfolio routes", completion: 100, activity: "Working on a portfolio", answers: [
     { n: "01", question: "Main activity", answer: "Working on a professional portfolio", via: "Hosted page" },
     { n: "02", question: "Portfolio details", answer: "Short film in post-production", via: "Hosted page" },
     { n: "03", question: "Fits future plans", answer: "Disagree", via: "Hosted page" },
   ] }),
-  person({ id: "hannah", name: "Hannah Kerr", sid: "BNU-2025-02904", phone: "07700 900103", course: "BSc Computing", subject: "Computing", month: "Jul 2025", rag: "amber", uni: "amber", league: "green", buffer: "overdue", days: 4, engagement: "full", adviser: "Unassigned", last: "—", consent: "Email only", suppressed: false, reason: "Employed, not using skills learned", next: "Share graduate-scheme list", completion: 100, activity: "Employed", answers: [
+  person({ id: "hannah", name: "Hannah Kerr", sid: "22002904", phone: "07700 900103", course: "BSc Computing", subject: "Computing", month: "Jul 2025", rag: "amber", uni: "amber", league: "green", buffer: "overdue", days: 4, engagement: "full", adviser: "Unassigned", last: "—", consent: "Email only", suppressed: false, reason: "Employed, not using skills learned", next: "Send the graduate scheme list", completion: 100, activity: "Employed", answers: [
     { n: "01", question: "Main activity", answer: "Employed / self-employed", via: "Email link" },
     { n: "02", question: "Using what I learned", answer: "Disagree", via: "Email link" },
     { n: "03", question: "Salary band", answer: "£24k–27k", via: "Email link" },
   ] }),
-  person({ id: "tom", name: "Tom Hughes", sid: "BNU-2025-03961", phone: "07700 900104", course: "BSc Policing", subject: "Policing", month: "Jun 2025", rag: "amber", uni: "green", league: "amber", buffer: "risk", days: 41, engagement: "partial", adviser: "Marcus Lee", last: "2 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Seeking promotion; asked for CV help", next: "Offer CV review", completion: 74, activity: "Employed", answers: [
+  person({ id: "tom", name: "Tom Hughes", sid: "22003961", phone: "07700 900104", course: "BSc Policing", subject: "Policing", month: "Jun 2025", rag: "amber", uni: "green", league: "amber", buffer: "risk", days: 41, engagement: "partial", adviser: "Marcus Lee", last: "2 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Seeking promotion; asked for CV help", next: "Offer a CV review", completion: 74, activity: "Employed", answers: [
     { n: "01", question: "Main activity", answer: "Employed / self-employed", via: "WhatsApp" },
     { n: "02", question: "Seeking new job or promotion", answer: "Yes", via: "WhatsApp" },
     { n: "03", question: "Support wanted", answer: "CV review", via: "Phone" },
   ] }),
-  person({ id: "priya", name: "Priya Nair", sid: "BNU-2025-02210", phone: "07700 900105", course: "BA Film & TV", subject: "Film & TV", month: "Jul 2025", rag: "amber", uni: "amber", league: "amber", buffer: "track", days: 88, engagement: "full", adviser: "Sinead Byrne", last: "30 Oct", consent: "WhatsApp · Email", suppressed: false, reason: "Portfolio work; plans don't fit activity", next: "Invite to creative careers event", completion: 100, activity: "Working on a portfolio", answers: [
+  person({ id: "priya", name: "Priya Nair", sid: "22002210", phone: "07700 900105", course: "BA Film & TV", subject: "Film & TV", month: "Jul 2025", rag: "amber", uni: "amber", league: "amber", buffer: "track", days: 88, engagement: "full", adviser: "Sinead Byrne", last: "30 Oct", consent: "WhatsApp · Email", suppressed: false, reason: "Portfolio work; plans don't fit activity", next: "Invite them to the creative careers event", completion: 100, activity: "Working on a portfolio", answers: [
     { n: "01", question: "Main activity", answer: "Working on a professional portfolio", via: "WhatsApp" },
     { n: "02", question: "Portfolio details", answer: "Freelance editing and a short film", via: "WhatsApp" },
   ] }),
-  person({ id: "kofi", name: "Kofi Mensah", sid: "BNU-2025-01722", phone: "07700 900106", course: "BA Business", subject: "Business", month: "Jul 2025", rag: "red", uni: "red", league: "amber", buffer: "risk", days: 27, engagement: "full", adviser: "Jas Patel", last: "1 Nov", consent: "WhatsApp", suppressed: false, reason: "Looking for work; no interviews yet", next: "Book CV and applications clinic", completion: 100, activity: "Looking for a job", answers: [
+  person({ id: "kofi", name: "Kofi Mensah", sid: "22001722", phone: "07700 900106", course: "BA Business", subject: "Business", month: "Jul 2025", rag: "red", uni: "red", league: "amber", buffer: "risk", days: 27, engagement: "full", adviser: "Jas Patel", last: "1 Nov", consent: "WhatsApp", suppressed: false, reason: "Looking for work; no interviews yet", next: "Book a CV and applications clinic", completion: 100, activity: "Looking for a job", answers: [
     { n: "01", question: "Main activity", answer: "Looking for a job", via: "Phone" },
     { n: "02", question: "Had interviews", answer: "No", via: "Phone" },
     { n: "03", question: "Jobs sought", answer: "Graduate business schemes", via: "Phone" },
   ] }),
-  person({ id: "lewis", name: "Lewis Grant", sid: "BNU-2025-01187", phone: "07700 900107", course: "BSc Nursing", subject: "Nursing", month: "Jul 2025", rag: "green", uni: "green", league: "green", buffer: "done", days: 0, engagement: "full", adviser: "—", last: "—", consent: "WhatsApp · Email", suppressed: false, reason: "Full-time; qualification required", next: "Nothing: Jisc ready", completion: 100, activity: "Employed", answers: employed("WhatsApp") }),
-  person({ id: "ella", name: "Ella Brooks", sid: "BNU-2025-04102", phone: "07700 900108", course: "BSc Nursing", subject: "Nursing", month: "Sep 2025", rag: "green", uni: "green", league: "green", buffer: "track", days: 102, engagement: "full", adviser: "—", last: "—", consent: "Email only", suppressed: false, reason: "Full-time; using skills learned", next: "Nothing: Jisc ready", completion: 100, activity: "Employed", answers: employed("Hosted page") }),
-  person({ id: "sofia", name: "Sofia Marin", sid: "BNU-2025-05502", phone: "07700 900109", course: "BA Music", subject: "Music", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "verify", days: null, engagement: "delivered", adviser: "Unassigned", last: "—", consent: "WhatsApp · Email", suppressed: false, reason: "No answer yet; Jisc window date not verified", next: "Verify window, then remind", completion: 0, activity: "—", answers: [] }),
-  person({ id: "ryan", name: "Ryan Doyle", sid: "BNU-2025-02655", phone: "07700 900110", course: "BA Business", subject: "Business", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "risk", days: 33, engagement: "clicked", adviser: "Jas Patel", last: "5 Nov", consent: "WhatsApp", suppressed: false, reason: "Clicked the link, has not started", next: "Phone-assist completion", completion: 0, activity: "—", answers: [] }),
-  person({ id: "mei", name: "Mei Chen", sid: "BNU-2025-03044", phone: "07700 900111", course: "BSc Computing", subject: "Computing", month: "Jul 2025", rag: "green", uni: "green", league: "green", buffer: "done", days: 0, engagement: "full", adviser: "—", last: "—", consent: "WhatsApp · Email", suppressed: false, reason: "In further study (MSc)", next: "Nothing: Jisc ready", completion: 100, activity: "In education", answers: [
+  person({ id: "lewis", name: "Lewis Grant", sid: "22001187", phone: "07700 900107", course: "BSc Nursing", subject: "Nursing", month: "Jul 2025", rag: "green", uni: "green", league: "green", buffer: "done", days: 0, engagement: "full", adviser: "—", last: "—", consent: "WhatsApp · Email", suppressed: false, reason: "Full-time; qualification required", next: "No action — ready for the Jisc survey", completion: 100, activity: "Employed", answers: employed("WhatsApp") }),
+  person({ id: "ella", name: "Ella Brooks", sid: "22004102", phone: "07700 900108", course: "BSc Nursing", subject: "Nursing", month: "Sep 2025", rag: "green", uni: "green", league: "green", buffer: "track", days: 102, engagement: "full", adviser: "—", last: "—", consent: "Email only", suppressed: false, reason: "Full-time; using skills learned", next: "No action — ready for the Jisc survey", completion: 100, activity: "Employed", answers: employed("Hosted page") }),
+  person({ id: "sofia", name: "Sofia Marin", sid: "22005502", phone: "07700 900109", course: "BA Music", subject: "Music", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "verify", days: null, engagement: "delivered", adviser: "Unassigned", last: "—", consent: "WhatsApp · Email", suppressed: false, reason: "No answer yet; Jisc window date not verified", next: "Check the Jisc window, then send a reminder", completion: 0, activity: "—", answers: [] }),
+  person({ id: "ryan", name: "Ryan Doyle", sid: "22002655", phone: "07700 900110", course: "BA Business", subject: "Business", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "risk", days: 33, engagement: "clicked", adviser: "Jas Patel", last: "5 Nov", consent: "WhatsApp", suppressed: false, reason: "Clicked the link, has not started", next: "Finish the survey with them by phone", completion: 0, activity: "—", answers: [] }),
+  person({ id: "mei", name: "Mei Chen", sid: "22003044", phone: "07700 900111", course: "BSc Computing", subject: "Computing", month: "Jul 2025", rag: "green", uni: "green", league: "green", buffer: "done", days: 0, engagement: "full", adviser: "—", last: "—", consent: "WhatsApp · Email", suppressed: false, reason: "In further study (MSc)", next: "No action — ready for the Jisc survey", completion: 100, activity: "In education", answers: [
     { n: "01", question: "Main activity", answer: "In education", via: "Hosted page" },
     { n: "02", question: "Course", answer: "MSc Data Science, University of Reading", via: "Hosted page" },
     { n: "03", question: "Fits future plans", answer: "Strongly agree", via: "Hosted page" },
     { n: "04", question: "Life satisfaction", answer: "8 / 10", via: "Hosted page" },
   ] }),
-  person({ id: "joel", name: "Joel Adeyemi", sid: "BNU-2025-03590", phone: "07700 900112", course: "BSc Policing", subject: "Policing", month: "Jul 2025", rag: "amber", uni: "amber", league: "green", buffer: "track", days: 64, engagement: "partial", adviser: "Marcus Lee", last: "7 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Partial: stopped at the skills questions", next: "Resume on the phone from the saved question", completion: 58, activity: "Employed", answers: [
+  person({ id: "joel", name: "Joel Adeyemi", sid: "22003590", phone: "07700 900112", course: "BSc Policing", subject: "Policing", month: "Jul 2025", rag: "amber", uni: "amber", league: "green", buffer: "track", days: 64, engagement: "partial", adviser: "Marcus Lee", last: "7 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Partial: stopped at the skills questions", next: "Call and carry on from the saved question", completion: 58, activity: "Employed", answers: [
     { n: "01", question: "Main activity", answer: "Employed / self-employed", via: "Hosted page" },
     { n: "02", question: "Employment type", answer: "Full-time employment", via: "Hosted page" },
     { n: "03", question: "Job title and company", answer: "Police staff investigator, Thames Valley", via: "Hosted page" },
   ] }),
-  person({ id: "grace", name: "Grace Walsh", sid: "BNU-2025-04871", phone: "07700 900113", course: "BA Marketing", subject: "Marketing", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "overdue", days: 9, engagement: "read", adviser: "Unassigned", last: "—", consent: "Suppressed", suppressed: true, reason: "Opted out of WhatsApp; email suppressed", next: "Nothing: opted out", completion: 0, activity: "—", answers: [] }),
-  person({ id: "sam", name: "Sam Turner", sid: "BNU-2025-01934", phone: "07700 900114", course: "BA Music", subject: "Music", month: "Jul 2025", rag: "red", uni: "red", league: "red", buffer: "overdue", days: 6, engagement: "full", adviser: "Sinead Byrne", last: "3 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Other activity; life satisfaction 3/10", next: "Wellbeing-aware call within 48h", completion: 100, activity: "Other", answers: [
+  person({ id: "grace", name: "Grace Walsh", sid: "22004871", phone: "07700 900113", course: "BA Marketing", subject: "Marketing", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "overdue", days: 9, engagement: "read", adviser: "Unassigned", last: "—", consent: "Suppressed", suppressed: true, reason: "Opted out of WhatsApp; email suppressed", next: "No messages — they opted out", completion: 0, activity: "—", answers: [] }),
+  person({ id: "sam", name: "Sam Turner", sid: "22001934", phone: "07700 900114", course: "BA Music", subject: "Music", month: "Jul 2025", rag: "red", uni: "red", league: "red", buffer: "overdue", days: 6, engagement: "full", adviser: "Sinead Byrne", last: "3 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Other activity; life satisfaction 3/10", next: "Call within 48 hours, and keep wellbeing in mind", completion: 100, activity: "Other", answers: [
     { n: "01", question: "Main activity", answer: "Other (travel, caring, retired)", via: "WhatsApp" },
     { n: "02", question: "Current activity", answer: "Caring", via: "WhatsApp" },
     { n: "03", question: "Life satisfaction", answer: "3 / 10", via: "WhatsApp" },
   ] }),
-  person({ id: "aisha", name: "Aisha Rahman", sid: "BNU-2025-06011", phone: "07700 900115", course: "BA Business", subject: "Business", month: "Jul 2025", rag: "green", uni: "green", league: "amber", buffer: "track", days: 70, engagement: "full", adviser: "Jas Patel", last: "4 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Graduate scheme; qualification gave an advantage", next: "Nothing needed", completion: 100, activity: "Employed", answers: employed("Hosted page").slice(0, 4) }),
-  person({ id: "noah", name: "Noah Clarke", sid: "BNU-2025-06022", phone: "07700 900116", course: "BSc Computing", subject: "Computing", month: "Jul 2025", rag: "amber", uni: "red", league: "amber", buffer: "risk", days: 22, engagement: "partial", adviser: "Unassigned", last: "9 Nov", consent: "WhatsApp", suppressed: false, reason: "Looking for work after a short contract ended", next: "Assign an adviser, then call", completion: 42, activity: "Looking for a job", answers: [
+  person({ id: "aisha", name: "Aisha Rahman", sid: "22006011", phone: "07700 900115", course: "BA Business", subject: "Business", month: "Jul 2025", rag: "green", uni: "green", league: "amber", buffer: "track", days: 70, engagement: "full", adviser: "Jas Patel", last: "4 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Graduate scheme; qualification gave an advantage", next: "Nothing else to do", completion: 100, activity: "Employed", answers: employed("Hosted page").slice(0, 4) }),
+  person({ id: "noah", name: "Noah Clarke", sid: "22006022", phone: "07700 900116", course: "BSc Computing", subject: "Computing", month: "Jul 2025", rag: "amber", uni: "red", league: "amber", buffer: "risk", days: 22, engagement: "partial", adviser: "Unassigned", last: "9 Nov", consent: "WhatsApp", suppressed: false, reason: "Looking for work after a short contract ended", next: "Assign an adviser, then give them a call", completion: 42, activity: "Looking for a job", answers: [
     { n: "01", question: "Main activity", answer: "Looking for a job", via: "WhatsApp" },
     { n: "02", question: "Had interviews", answer: "Yes", via: "WhatsApp" },
   ] }),
-  person({ id: "freya", name: "Freya Holt", sid: "BNU-2025-06033", phone: "07700 900117", course: "BSc Nursing", subject: "Nursing", month: "Sep 2025", rag: "green", uni: "green", league: "green", buffer: "track", days: 96, engagement: "full", adviser: "Marcus Lee", last: "1 Nov", consent: "Email only", suppressed: false, reason: "Full-time; using skills learned", next: "Nothing: Jisc ready", completion: 100, activity: "Employed", answers: employed("Email link") }),
-  person({ id: "omar", name: "Omar Farooq", sid: "BNU-2025-06044", phone: "07700 900118", course: "BSc Policing", subject: "Policing", month: "Jun 2025", rag: "amber", uni: "amber", league: "red", buffer: "overdue", days: 8, engagement: "clicked", adviser: "Marcus Lee", last: "8 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Opened the page, has not started", next: "WhatsApp reminder in 6h (automatic)", completion: 0, activity: "—", answers: [] }),
-  person({ id: "leah", name: "Leah Patel", sid: "BNU-2025-06055", phone: "07700 900119", course: "BA Marketing", subject: "Marketing", month: "Jul 2025", rag: "green", uni: "amber", league: "green", buffer: "done", days: 0, engagement: "full", adviser: "Jas Patel", last: "28 Oct", consent: "WhatsApp · Email", suppressed: false, reason: "Employed part-time; plans mostly fit", next: "Nothing needed", completion: 100, activity: "Employed", answers: [
+  person({ id: "freya", name: "Freya Holt", sid: "22006033", phone: "07700 900117", course: "BSc Nursing", subject: "Nursing", month: "Sep 2025", rag: "green", uni: "green", league: "green", buffer: "track", days: 96, engagement: "full", adviser: "Marcus Lee", last: "1 Nov", consent: "Email only", suppressed: false, reason: "Full-time; using skills learned", next: "No action — ready for the Jisc survey", completion: 100, activity: "Employed", answers: employed("Email link") }),
+  person({ id: "omar", name: "Omar Farooq", sid: "22006044", phone: "07700 900118", course: "BSc Policing", subject: "Policing", month: "Jun 2025", rag: "amber", uni: "amber", league: "red", buffer: "overdue", days: 8, engagement: "clicked", adviser: "Marcus Lee", last: "8 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Opened the page, has not started", next: "WhatsApp reminder goes out in about 6 hours", completion: 0, activity: "—", answers: [] }),
+  person({ id: "leah", name: "Leah Patel", sid: "22006055", phone: "07700 900119", course: "BA Marketing", subject: "Marketing", month: "Jul 2025", rag: "green", uni: "amber", league: "green", buffer: "done", days: 0, engagement: "full", adviser: "Jas Patel", last: "28 Oct", consent: "WhatsApp · Email", suppressed: false, reason: "Employed part-time; plans mostly fit", next: "Nothing else to do", completion: 100, activity: "Employed", answers: [
     { n: "01", question: "Main activity", answer: "Employed / self-employed", via: "Hosted page" },
     { n: "02", question: "Employment type", answer: "Part-time employment", via: "Hosted page" },
     { n: "03", question: "Fits future plans", answer: "Agree", via: "Hosted page" },
   ] }),
-  person({ id: "hugo", name: "Hugo Bennett", sid: "BNU-2025-06066", phone: "07700 900120", course: "BA Music", subject: "Music", month: "Jul 2025", rag: "red", uni: "amber", league: "red", buffer: "risk", days: 15, engagement: "full", adviser: "Sinead Byrne", last: "2 Nov", consent: "WhatsApp", suppressed: false, reason: "Portfolio work and low earnings", next: "Careers to call", completion: 100, activity: "Working on a portfolio", answers: [
+  person({ id: "hugo", name: "Hugo Bennett", sid: "22006066", phone: "07700 900120", course: "BA Music", subject: "Music", month: "Jul 2025", rag: "red", uni: "amber", league: "red", buffer: "risk", days: 15, engagement: "full", adviser: "Sinead Byrne", last: "2 Nov", consent: "WhatsApp", suppressed: false, reason: "Portfolio work and low earnings", next: "Careers will call", completion: 100, activity: "Working on a portfolio", answers: [
     { n: "01", question: "Main activity", answer: "Working on a professional portfolio", via: "WhatsApp" },
     { n: "02", question: "Fits future plans", answer: "Neither agree nor disagree", via: "WhatsApp" },
   ] }),
-  person({ id: "nina", name: "Nina Kowalski", sid: "BNU-2025-06077", phone: "07700 900121", course: "BA Film & TV", subject: "Film & TV", month: "Jul 2025", rag: "green", uni: "green", league: "amber", buffer: "track", days: 80, engagement: "full", adviser: "Sinead Byrne", last: "29 Oct", consent: "Email only", suppressed: false, reason: "In further study", next: "Nothing: Jisc ready", completion: 100, activity: "In education", answers: [
+  person({ id: "nina", name: "Nina Kowalski", sid: "22006077", phone: "07700 900121", course: "BA Film & TV", subject: "Film & TV", month: "Jul 2025", rag: "green", uni: "green", league: "amber", buffer: "track", days: 80, engagement: "full", adviser: "Sinead Byrne", last: "29 Oct", consent: "Email only", suppressed: false, reason: "In further study", next: "No action — ready for the Jisc survey", completion: 100, activity: "In education", answers: [
     { n: "01", question: "Main activity", answer: "In education", via: "Hosted page" },
     { n: "02", question: "Course", answer: "MA Documentary, UAL", via: "Hosted page" },
   ] }),
-  person({ id: "callum", name: "Callum Wright", sid: "BNU-2025-06088", phone: "07700 900122", course: "BA Business", subject: "Business", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "risk", days: 29, engagement: "read", adviser: "Jas Patel", last: "6 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Read the invite; survey not opened", next: "Hosted page link by SMS in 4h (automatic)", completion: 0, activity: "—", answers: [] }),
-  person({ id: "yasmin", name: "Yasmin Ali", sid: "BNU-2025-06099", phone: "07700 900123", course: "BSc Nursing", subject: "Nursing", month: "Sep 2025", rag: "amber", uni: "green", league: "green", buffer: "track", days: 90, engagement: "partial", adviser: "Marcus Lee", last: "9 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Stopped after the salary question", next: "WhatsApp resume in 3h (automatic)", completion: 61, activity: "Employed", answers: employed("WhatsApp").slice(0, 3) }),
-  person({ id: "owen", name: "Owen Blake", sid: "BNU-2025-06110", phone: "07700 900124", course: "BSc Computing", subject: "Computing", month: "Jul 2025", rag: "green", uni: "green", league: "green", buffer: "done", days: 0, engagement: "full", adviser: "—", last: "—", consent: "WhatsApp · Email", suppressed: false, reason: "Full-time software role; skills in use", next: "Nothing: Jisc ready", completion: 100, activity: "Employed", answers: [
+  person({ id: "callum", name: "Callum Wright", sid: "22006088", phone: "07700 900122", course: "BA Business", subject: "Business", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "risk", days: 29, engagement: "read", adviser: "Jas Patel", last: "6 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Read the invite; survey not opened", next: "Survey link goes out by SMS in about 4 hours", completion: 0, activity: "—", answers: [] }),
+  person({ id: "yasmin", name: "Yasmin Ali", sid: "22006099", phone: "07700 900123", course: "BSc Nursing", subject: "Nursing", month: "Sep 2025", rag: "amber", uni: "green", league: "green", buffer: "track", days: 90, engagement: "partial", adviser: "Marcus Lee", last: "9 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Stopped after the salary question", next: "WhatsApp picks the survey up in about 3 hours", completion: 61, activity: "Employed", answers: employed("WhatsApp").slice(0, 3) }),
+  person({ id: "owen", name: "Owen Blake", sid: "22006110", phone: "07700 900124", course: "BSc Computing", subject: "Computing", month: "Jul 2025", rag: "green", uni: "green", league: "green", buffer: "done", days: 0, engagement: "full", adviser: "—", last: "—", consent: "WhatsApp · Email", suppressed: false, reason: "Full-time software role; skills in use", next: "No action — ready for the Jisc survey", completion: 100, activity: "Employed", answers: [
     { n: "01", question: "Main activity", answer: "Employed / self-employed", via: "WhatsApp" },
     { n: "02", question: "Job title and company", answer: "Junior developer, Example Labs", via: "WhatsApp" },
     { n: "03", question: "Using what I learned", answer: "Agree", via: "WhatsApp" },
     { n: "04", question: "Salary band", answer: "£30k–33k", via: "WhatsApp" },
   ] }),
+  person({ id: "idris", name: "Idris Cole", sid: "22006121", phone: "07700 900125", course: "BA Marketing", subject: "Marketing", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "risk", days: 18, engagement: "failed", adviser: "Unassigned", last: "—", consent: "WhatsApp · Email", suppressed: false, reason: "Example profile. The invite did not send; the number was not recognised", next: "Check the number, then send the invite again", completion: 0, activity: "—", answers: [] }),
 ]
 
 export type Campaign = (typeof CAMPAIGNS)[number]
@@ -306,8 +312,8 @@ export const IMPORTS = [
 ]
 
 export const DUPLICATES = [
-  { a: "Kofi Mensah", aId: "BNU-2025-01722", b: "K. Mensah", bId: "BNU-2025-01722", match: "Same student ID", diff: "Email differs (personal vs university)" },
-  { a: "Ella Brooks", aId: "BNU-2025-04102", b: "Ella Brooks-Hart", bId: "No student ID", match: "Name and date of birth", diff: "Second record has no student ID (Perlos import)" },
+  { a: "Kofi Mensah", aId: "22001722", b: "K. Mensah", bId: "22001722", match: "Same student ID", diff: "Email differs (personal vs university)" },
+  { a: "Ella Brooks", aId: "22004102", b: "Ella Brooks-Hart", bId: "No student ID", match: "Name and date of birth", diff: "Second record has no student ID (Perlos import)" },
 ]
 
 export const USERS = [
