@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "marklayer": {
+      "command": "node",
+      "args": ["node_modules/marklayer-mcp/dist/cli.js"],
+      "env": { "MARKLAYER_AGENT": "cursor" }
+    }
+  }
+}

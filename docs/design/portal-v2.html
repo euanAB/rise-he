@@ -328,6 +328,33 @@ body {
 .rh-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted-foreground); }
 .rh-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .rh-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.kpi__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.kpi__label { margin: 0; font-size: 13px; line-height: 18px; font-weight: 500; }
+.kpi__value { font: 600 28px/32px var(--font-mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.kpi__dial { display: grid; justify-items: center; gap: 2px; flex: none; width: 64px; }
+.kpi__dial > span { font-size: 10px; line-height: 12px; color: var(--muted-foreground); text-align: center; }
+.kpi__ring { --p: 0; --c: var(--primary); width: 58px; height: 58px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: radial-gradient(closest-side, var(--surface) 70%, transparent 72%), conic-gradient(var(--c) calc(var(--p) * 1%), var(--surface-muted) 0); }
+.kpi__ring b { font: 600 10px/1 var(--font-mono); letter-spacing: -.02em; }
+.kpi__ring--mix { background: radial-gradient(closest-side, var(--surface) 70%, transparent 72%), conic-gradient(var(--rag-red) 0 calc(var(--a) * 1%), var(--rag-amber) calc(var(--a) * 1%) calc(var(--b) * 1%), var(--rag-green) calc(var(--b) * 1%) 100%); }
+.kpi__track { position: relative; }
+.kpi__track:has(.kpi__tick) { margin-top: 12px; }
+.kpi__tick { position: absolute; top: -3px; width: 2px; height: 14px; margin-left: -1px; border-radius: 1px; background: var(--foreground); }
+.kpi__tick::after { content: attr(data-mark); position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); font: 500 10px/1 var(--font-mono); color: var(--muted-foreground); white-space: nowrap; }
+.kpi__cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 12px; font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+.kpi__cap > span { white-space: nowrap; }
+.kpi__spark { display: block; width: 100%; height: 48px; color: var(--primary); }
+.kpi__spark polygon { fill: color-mix(in oklch, var(--primary) 14%, transparent); stroke: none; }
+.kpi__spark polyline { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.kpi__spark circle { fill: currentColor; }
+.kpi__years { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.kpi__yr { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; min-width: 0; }
+.kpi__yr i { display: block; width: 22px; border-radius: 4px 4px 2px 2px; background: var(--chart-3); }
+.kpi__yr.is-now i { background: var(--primary); }
+.kpi__yr b { font-size: 11px; font-weight: 600; }
+.kpi__yr span { font-size: 11px; color: var(--muted-foreground); }
+.kpi .rh-stack-bar { height: 10px; border-radius: var(--radius-full); }
 
 /* Links and headline counts */
 .rh-link { color: var(--link); text-decoration: none; }
@@ -545,7 +572,8 @@ body.is-dragging .dz span, .is-picking .dz span { display: block; }
 .sheet > table th, .sheet > table td { display: table-cell; }
 .sheet thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); overflow: visible; }
 .sheet thead tr:first-child th { height: 40px; padding-top: 0; padding-bottom: 0; }
-.sheet thead tr.filterrow th { top: 40px; z-index: 1; padding: 6px 8px; background: var(--surface); }
+.sheet thead tr.filterrow th { top: 40px; z-index: 2; padding: 6px 8px; background: var(--surface); }
+.sheet thead tr.filterrow th.stick { z-index: 6; }
 .sheet thead tr.filterrow select { width: 100%; max-width: 168px; min-width: 0; }
 .sheet .stick { position: sticky; left: 0; z-index: 2; background: var(--surface); border-right: 1px solid var(--border); }
 .sheet thead .stick { z-index: 5; }
@@ -1338,6 +1366,7 @@ body.nav-collapsed .umenu { left: 8px; right: auto; }
 /* Layout follows the space the page actually has */
 @container main (max-width: 1180px) {
   .g-5, .rh-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .askcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qfb, .flowb { grid-template-columns: 200px minmax(0, 1fr); }
   .qfb > :last-child, .flowb > :last-child { grid-column: 1 / -1; }
@@ -1362,7 +1391,7 @@ body.nav-collapsed .umenu { left: 8px; right: auto; }
   .metric-hero { flex-direction: column; align-items: flex-start; }
 }
 @container main (max-width: 760px) {
-  .g-5, .g-4, .g-2, .rh-strip, .askcards, .setup-grid, .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .g-5, .g-4, .g-2, .kpis, .rh-strip, .askcards, .setup-grid, .form-grid { grid-template-columns: minmax(0, 1fr); }
   .qfb, .flowb, .builder, .phone-ws { grid-template-columns: minmax(0, 1fr); }
   .askhero h2 { font-size: 24px; line-height: 30px; }
   .rh-headline { flex-wrap: wrap; gap: var(--space-5); }
@@ -1399,6 +1428,12 @@ html.dock-resizing, html.dock-resizing * { cursor: ew-resize !important; user-se
 /* Traffic-light pairs, next-action pills, progress */
 .lights { display: inline-flex; gap: 4px; flex-wrap: wrap; }
 .lights__l .rh-badge { font-size: 11px; }
+.sheet thead th .ppl-signal { width: auto; min-width: 9.5rem; max-width: 11rem; }
+.grid th.sheet-tools, .grid td.sheet-tools, .grid th.indics, .grid td.indics { max-width: none; overflow: visible; }
+.ppl-remove { margin-left: 8px; font-size: 12px; }
+.lightpick { display: inline-flex; border: 0; padding: 0; margin: 0; background: none; cursor: pointer; border-radius: 999px; font: inherit; }
+.lightpick.is-on { box-shadow: 0 0 0 2px var(--foreground); }
+.sheet--pan .lightpick, .sheet--pan select { cursor: pointer; }
 .npill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; background: var(--surface-muted); color: var(--muted-foreground); border: 1px solid var(--border); }
 .npill--auto { background: #eef4ff; color: #2347a8; border-color: #d6e2ff; }
 .npill--call, .npill--rebook { background: #fff4e5; color: #8a4b00; border-color: #ffe0b3; }
@@ -1869,7 +1904,7 @@ a.outlook:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 }
 @media (max-width: 1100px) {
   .g-5, .rh-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-4, .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g-21, .g-12, .g-3 { grid-template-columns: minmax(0, 1fr); }
   .rh-strip__item + .rh-strip__item { border-left: 0; }
 }
@@ -1891,7 +1926,7 @@ a.outlook:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   .dockresize { display: none; }
 }
 @media (max-width: 560px) {
-  .g-5, .g-4, .g-2, .rh-strip { grid-template-columns: minmax(0, 1fr); }
+  .g-5, .g-4, .g-2, .kpis, .rh-strip { grid-template-columns: minmax(0, 1fr); }
   .rh-headline { flex-wrap: wrap; gap: var(--space-5); }
   .rh-pagehead .rh-row { width: 100%; }
 }
@@ -3168,11 +3203,79 @@ PAGES["campaign-report"] = () => {
     ["WhatsApp · Resume from saved question","Partial completers · 268","27 Oct 2026","268","88.1%","61.2%","34.7%"],
     ["Careers · Phone-assist calls","Clicked, not started · 41","From 30 Oct","41","—","—","51.2%"]
   ];
+  const invited = ENGAGEMENT_COUNTS.invited;
+  const doneN = ENGAGEMENT_COUNTS.completed;
+  const partN = ENGAGEMENT_COUNTS.inProgress;
+  const idleN = invited - doneN - partN;
+  const rate = Math.round(doneN / invited * 1000) / 10;
+  const startedN = FUNNEL.find(row => row[0] === "Started")[1];
+  const starterRate = Math.round(doneN / startedN * 1000) / 10;
+  const prog = KPIS.find(k => k.label === "Progression");
+  const response = KPIS.find(k => k.label === "Response rate");
+  const evidenceTarget = OBJECTIVES.find(o => o.id === "o6").target;
+  const progTarget = OBJECTIVES.find(o => o.id === "o1").target;
+  const bench = OFS_BENCHMARK.value;
+  const supportN = RAG.red + RAG.amber;
+  const supportPct = Math.round(supportN / doneN * 1000) / 10;
+  const redShare = RAG.red / doneN * 100;
+  const amberShare = (RAG.red + RAG.amber) / doneN * 100;
+  const targetGap = Math.round((evidenceTarget - rate) * 10) / 10;
+  const sparkPts = (values, w = 160, h = 44) => {
+    const max = Math.max(...values), min = Math.min(...values);
+    return values.map((v, i) => {
+      const x = (i / (values.length - 1)) * (w - 4) + 2;
+      const y = h - 4 - ((v - min) / (max - min || 1)) * (h - 10);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+  };
+  const sparkEnd = (values, w = 160, h = 44) => {
+    const max = Math.max(...values), min = Math.min(...values), last = values[values.length - 1];
+    return { x: (w - 2).toFixed(1), y: (h - 4 - ((last - min) / (max - min || 1)) * (h - 10)).toFixed(1) };
+  };
+  const sparkLine = sparkPts(DAILY_COMPLETIONS.current);
+  const sparkLast = sparkEnd(DAILY_COMPLETIONS.current);
+  const yearBars = YOY.progression.map((v, i) => {
+    const label = YOY.labels[i].replace(" grads", "");
+    const h = Math.round((v - 64) / 10 * 36) + 18;
+    return `<div class="kpi__yr ${i === YOY.progression.length - 1 ? "is-now" : ""}"><i style="height:${h}px"></i><b class="rh-mono">${v.toFixed(1)}</b><span>${label}</span></div>`;
+  }).join("");
   const summary = `
     <div class="rh-banner rh-banner--info"><span class="rh-banner__mark">i</span><div>Recipients, engagement and outcomes are totalled across every message in this campaign. Each graduate counts once, under the route where they answered.</div></div>
-    <section class="rh-card" style="padding:24px"><div class="g g-4">
-      ${[["842","Graduates fully completed"],["46.8%","Completion rate"],["71.4%","Progression · early RISE proxy"],["365","Need careers support"]].map(k => `<div><div class="rh-headline__value">${k[0]}</div><div style="font-weight:500;margin-top:4px">${k[1]}</div></div>`).join("")}
-    </div><div style="margin-top:20px">${table(["Channel","#Graduates reached","#Fully completed","#Completion rate","#Need support"], [["WhatsApp","1,764","780","44.2%","338"],["Email","702","69","9.8%","21"],["Careers phone-assist","41","21","51.2%","6"]].map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td class="rh-num rh-mono">${v}</td>`).join("")}</tr>`))}</div></section>
+    <div class="kpis">
+      <article class="kpi">
+        <div class="kpi__top"><div><p class="kpi__label">Graduates fully completed</p><div class="rh-headline__value">${fmt(doneN)}</div></div>
+          <div class="kpi__dial"><div class="kpi__ring" style="--p:${rate}" aria-hidden="true"><b>${rate.toFixed(1)}%</b></div><span>of invited</span></div></div>
+        <svg class="kpi__spark" viewBox="0 0 160 44" role="img" aria-label="Completions rose from ${DAILY_COMPLETIONS.current[0]} on day 1 to ${DAILY_COMPLETIONS.current[DAILY_COMPLETIONS.current.length - 1]} on day 30"><polygon points="${sparkLine} ${sparkLast.x},42 2,42"/><polyline points="${sparkLine}"/><circle cx="${sparkLast.x}" cy="${sparkLast.y}" r="2.4"/></svg>
+        <div class="rh-stack-bar" role="img" aria-label="${fmt(doneN)} fully completed, ${fmt(partN)} part-way, ${fmt(idleN)} not started, of ${fmt(invited)} invited"><span style="flex:${doneN};background:var(--primary)"></span><span style="flex:${partN};background:var(--info)"></span><span style="flex:${idleN};background:var(--chart-3)"></span></div>
+        <div class="rh-legend"><span><i style="background:var(--primary)"></i>${fmt(doneN)} completed</span><span><i style="background:var(--info)"></i>${fmt(partN)} part-way</span><span><i style="background:var(--chart-3)"></i>${fmt(idleN)} not started</span></div>
+        <div class="kpi__cap"><span>${fmt(doneN)} of ${fmt(invited)} invited</span><span>${delta(45.2, "%")} vs 2024</span></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi__top"><div><p class="kpi__label">Completion rate</p><div class="rh-headline__value">${rate.toFixed(1)}%</div></div>
+          <div class="kpi__dial"><div class="kpi__ring" style="--p:${Math.min(100, rate / evidenceTarget * 100)};--c:var(--teal)" aria-hidden="true"><b>${Math.round(rate / evidenceTarget * 100)}%</b></div><span>of target</span></div></div>
+        <div class="kpi__track"><div class="rh-bar" style="height:8px"><span style="width:${rate}%;background:var(--primary)"></span></div><i class="kpi__tick" style="left:${evidenceTarget}%" data-mark="${evidenceTarget}%" title="${evidenceTarget}% evidence target"></i></div>
+        <div class="kpi__cap"><span>${fmt(doneN)} ÷ ${fmt(invited)} invited</span><span>${targetGap.toFixed(1)} pts under ${evidenceTarget}%</span></div>
+        <div class="kpi__track"><div class="rh-bar" style="height:8px"><span style="width:${starterRate}%;background:var(--teal)"></span></div></div>
+        <div class="kpi__cap"><span>${fmt(doneN)} ÷ ${fmt(startedN)} who started</span><span>${starterRate.toFixed(1)}% of starters</span></div>
+        <div class="kpi__cap"><span>${delta(response.delta)} vs Class of 2024</span></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi__top"><div><p class="kpi__label">Progression · early RISE proxy</p><div class="rh-headline__value">${prog.value.toFixed(1)}%</div></div>
+          <div class="kpi__dial"><div class="kpi__ring" style="--p:${prog.value};--c:var(--rag-green)" aria-hidden="true"><b>${prog.value.toFixed(1)}%</b></div><span>proxy</span></div></div>
+        <div class="kpi__track"><div class="rh-bar" style="height:8px"><span style="width:${prog.value}%;background:var(--rag-green)"></span></div><i class="kpi__tick" style="left:${bench}%" data-mark="${bench}%" title="${bench}% illustrative line"></i></div>
+        <div class="kpi__cap"><span>n=${fmt(prog.n)} · not an official figure</span><span>+${(prog.value - bench).toFixed(1)} pts vs ${bench}% line</span></div>
+        <div class="kpi__years" role="img" aria-label="Progression proxy by graduating year. 2023 ${YOY.progression[0]} percent, 2024 ${YOY.progression[1]} percent, 2025 ${YOY.progression[2]} percent.">${yearBars}</div>
+        <div class="kpi__cap"><span>${delta(prog.delta)} vs Class of 2024</span><span>${(prog.value - progTarget).toFixed(1)} pts over the ${progTarget}% objective</span></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi__top"><div><p class="kpi__label">Need careers support</p><div class="rh-headline__value">${fmt(supportN)}</div></div>
+          <div class="kpi__dial"><div class="kpi__ring kpi__ring--mix" style="--a:${redShare.toFixed(1)};--b:${amberShare.toFixed(1)}" aria-hidden="true"><b>${supportPct.toFixed(1)}%</b></div><span>of completers</span></div></div>
+        <div class="rh-stack-bar" role="img" aria-label="${fmt(RAG.red)} red, ${fmt(RAG.amber)} amber, ${fmt(RAG.green)} green, of ${fmt(doneN)} completed"><span style="flex:${RAG.red};background:var(--rag-red)"></span><span style="flex:${RAG.amber};background:var(--rag-amber)"></span><span style="flex:${RAG.green};background:var(--rag-green)"></span></div>
+        <div class="rh-legend"><span><i style="background:var(--rag-red)"></i>${fmt(RAG.red)} red</span><span><i style="background:var(--rag-amber)"></i>${fmt(RAG.amber)} amber</span><span><i style="background:var(--rag-green)"></i>${fmt(RAG.green)} green</span></div>
+        <div class="kpi__cap"><span>${supportPct.toFixed(1)}% of completers</span><span>Red or amber on the TEF lens</span></div>
+      </article>
+    </div>
+    <section class="rh-card"><div class="rh-card__head"><div><h2 class="rh-card__title">By channel</h2><p class="rh-card__sub">Each graduate is counted once, on the route where they answered</p></div></div><div class="rh-card__body">${table(["Channel","#Graduates reached","#Fully completed","#Completion rate","#Need support"], [["WhatsApp","1,764","780","44.2%","338"],["Email","702","69","9.8%","21"],["Careers phone-assist","41","21","51.2%","6"]].map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td class="rh-num rh-mono">${v}</td>`).join("")}</tr>`))}</div></section>
     <section class="rh-card"><div class="rh-card__head"><div><h2 class="rh-card__title">View responses</h2><p class="rh-card__sub">Every completed answer, line by line or as a data view</p></div><button class="rh-btn rh-btn--primary rh-btn--sm" data-tab="rep:responses">View all responses</button></div><div class="rh-card__body"><div class="rh-stack" style="gap:8px">${RESPONSES.slice(0, 3).map(r => `<div class="split" style="border-bottom:1px solid var(--border);padding-bottom:8px"><span><b style="font-weight:500">${r.name}</b> <span class="rh-label-sm">${r.course}</span></span><span class="rh-label-sm">${ACT_SHORT[r.activity - 1]} · fits plans: ${LIK_SHORT[r.fit - 1]} · life ${r.life}/10</span>${rag(r.rag)}</div>`).join("")}</div></div></section>
     ${card("Campaign channel engagement", "Graduates by furthest step reached", `<div class="chart"><canvas id="cChan" role="img" aria-label="Stacked bars of engagement by channel"></canvas></div>`)}
     ${card("Delivery", "WhatsApp read receipts are not always available; missing reads show as unknown", table(["Channel","#Recipients","#Delivered","#Delivery rate","#Failed","#Read unknown","#Opted out"], [["WhatsApp","1,800","1,764","98.0%","36","312","4"],["Email","702","694","98.9%","8","—","1"]].map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td class="rh-num rh-mono">${v}</td>`).join("")}</tr>`)))}
@@ -3326,7 +3429,7 @@ const fmodeSeg = () => `<div class="split"><div class="rh-seg" role="group" aria
 
 PAGES.setup = () => {
   const t = curTab("setup", "institution");
-  const SUB = [["institution","Institution"],["users","Users & roles"],["cohorts","Cohorts & timing"],["branding","Branding & domain"],["sso","Security & SSO"],["gdpr","Data & GDPR"],["audit","Audit"]];
+  const SUB = [["institution","Institution"],["users","Users & roles"],["cohorts","Cohorts & timing"],["branding","Branding & domain"],["sso","Security & SSO"],["gdpr","Data & GDPR"],["audit","Audit"],["feedback","Feedback"]];
   let panel = "";
   if (t === "institution") panel = card("Institution", "Shown to graduates on hosted pages and WhatsApp", `<div class="form-grid">
     <div class="rh-field"><label class="rh-field__label" for="instName">Organisation</label>${orgField("instName", state.inst || INSTITUTION.name, "inst")}<span class="rh-field__help">Search ${UK_HE.length} UK higher education providers.</span></div>
@@ -3354,6 +3457,7 @@ PAGES.setup = () => {
     card("Subject access and erasure", "", table(["Request","Graduate","Received","Status"], [`<tr><td>Subject access</td><td>Grace Walsh</td><td class="rh-mono">2 Nov 2026</td><td><span class="rh-badge rh-badge--info">In progress · due 2 Dec</span></td></tr>`]));
   if (t === "audit") panel = card("Audit log", "Append-only: logins, locks, roles, configuration, sends, imports, exports", table(["When","Who","Action","Detail"], AUDIT.map(a => `<tr><td class="rh-mono">${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td><td class="rh-muted">${a[3]}</td></tr>`)));
   if (t === "tickets") panel = card("Support tickets", "Don't attach graduate data or passwords", table(["Ticket","Subject","Priority","Status","#Updated"], [`<tr><td class="rh-mono">RH-1042</td><td>Custom domain stuck on issuing certificate</td><td><span class="rh-badge rh-badge--amber">Medium</span></td><td><span class="rh-badge rh-badge--info">Waiting on RISE</span></td><td class="rh-num rh-mono">9 Nov</td></tr>`, `<tr><td class="rh-mono">RH-1029</td><td>Perlos export column mapping</td><td><span class="rh-badge rh-badge--neutral">Low</span></td><td><span class="rh-badge rh-badge--green">Resolved</span></td><td class="rh-num rh-mono">16 Oct</td></tr>`]), `<button class="rh-btn rh-btn--primary rh-btn--sm" data-toast="New ticket form opened (demo)">New ticket</button>`);
+  if (t === "feedback") panel = `<div id="feedback-notes"></div>`;
   return {
     head: head({ crumbs: [["Settings"]], title: "Settings", sub: `${INSTITUTION.name} · changes are audited` }),
     body: `<div class="setup"><nav class="subnav" aria-label="Settings sections">${SUB.map(([id, l]) => `<a class="rh-nav" href="#setup" data-tab="setup:${id}" ${t === id ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav><div class="rh-stack" style="gap:20px;min-width:0">${panel}</div></div>`
@@ -4449,7 +4553,7 @@ const NAV_SUBS = {
   analytics: ["dash", [["dash","Dashboards"],["metrics","Metrics"],["bench","Benchmarks"],["deliver","Deliverability"],["custom","Custom reports"]]],
   students: ["profiles", [["profiles","Profiles"],["cohorts","Cohorts & lists"],["upload","Upload"],["linking","Student linking"],["live","Live connection"]]],
   careers: ["overview", [["overview","Overview"],["caseload","Caseload"],["phone","Phone assist"],["outreach","Outreach"],["flow","Workload flow"],["team","Team analytics"]]],
-  setup: ["institution", [["institution","Institution"],["users","Users & roles"],["cohorts","Cohorts & timing"],["branding","Branding & domain"],["sso","Security & SSO"],["gdpr","Data & GDPR"],["audit","Audit"]]],
+  setup: ["institution", [["institution","Institution"],["users","Users & roles"],["cohorts","Cohorts & timing"],["branding","Branding & domain"],["sso","Security & SSO"],["gdpr","Data & GDPR"],["audit","Audit"],["feedback","Feedback"]]],
   billing: ["overview", [["overview","Overview"],["invoices","Payments & invoices"],["prefs","Preferences"]]]
 };
 const CHEV = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
@@ -5433,14 +5537,65 @@ const lightPair = g => `<span class="lights" title="TEF lens · League table lig
 function goalLens() { return state.glens === "tef" || state.glens === "uni" ? state.glens : "both"; }
 function activeLights(g) { const lens = goalLens(); if (lens === "tef") return [g.rag]; if (lens === "uni") return [uniLight(g)]; return [g.rag, uniLight(g)]; }
 function matchSupport(g, colour) { if (!colour) return true; return activeLights(g).some(light => light === colour); }
+function peopleMatchLight(g, colour) { if (!colour) return true; if (state.pplLightWhich === "tef") return g.rag === colour; if (state.pplLightWhich === "uni") return uniLight(g) === colour; return matchSupport(g, colour); }
+function peoplePickValue() { if (state.pplLightWhich && state.gsupport) return state.gsupport; if (typeof state.pplPick === "string") return state.pplPick; if (state.gsupport) return state.gsupport; return peopleSignal() === "uni" ? "uni" : ""; }
 function lensMarks(g) { const lens = goalLens(); const mark = (light, word) => rag(light).replace(/>(Red|Amber|Green|Not yet answered)</, ">" + word + "<"); if (lens === "tef") return mark(g.rag, "TEF"); if (lens === "uni") return mark(uniLight(g), "League table"); return lightPair(g); }
 function peopleStage(g) { if (isJiscReady(g)) return ["ready", "Jisc ready"]; if (g.completion === 100 && activeLights(g).some(light => light === "red" || light === "amber")) return ["support", "Complete · needs support"]; if (g.completion === 100) return ["done", "Complete"]; if (g.eng === "partial") return ["part", "Part-way"]; if (g.eng === "failed") return ["fail", "Invite failed"]; return ["none", "Not started"]; }
 function adviserBtn(name) { if (!name || name === "—" || name === "-") return `<span class="rh-muted">No adviser</span>`; return `<button type="button" class="linkbtn" data-cowner="${esc(name)}">${esc(name)}</button>`; }
+const lightRank = { red: 0, amber: 1, green: 2, none: 3 };
+function loadPeopleCols() {
+  if (state.pplSignal !== "tef" && state.pplSignal !== "uni") {
+    let saved = "tef";
+    try { saved = sessionStorage.getItem("rise-people-signal") || "tef"; } catch (e) {}
+    state.pplSignal = saved === "uni" ? "uni" : "tef";
+  }
+  if (typeof state.pplLt !== "boolean") {
+    let on = true;
+    try { on = sessionStorage.getItem("rise-people-lt") !== "0"; } catch (e) {}
+    state.pplLt = on;
+  }
+}
+function peopleSignal() { return state.pplSignal === "uni" ? "uni" : "tef"; }
+function peopleLtOn() { return peopleSignal() !== "uni" && state.pplLt !== false; }
+function progressionLight(g) {
+  const a = gradAnswers(g).a || {};
+  if (!hasAns(a, "activity")) return "none";
+  if (a.activity === 1 && !hasAns(a, "qualReq")) return "none";
+  const pos = a.activity === 2 || a.activity === 5 || (a.activity === 1 && a.qualReq <= 4);
+  return pos ? "green" : "red";
+}
+function skillsLight(g) {
+  const a = gradAnswers(g).a || {};
+  if (!hasAns(a, "useSkills")) return "none";
+  return a.useSkills <= 2 ? "green" : "red";
+}
+function indicatorChip(name, light) {
+  const status = light === "none" ? "Not answered" : RAG_LABEL[light];
+  const cls = light === "none" ? "neutral rh-badge--hollow" : light;
+  const tip = name + ": " + status + ". A support reading from the check-in, not an official TEF grade.";
+  return `<span class="rh-badge rh-badge--${cls}" title="${esc(tip)}" aria-label="${esc(tip)}">${esc(name)}</span>`;
+}
+function indicatorMarks(g) {
+  return `<span class="lights">${indicatorChip("Progression", progressionLight(g))}${indicatorChip("Use of skills", skillsLight(g))}</span>`;
+}
+function sheetLightMark(g, which) {
+  const light = which === "uni" ? uniLight(g) : g.rag;
+  const word = which === "uni" ? "League table" : "TEF";
+  const badge = rag(light).replace(/>(Red|Amber|Green|Not yet answered)</, ">" + word + "<");
+  const on = state.gsupport === light && state.pplLightWhich === which;
+  const tip = "Show only graduates with this " + word + " light. Click again to clear.";
+  return `<button type="button" class="lightpick${on ? " is-on" : ""}" data-picklight="${which}:${light}" aria-pressed="${on ? "true" : "false"}" title="${esc(tip)}">${badge}</button>`;
+}
+function peopleLights(g) {
+  const bits = [`<span class="lights__l">${sheetLightMark(g, peopleSignal())}</span>`];
+  if (peopleLtOn()) bits.push(`<span class="lights__l">${sheetLightMark(g, "uni")}</span>`);
+  return `<span class="lights">${bits.join("")}</span>`;
+}
 function goalLensBar() { const lens = goalLens(); const opt = (id, label) => `<button type="button" class="rh-seg__opt" data-glens="${id}" aria-pressed="${lens === id}">${label}</button>`; return `<div class="goallens"><span class="rh-field__label">Goals</span><div class="rh-seg" role="group" aria-label="Filter by goals">${opt("tef", "TEF goals")}${opt("uni", "League table goals")}${opt("both", "Both")}</div></div>`; }
 function reportTabs(html) { return `<div class="reportbar">${html}${goalLensBar()}</div>`; }
 function takeSheetAnim() { const on = !!state.sheetAnim; state.sheetAnim = false; return on ? "rise-sheet" : ""; }
 function sheetOrder(key, fallback, pin) { if (!state[key]) { try { const saved = JSON.parse(sessionStorage.getItem("rise-sheet:" + key) || "null"); if (Array.isArray(saved)) state[key] = saved; } catch (e) {} } const base = Array.isArray(state[key]) ? state[key] : fallback; const known = base.filter(id => fallback.includes(id)); const missing = fallback.filter(id => !known.includes(id)); const order = known.concat(missing); if (pin === false) { state[key] = order; return order; } const frozen = fallback[0]; const next = order[0] === frozen ? order : [frozen].concat(order.filter(id => id !== frozen)); state[key] = next; return next; }
-function reviewDock(g) { if (!g) return ""; const next = nextAction(g)[1]; return `<aside class="reviewdock"><h2>Review</h2><p class="rh-label-sm">Example record. Opening it does not send anything.</p><dl><dt>Name</dt><dd>${gradLink(g)}</dd><dt>Student ID</dt><dd class="rh-mono">${esc(g.sid)}</dd><dt>Course</dt><dd>${esc(g.course)}</dd><dt>Lights</dt><dd>${lensMarks(g)}</dd><dt>Next action</dt><dd>${esc(next)}</dd><dt>Adviser</dt><dd>${adviserBtn(g.adviser)}</dd><dt>Why</dt><dd>${esc(g.reason || "")}</dd></dl><button type="button" class="rh-btn rh-btn--ghost rh-btn--sm" data-preview="">Close</button></aside>`; }
+function reviewDock(g, extra) { if (!g) return ""; const next = nextAction(g)[1]; const lights = extra && extra.lights ? extra.lights : lensMarks(g); const more = extra && extra.rows ? extra.rows : ""; return `<aside class="reviewdock"><h2>Review</h2><p class="rh-label-sm">Example record. Opening it does not send anything.</p><dl><dt>Name</dt><dd>${gradLink(g)}</dd><dt>Student ID</dt><dd class="rh-mono">${esc(g.sid)}</dd><dt>Course</dt><dd>${esc(g.course)}</dd><dt>Lights</dt><dd>${lights}</dd>${more}<dt>Next action</dt><dd>${esc(next)}</dd><dt>Adviser</dt><dd>${adviserBtn(g.adviser)}</dd><dt>Why</dt><dd>${esc(g.reason || "")}</dd></dl><button type="button" class="rh-btn rh-btn--ghost rh-btn--sm" data-preview="">Close</button></aside>`; }
 function orgLights() {
   const done = POOL.filter(g => g.completion === 100); const tefG = done.filter(g => g.rag === "green").length / done.length * 100;
   const objOk = OBJECTIVES.filter(o => objRag(o) === "green").length;
@@ -5968,28 +6123,38 @@ const STAGE = g => isJiscReady(g) ? ["ready", "Jisc ready"] : g.completion === 1
 function peopleDirectory(opts) {
   const lead = (opts && opts.lead) || "";
   const engagement = (opts && opts.engagement) || "";
+  loadPeopleCols();
   const base = engagement ? POOL.filter(g => g.eng === engagement) : POOL;
   const sf = state.pstage || "all", q = (state.rq || "").toLowerCase(), F = state.pplF || {}, support = state.gsupport || "";
   const stageOk = (g, key) => !key || peopleStage(g)[0] === key;
-  let rows = base.filter(g => (sf === "all" || peopleStage(g)[0] === sf) && stageOk(g, F.stage) && (!F.course || g.course === F.course) && (!F.adviser || g.adviser === F.adviser) && matchSupport(g, support) && (!q || (g.name + " " + g.sid + " " + g.course).toLowerCase().includes(q)));
+  let rows = base.filter(g => (sf === "all" || peopleStage(g)[0] === sf) && stageOk(g, F.stage) && (!F.course || g.course === F.course) && (!F.adviser || g.adviser === F.adviser) && peopleMatchLight(g, support) && (!q || (g.name + " " + g.sid + " " + g.course).toLowerCase().includes(q)));
+  const SORT = { name: g => g.name, sid: g => g.sid, course: g => g.course, progress: g => g.completion, stage: g => peopleStage(g)[1], next: g => nextAction(g)[1], adviser: g => g.adviser, signal: g => lightRank[peopleSignal() === "uni" ? uniLight(g) : g.rag] ?? 3, lt: g => lightRank[uniLight(g)] ?? 3, indicators: g => (lightRank[progressionLight(g)] ?? 3) * 4 + (lightRank[skillsLight(g)] ?? 3) };
+  if (!SORT[state.pplSort]) state.pplSort = "name";
   const sk = state.pplSort || "name", dir = state.pplDir || 1;
-  const SORT = { name: g => g.name, sid: g => g.sid, course: g => g.course, progress: g => g.completion, stage: g => peopleStage(g)[1], next: g => nextAction(g)[1], adviser: g => g.adviser, lights: g => activeLights(g)[0] || "" };
   rows.sort((a, b) => { const x = SORT[sk](a), y = SORT[sk](b); return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
-  const cols = [{ id: "name", label: "Graduate" }, { id: "sid", label: "Student ID" }, { id: "course", label: "Course", filter: "course" }, { id: "progress", label: "Progress" }, { id: "stage", label: "Stage", filter: "stage" }, { id: "next", label: "Next action" }, { id: "adviser", label: "Adviser", filter: "adviser" }, { id: "lights", label: "Lights", filter: "light" }];
+  const cols = [{ id: "name", label: "Graduate" }, { id: "sid", label: "Student ID" }, { id: "course", label: "Course", filter: "course" }, { id: "progress", label: "Progress" }, { id: "stage", label: "Stage", filter: "stage" }, { id: "next", label: "Next action" }, { id: "adviser", label: "Adviser", filter: "adviser" }, { id: "signal", label: "Lights", filter: "light" }, { id: "lt", label: "League table" }, { id: "indicators", label: "Indicators" }];
   const order = sheetOrder("pplOrder", cols.map(c => c.id));
-  const ordered = order.map(id => cols.find(c => c.id === id)).filter(Boolean);
+  const ordered = order.map(id => cols.find(c => c.id === id)).filter(Boolean).filter(c => c.id !== "lt" || peopleLtOn());
   const uniq = f => [...new Set(POOL.map(f))].sort();
-  const filterCell = col => { if (col.id === "name") return `<th class="stick"></th>`; if (!col.filter) return "<th></th>"; if (col.filter === "light") return `<th class="${col.id === "name" ? "stick" : ""}"><select class="rh-select rh-select--mini" data-pplf="light" aria-label="Filter light"><option value="">All</option>${["red", "amber", "green"].map(c => `<option value="${c}" ${support === c ? "selected" : ""}>${RAG_LABEL[c]}</option>`).join("")}</select></th>`; if (col.filter === "stage") return `<th><select class="rh-select rh-select--mini" data-pplf="stage" aria-label="Filter stage"><option value="">All</option>${[["ready", "Jisc ready"], ["done", "Complete"], ["support", "Complete · needs support"], ["part", "Part-way"], ["none", "Not started"], ["fail", "Invite failed"]].map(([v, l]) => `<option value="${v}" ${F.stage === v ? "selected" : ""}>${l}</option>`).join("")}</select></th>`; const values = col.filter === "course" ? uniq(g => g.course) : uniq(g => g.adviser); return `<th><select class="rh-select rh-select--mini" data-pplf="${col.filter}" aria-label="Filter ${col.label}"><option value="">All</option>${values.map(v => `<option value="${esc(v)}" ${F[col.filter] === v ? "selected" : ""}>${v === "—" ? "No adviser" : esc(v)}</option>`).join("")}</select></th>`; };
-  const cell = (g, id) => { const s = peopleStage(g); if (id === "name") return gradLink(g); if (id === "sid") return `<span class="rh-mono">${esc(g.sid)}</span>`; if (id === "course") return esc(g.course); if (id === "progress") return progressCell(g); if (id === "stage") return `<span class="stage stage--${s[0]}">${s[1]}</span>`; if (id === "next") return nextPill(g); if (id === "adviser") return adviserBtn(g.adviser); return lensMarks(g); };
-  state.__peopleRows = rows.map(g => () => `<tr data-review="${g.key}">${ordered.map(c => `<td class="${c.id === "name" ? "stick" : ""}">${cell(g, c.id)}</td>`).join("")}</tr>`);
+  const filterCell = col => { if (col.id === "name") return `<th class="stick"></th>`; if (col.id === "indicators") return `<th class="indics"></th>`; if (!col.filter) return "<th></th>"; if (col.filter === "light") { const pick = peoplePickValue(); const opt = (v, l) => `<option value="${v}" ${pick === v ? "selected" : ""}>${l}</option>`; return `<th class="sheet-tools"><select class="rh-select rh-select--mini" data-pplpick aria-label="Select a light">${opt("", "All")}<optgroup label="Light">${opt("tef", "TEF")}${opt("uni", "League table")}</optgroup><optgroup label="Colour">${opt("red", "Red")}${opt("amber", "Amber")}${opt("green", "Green")}${opt("none", "Not yet answered")}</optgroup></select></th>`; } if (col.filter === "stage") return `<th><select class="rh-select rh-select--mini" data-pplf="stage" aria-label="Filter stage"><option value="">All</option>${[["ready", "Jisc ready"], ["done", "Complete"], ["support", "Complete · needs support"], ["part", "Part-way"], ["none", "Not started"], ["fail", "Invite failed"]].map(([v, l]) => `<option value="${v}" ${F.stage === v ? "selected" : ""}>${l}</option>`).join("")}</select></th>`; const values = col.filter === "course" ? uniq(g => g.course) : uniq(g => g.adviser); return `<th><select class="rh-select rh-select--mini" data-pplf="${col.filter}" aria-label="Filter ${col.label}"><option value="">All</option>${values.map(v => `<option value="${esc(v)}" ${F[col.filter] === v ? "selected" : ""}>${v === "—" ? "No adviser" : esc(v)}</option>`).join("")}</select></th>`; };
+  const cell = (g, id) => { const s = peopleStage(g); if (id === "name") return gradLink(g); if (id === "sid") return `<span class="rh-mono">${esc(g.sid)}</span>`; if (id === "course") return esc(g.course); if (id === "progress") return progressCell(g); if (id === "stage") return `<span class="stage stage--${s[0]}">${s[1]}</span>`; if (id === "next") return nextPill(g); if (id === "adviser") return adviserBtn(g.adviser); if (id === "signal") return `<span class="lights__l">${sheetLightMark(g, peopleSignal())}</span>`; if (id === "lt") return `<span class="lights__l">${sheetLightMark(g, "uni")}</span>`; if (id === "indicators") return indicatorMarks(g); return ""; };
+  const tdClass = id => id === "name" ? "stick" : id === "indicators" ? "indics" : id === "signal" || id === "lt" ? "sheet-tools" : "";
+  state.__peopleRows = rows.map(g => () => `<tr data-review="${g.key}">${ordered.map(c => `<td class="${tdClass(c.id)}">${cell(g, c.id)}</td>`).join("")}</tr>`);
   const counts = k => base.filter(g => peopleStage(g)[0] === k).length;
   const preview = GRAD[state.preview];
-  const hint = engagement
-    ? `Showing ${fmt(rows.length)} example profiles in this state. The percentage above is the cohort figure, not a count of these rows. Drag a header to move a column. Drag the sheet to look around. Click a row to review.`
-    : "Drag a header to move a column. Drag the sheet to look around. Click a row to review. Example data.";
+  const ltBack = peopleSignal() !== "uni" && state.pplLt === false ? ` <button type="button" class="linkbtn" data-ppllt="show">Show League table</button>` : "";
+  const hint = (engagement
+    ? `Showing ${fmt(rows.length)} example profiles in this state. The percentage above is the cohort figure, not a count of these rows. Drag a header to move a column. Drag the sheet to look around. Click a row to review. Click a light to select it.`
+    : "Drag a header to move a column. Drag the sheet to look around. Click a row to review. Click a light to select it. Example data.") + ltBack;
+  const arrow = id => sk === id ? (dir > 0 ? " ↑" : " ↓") : " ↕";
+  const head = col => {
+    const stick = tdClass(col.id);
+    if (col.id === "lt") return `<th class="${stick}" data-col="lt" data-sheet="people" data-sort="lt">League table <button type="button" class="linkbtn ppl-remove" data-colact data-ppllt="hide">Remove</button>${arrow("lt")}</th>`;
+    return `<th class="${stick}" data-col="${col.id}" data-sheet="people" data-sort="${col.id}" ${col.id === "name" ? 'data-frozen="1"' : ""}>${col.label}${arrow(col.id)}</th>`;
+  };
   const html = `<section class="rh-card report-stage">${lead}<div class="stagebar">${[["ready","Jisc ready"],["done","Complete"],["support","Complete · needs support"],["part","Part-way"],["none","Not started"],["fail","Invite failed"]].map(([k, l]) => `<button class="stagechip stage--${k}" data-pstage="${k}" aria-pressed="${sf === k}"><b class="rh-mono">${fmt(counts(k))}</b> ${l}</button>`).join("")}${sf !== "all" ? `<button class="linkbtn" data-pstage="all">Show everyone</button>` : ""}</div></section>
       <div class="toolbar report-tools"><div class="rh-field grow"><label class="rh-field__label" for="rq">Search</label><div class="rh-search"><input class="rh-input" id="rq" placeholder="By name, student ID or course" value="${esc(state.rq || "")}"></div></div><p class="report-hint rh-label-sm">${hint}</p></div>
-      <div class="sheet-row"><div class="rh-table-wrap sheet sheet--wide sheet--pan" id="pplSheet"><table class="rh-table rh-table--dense grid"><thead><tr>${ordered.map(c => `<th class="${c.id === "name" ? "stick" : ""}" data-col="${c.id}" data-sheet="people" data-sort="${c.id}" ${c.id === "name" ? 'data-frozen="1"' : ""}>${c.label}${sk === c.id ? (dir > 0 ? " ↑" : " ↓") : " ↕"}</th>`).join("")}</tr><tr class="filterrow">${ordered.map(filterCell).join("")}</tr></thead><tbody id="pplBody"></tbody></table></div>${preview ? reviewDock(preview) : ""}</div><span class="rh-label-sm" data-lazycount="pplBody"></span>`;
+      <div class="sheet-row"><div class="rh-table-wrap sheet sheet--wide sheet--pan" id="pplSheet"><table class="rh-table rh-table--dense grid"><thead><tr>${ordered.map(head).join("")}</tr><tr class="filterrow">${ordered.map(filterCell).join("")}</tr></thead><tbody id="pplBody"></tbody></table></div>${preview ? reviewDock(preview, { lights: peopleLights(preview), rows: `<dt>Indicators</dt><dd>${indicatorMarks(preview)}</dd>` }) : ""}</div><span class="rh-label-sm" data-lazycount="pplBody"></span>`;
   return { html, after: () => lazyMount("pplBody", state.__peopleRows, 50, "#pplSheet") };
 }
 const __reportV13 = PAGES["campaign-report"];
@@ -6017,7 +6182,34 @@ PAGES["campaign-report"] = () => {
   if (t === "summary" || t === "final") state.sheetAnim = false;
   return p;
 };
-document.addEventListener("click", e => { const s = e.target.closest("[data-pstage]"); if (s) { state.pstage = s.dataset.pstage; render(); } });
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-pstage]");
+  if (s) { state.pstage = s.dataset.pstage; render(); return; }
+  const lt = e.target.closest("[data-ppllt]");
+  if (lt) {
+    state.pplLt = lt.dataset.ppllt === "show";
+    try { sessionStorage.setItem("rise-people-lt", state.pplLt ? "1" : "0"); } catch (err) {}
+    state.sheetAnim = true;
+    render();
+    return;
+  }
+  const picked = e.target.closest("[data-picklight]");
+  if (!picked) return;
+  const parts = picked.dataset.picklight.split(":");
+  const which = parts[0] === "uni" ? "uni" : "tef";
+  const colour = parts[1] || "";
+  if (state.gsupport === colour && state.pplLightWhich === which) {
+    state.gsupport = "";
+    state.pplLightWhich = "";
+    state.pplPick = peopleSignal() === "uni" ? "uni" : "";
+  } else {
+    state.gsupport = colour;
+    state.pplLightWhich = which;
+    state.pplPick = colour;
+  }
+  state.sheetAnim = true;
+  render();
+});
 const __reportsEstate = PAGES.reports;
 PAGES.reports = () => {
   const page = __reportsEstate();
@@ -7061,6 +7253,26 @@ document.addEventListener("change", e => {
   if (ds.rv) { state.flowRules[+ds.rv].v = e.target.value; state.flowDirty = true; render(); return; }
   if (id === "flowTest") { state.flowTest = e.target.value; render(); return; }
   if (id === "caseSort") { state.csort = e.target.value; render(); return; }
+  if ("pplpick" in ds) {
+    const v = e.target.value;
+    state.pplPick = v;
+    state.pplLightWhich = "";
+    if (v === "tef" || v === "uni") {
+      state.pplSignal = v;
+      state.gsupport = "";
+      try { sessionStorage.setItem("rise-people-signal", v); } catch (err) {}
+    } else if (v === "") {
+      state.gsupport = "";
+      if (peopleSignal() === "uni") { state.pplSignal = "tef"; try { sessionStorage.setItem("rise-people-signal", "tef"); } catch (err) {} }
+    } else {
+      state.gsupport = v;
+      if (peopleSignal() === "uni") state.pplLightWhich = "uni";
+      else if (!peopleLtOn()) state.pplLightWhich = "tef";
+    }
+    state.sheetAnim = true;
+    render();
+    return;
+  }
   if (e.target.dataset && e.target.dataset.pplf) { const k = e.target.dataset.pplf; if (k === "light") { state.gsupport = e.target.value; state.sheetAnim = true; } else state.pplF = Object.assign({}, state.pplF, { [k]: e.target.value }); render(); return; }
   if (id === "rrag") { state.gsupport = e.target.value; state.sheetAnim = true; render(); return; }
   if (id === "rdim" || id === "rmeas" || id === "ract") { state[id] = e.target.value; render(); return; }
@@ -8973,7 +9185,7 @@ document.addEventListener("pointerdown", e => {
 document.addEventListener("pointerdown", e => {
   const th = e.target.closest && e.target.closest("th[data-col][data-sheet]");
   if (!th || e.pointerType === "touch") return;
-  if (e.target.closest("select, a, input")) return;
+  if (e.target.closest("select, a, input, [data-colact]")) return;
   const table = th.closest("table");
   if (!table || !table.tHead) return;
   const sheet = th.dataset.sheet, frozen = !!th.dataset.frozen, startX = e.clientX, startY = e.clientY;
@@ -9068,6 +9280,14 @@ document.addEventListener("pointerdown", e => {
   window.addEventListener("pointermove", move);
   window.addEventListener("pointerup", up);
 });
+
+const __setupNotes = PAGES.setup;
+PAGES.setup = () => {
+  const p = __setupNotes();
+  if (curTab("setup", "institution") !== "feedback") return p;
+  p.head = head({ crumbs: [["Settings", "setup"], ["Feedback"]], title: "Feedback", sub: "Notes left from the header. Each record keeps the comment and the cropped picture." });
+  return p;
+};
 
 render();
 </script>

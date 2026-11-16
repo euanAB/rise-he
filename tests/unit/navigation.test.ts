@@ -95,6 +95,7 @@ describe("portal navigation", () => {
       "/settings/security",
       "/settings/data",
       "/settings/audit",
+      "/settings/feedback",
       "/billing/overview",
       "/billing/invoices",
       "/billing/preferences",

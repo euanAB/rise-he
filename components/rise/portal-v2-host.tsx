@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useRef } from "react"
+import { ScreenNotes } from "@/components/rise/screen-notes/widget"
 import { decodePath, urlFor, type DemoSnap } from "@/lib/portal-v2/url"
 
 type RiseWindow = Window & {
@@ -138,5 +139,10 @@ export function PortalV2Host() {
     }
   }, [pathname, router, search])
 
-  return <div ref={rootRef} />
+  return (
+    <>
+      <div ref={rootRef} />
+      <ScreenNotes />
+    </>
+  )
 }

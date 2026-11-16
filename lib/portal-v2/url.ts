@@ -45,6 +45,7 @@ const SETUP: Record<string, string> = {
   sso: "security",
   gdpr: "data",
   audit: "audit",
+  feedback: "feedback",
 }
 const BILLING: Record<string, string> = {
   overview: "overview",

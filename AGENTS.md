@@ -14,6 +14,10 @@
 
 **Milestones:** demo-ready 15 Jan 2027, demos from 18 Jan 2027, first two universities live and ready to message students by 28 Feb 2027.
 
+## Visual review
+
+When a `marklayer.app/s/…` link is shared, connect to that room over the MarkLayer MCP server. Acknowledge each annotation before editing it, resolve it with a one-line summary of what changed, and dismiss it with a reason if you cannot act on it. Do not embed a MarkLayer script in the portal.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
