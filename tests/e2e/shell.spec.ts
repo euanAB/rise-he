@@ -1,0 +1,136 @@
+import { expect, test } from "@playwright/test"
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("risehe-tour", "seen"))
+})
+
+test("shell matches the portal chrome", async ({ page }) => {
+  await page.goto("/")
+
+  await expect(page.getByRole("link", { name: "RISE HE home" })).toBeVisible()
+  await expect(page.getByRole("img", { name: "Bucks New University" })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Hi Euan", level: 1 })).toBeVisible()
+  await expect(page.getByText("Synthetic demo data")).toBeVisible()
+  await expect(page.getByRole("heading", { name: "How can I help today, Euan?" })).toBeVisible()
+  await expect(page.locator("a.rh-nav[href='#students']")).toBeVisible()
+
+  await page.locator("#dockToggle").click()
+  await expect(page.getByText("The RISE assistant uses AI and can make mistakes")).toBeVisible()
+
+  await page.locator("a.rh-nav[href='#analytics']").click()
+  await expect(page).toHaveURL("/analytics")
+  await expect(page.getByRole("heading", { name: "Analytics", level: 1 })).toBeVisible()
+})
+
+test("old brief paths redirect onto the v2 routes", async ({ page }) => {
+  await page.goto("/dashboard")
+  await expect(page).toHaveURL("/")
+  await page.goto("/reports")
+  await expect(page).toHaveURL("/analytics")
+  await page.goto("/profiles")
+  await expect(page).toHaveURL("/students")
+  await page.goto("/lights")
+  await expect(page).toHaveURL("/traffic-lights")
+  await page.goto("/settings")
+  await expect(page).toHaveURL("/settings/institution")
+  await page.goto("/billing")
+  await expect(page).toHaveURL("/billing/overview")
+})
+
+test("portal screens are real pages and the survey token stays hidden", async ({ page }) => {
+  await page.goto("/settings/institution")
+  await expect(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible()
+  await expect(page.locator("#ukprn")).toHaveValue("10000975")
+
+  await page.goto("/careers/phone")
+  await expect(page.getByRole("heading", { name: "Case manager", level: 1 })).toBeVisible()
+
+  await page.goto("/billing/overview")
+  await expect(page.getByText("£20,000 a year ex VAT")).toBeVisible()
+  await expect(page.getByText("RISE HE Standard").first()).toBeVisible()
+
+  await page.goto("/r/example-token")
+  await expect(page.getByRole("heading", { name: "Since completing your course, are you…?" })).toBeVisible()
+  await expect(page.getByText("example-token")).toHaveCount(0)
+})
+
+test("sidebar search finds a graduate, a campaign, and closes on Escape", async ({ page }) => {
+  await page.goto("/")
+  const search = page.getByRole("combobox", { name: "Search" })
+
+  await search.fill("Amara")
+  await expect(page.getByRole("option", { name: /Amara Okafor/ }).first()).toBeVisible()
+  await search.press("Enter")
+  await expect(page).toHaveURL("/graduates/amara")
+  await expect(page.getByRole("heading", { name: "Amara Okafor", level: 1 })).toBeVisible()
+
+  await search.fill("Nursing")
+  await expect(page.getByRole("option", { name: /non-completer nudge/ })).toBeVisible()
+  await search.press("Escape")
+  await expect(page.locator("#omni")).toBeHidden()
+})
+
+test("collapsed sidebar opens on hover and closes when the pointer leaves", async ({ page }) => {
+  await page.goto("/")
+  const panel = page.locator(".nav-container")
+  const spacer = page.locator(".nav-spacer")
+  const heading = page.getByRole("heading", { name: "Hi Euan", level: 1 })
+  const label = page.locator("a.rh-nav[href='#analytics'] .rh-nav__label")
+
+  await heading.hover()
+  await expect(spacer).toHaveCSS("width", "60px")
+  await expect(label).toHaveCSS("opacity", "0")
+  const before = await heading.boundingBox()
+  expect(before).not.toBeNull()
+
+  await panel.hover()
+  await expect(label).not.toHaveCSS("opacity", "0")
+  await expect(panel).toHaveCSS("width", "200px")
+  await expect(spacer).toHaveCSS("width", "60px")
+  await expect(heading).toBeVisible()
+  const during = await heading.boundingBox()
+  expect(during).not.toBeNull()
+  expect(Math.abs((during?.x ?? 0) - (before?.x ?? 0))).toBeLessThan(2)
+
+  await page.getByRole("button", { name: "Expand menu" }).click()
+  await expect(spacer).toHaveCSS("width", "200px")
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("risehe-nav"))).toBe("open")
+  await panel.hover()
+  await page.getByRole("button", { name: "Collapse menu" }).click()
+  await expect(spacer).toHaveCSS("width", "60px")
+  await expect(label).toHaveCSS("opacity", "0")
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("risehe-nav"))).toBe("collapsed")
+
+  await page.locator("#dockToggle").hover()
+  await expect(spacer).toHaveCSS("width", "60px")
+})
+
+test("drill-down links change the address", async ({ page }) => {
+  await page.goto("/analytics/metrics")
+  await page.getByRole("row", { name: /Progression/ }).click()
+  await expect(page).toHaveURL("/analytics/metrics/progression")
+  await expect(page.getByRole("heading", { name: "Progression", level: 1 })).toBeVisible()
+
+  await page.goto("/careers")
+  await page.getByRole("button", { name: "Call", exact: true }).first().click()
+  await expect(page).toHaveURL("/graduates/joel/responses")
+  await expect(page.getByRole("heading", { name: "Joel Adeyemi", level: 1 })).toBeVisible()
+
+  await page.goto("/inbox")
+  await page.getByRole("tab", { name: /^All/ }).click()
+  await page.getByPlaceholder("Search name, student ID, course or message").fill("Amara")
+  await page.locator("[data-ibk='amara']").click()
+  await expect(page).toHaveURL("/inbox/amara")
+
+  await page.goto("/campaigns/c25/builder")
+  await page.getByRole("tab", { name: "Flow", exact: true }).click()
+  await expect(page).toHaveURL("/campaigns/c25/builder/flow")
+})
+
+test("sign-in does not pretend to authenticate", async ({ page }) => {
+  await page.goto("/login")
+  await page.getByLabel("Email").fill("euan.m@bucks.example")
+  await page.getByRole("textbox", { name: "Password", exact: true }).fill("example-only")
+  await page.getByRole("button", { name: "Sign in" }).click()
+  await expect(page.getByText("Sign-in is not connected yet")).toBeVisible()
+})

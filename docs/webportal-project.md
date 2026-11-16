@@ -3,7 +3,8 @@
 > **What this is.** One self-contained build brief to hand to Cursor (an AI coding agent) to build the real **RISE HE Portal** from scratch: a multi-tenant SaaS used by **university clients** (analysts / data teams, careers advisers, university admins, billing contacts) to run pre-Graduate-Outcomes graduate check-ins, see TEF-style post-study indicators, flag graduates who need help, and run targeted careers support.
 >
 > **Prepared:** Sunday 15 November 2026 (Europe/London) for Euan McGinness.
-> **Box path:** `/workspace/webportal project.md` · **Windows path:** `C:\Users\euanm\CODING\RISE HE\webportal project.md`
+> **Repo path:** `docs/webportal-project.md` (Windows: `C:\Users\euanm\CODING\RISE HE\docs\webportal-project.md`).
+> **Last updated:** Sunday 15 November 2026 (Europe/London), after the recorded call with Mo (Mohammed Yakub). Changes from that call are tagged [Call with Mo, 15 Nov 2026 (recording)] and indexed in §11B.
 > **Status:** requirements to build. Nothing here is live software, a signed price, a selected vendor, or permission to send messages, import real graduate data, buy services or deploy.
 
 ---
@@ -15,7 +16,7 @@
 1. **This brief** (it reconciles everything below and flags conflicts).
 2. `docs/source/RISE-HE-University-Admin-FINAL-Specification.md`: the 9 Nov 2026 university-admin spec (copy from REFS, see §11.4). Its **Appendix S** holds the verbatim survey wording.
 3. `docs/source/rise-he-cursor-build-spec.md`: the 8 Nov 2026 production build spec. Sections 1–12 are normative; its Appendix A gives the detailed acceptance tests.
-4. `docs/design/rise-he-portal-upgraded.html`: the **visual source of truth** (41-screen static click-through, SHA256 `7d203048dbd088989ba2933a79302cb934239824eae8db8b04ebe845b4951f46`). Copy its **look, layout, labels and screen structure**. Do **not** copy its numbers, which are synthetic and in places internally inconsistent (see §9.4).
+4. `docs/design/portal-v2.html` is the **visual source of truth** (decision of 15 Nov 2026, `docs/DECISIONS.md`). Navigation follows portal-v2 (Home, Analytics, Students, Traffic lights, Goals, Campaigns, Careers, …), and the brief's older page names are route aliases. The older `docs/design/rise-he-portal-upgraded.html` is **archive only**. It was the earlier visual source (41-screen static click-through, SHA256 `7d203048dbd088989ba2933a79302cb934239824eae8db8b04ebe845b4951f46`). Copy its **look, layout, labels and screen structure**. Do **not** copy its numbers, which are synthetic and in places internally inconsistent (see §9.4).
 5. The Pulse UI kit (`REFS\02-pulse-ui-kit\pulse-ui-kit\`), for styling tokens and components only.
 
 ### 0.2 Source tags used throughout
@@ -32,6 +33,7 @@
 | **[REC]** | A recommendation, **not a decision** (tech stack, vendors, defaults) |
 | **[OPEN]** | Undecided. Do not invent behaviour; build it configurable or stub it, and list it in §11 |
 | **[ASSUMPTION]** | A working assumption that is not verified (e.g. pricing) |
+| **[Call with Mo, 15 Nov 2026 (recording)]** | Agreed on the recorded call between Euan and Mo (Mohammed Yakub, the tech lead) on 15 Nov 2026. These items were relayed into the brief from that recording. Where one conflicts with an earlier item, the conflict is flagged, not silently resolved |
 
 ### 0.3 Coverage limitation (be honest about this)
 
@@ -308,11 +310,16 @@ erDiagram
 | **OfficialWindowRef** (per graduate) | `graduate_id`, `expected_window_open_date W` (date), `source_reference` (text/URL of the Jisc schedule used), `verification_state` (`unverified`/`verified`), `verified_by`, `verified_at`, `cohort_mapping_note` | Missing or unverified → "Needs verification / Unscheduled" |
 | **Graduate** (aka Profile) | `cohort_id`, `display_name`, `given_name`, `family_name`, `course_name`, `subject` (CAH or local subject group; mockup subjects: Nursing & allied health, Computing, Engineering, Law, Business & management, Psychology, Education, Film & media), `level` (UG/PG), `mode` (FT/PT), `graduation_date` / `graduation_month`, `graduation_year`, `email`, `phone_e164`, `phone_label` (mockup "Phone (C4 number)": meaning of "C4" is **[OPEN]**), `preferred_channel`, `accessibility_needs`, `do_not_contact bool`, `source` (e.g. "CSV upload · graduate-records-2026.csv"), `uploaded_at`, `owner_membership_id` (assigned adviser) | |
 | **StudentIdentifier** | `graduate_id`, `scheme` (`institution_student_id`/`husid`/`email`/`other`), `value` | Matching and dedupe (§5.9) |
+| **Graduate: required client-file fields** [Call with Mo, 15 Nov 2026 (recording)] | Every client import must supply, and `Graduate` must store: `hesa_sid` (**HESA SID/HUSID**, unique per tenant when present); `student_id` (institution student ID, unique per tenant, the primary match key); `given_name` (**First name**); `family_name` (**Last name**); `phone_e164` (**Phone number**); `student_population` (**Taught or registered student?** enum `taught`/`registered`); `email`; `course_mode` (**Course Mode**, enum `FT`/`PT`); `course_level_detailed` (**Course Level**: detailed level, e.g. `first_degree`, preferred) **and** `course_level_band` (`UG`/`PG`, derived from the detailed level or supplied directly when only UG/PG is known); `domicile` (code + label, e.g. UK/EU/non-EU or the HESA domicile code the client holds; the code list is [OPEN]); `course_name` (**Course Name**, the university's internal course); `cah2_code` (**CAH2 subject**, supplied if available, otherwise resolved from `CourseCah2Mapping`) | The Subject tab (§4.2A.2) cannot place a graduate without a CAH2 code. Graduates with no CAH2 code are listed as **"Unmapped subject"** and excluded from subject rows until mapped |
+| **Cah2Subject** (reference, global) [Call with Mo, 15 Nov 2026 (recording)] | `code` (e.g. CAH11-01), `label` (e.g. "Computing"), `cah1_code`, `version` | Loaded from the published HESA CAH list. Global, read-only; not tenant data |
+| **CourseCah2Mapping** (per tenant) [Call with Mo, 15 Nov 2026 (recording)] | `tenant_id`, `course_name` (normalised), `course_code` (optional internal code), `cah2_code`, `source` (`client_file`/`manual`/`suggested`), `confirmed_by`, `confirmed_at`, `version` | Universities map internal courses to CAH2 sector subjects. One course maps to exactly one CAH2 code per mapping version. A suggested mapping never takes effect until a person confirms it |
 | **ListMembership** | `graduate_id`, `list_name` | Mockup "List memberships: 2026 cohort · Main survey wave · Careers support" |
 | **ConsentRecord / Suppression** | `graduate_id`, `channel` (`email`/`whatsapp`/`phone`/`all`), `purpose`, `lawful_basis`, `status` (`granted`/`withdrawn`/`suppressed`), `source` (import/hosted page/staff/inbound STOP), `captured_at`, `evidence` | Channel preference ≠ consent [MOCK set-gdpr] |
 | **BufferStatus** (derived, stored for querying) | `graduate_id`, `campaign_id`, `W`, `I`, `campaign_start`, `campaign_end`, `runway_days`, `status` (`needs_verification`/`on_track`/`at_risk`/`overdue`/`completed`), `reason`, `timing_policy_version`, `computed_at` | §5.3 |
 
 ### 3.4 Surveys, campaigns, answers
+
+> **New entity** [Call with Mo, 15 Nov 2026 (recording)]: **CampaignObjective**: `campaign_id` (or `tenant_id` + `cohort_id` for a cohort-wide objective), `target_tef_rating_post_study` (answer to "What TEF rating are you hoping to get for post-study indicators?"; value from the rating scale in `RatingRuleSet`), `target_scope` (`overall`/`per_indicator`), optional per-indicator targets, `derived_targets` jsonb (students needed to reach the target per indicator and per CAH2 subject, recalculated when data changes), `set_by`, `set_at`. Captured in the new first step of campaign setup (§4.9.1 step 0).
 
 | Entity | Key fields | Notes |
 |---|---|---|
@@ -335,7 +342,10 @@ erDiagram
 | Entity | Key fields | Notes |
 |---|---|---|
 | **RagRuleSet** (versioned, per tenant) | `version`, `lens` (`tef`/`league`/`overall`), `rules` jsonb (§5.2), `earnings_threshold_gbp` (illustrative 27,000), `approved_by`, `approved_at`, `status` | Must be approved by the HE owner before live use |
-| **RagAssessment** | `graduate_id`, `campaign_id`, `lens`, `colour` (`green`/`amber`/`red`/`insufficient_data`), `flags[]` (codes: `NOT_HS_OR_STUDY`, `FUTURE_PLANS_NEG`, `SKILLS_NEG`, `EARNINGS_BELOW_THRESHOLD`, `MISSING_REQUIRED`), `reason_text`, `ruleset_version`, `computed_at`, `superseded_at` | History kept ("Traffic light calculated · Not set → Amber" in audit). **Never forced green** |
+| **RagAssessment** | `graduate_id` (or `subset_key` for a group/subset row [Call with Mo, 15 Nov 2026 (recording)]), `campaign_id`, `lens`, `colour` (`green`/`amber`/`red`/`insufficient_data`), `driving_indicators[]` (which of progression / use of skills / earnings are red and therefore drive the TEF-level colour) and `explanation_text` [Call with Mo, 15 Nov 2026 (recording)], `flags[]` (codes: `NOT_HS_OR_STUDY`, `FUTURE_PLANS_NEG`, `SKILLS_NEG`, `EARNINGS_BELOW_THRESHOLD`, `MISSING_REQUIRED`), `reason_text`, `ruleset_version`, `computed_at`, `superseded_at` | History kept ("Traffic light calculated · Not set → Amber" in audit). **Never forced green** |
+| **RatingRuleSet** (TEF-style rating bands; versioned) [Call with Mo, 15 Nov 2026 (recording)] | `version`, `scale` (ordered labels, e.g. Requires improvement / Bronze / Silver / Gold, **to be confirmed by Euan**), `colour_map` (rating → colour, e.g. red/bronze/silver), `band_rules` jsonb (how difference vs benchmark and denominator map to a rating), `owner` = Euan, `approved_at`, `status` | **Rules are not defined in this brief.** Euan will supply them (OQ-MO-1). Until approved, the engine shows the score, benchmark and difference but the rating shows **"Rating rules pending"** (neutral grey) and "students till next rating" shows "—" |
+| **IndicatorBenchmarkResult** (derived, per calculation run) [Call with Mo, 15 Nov 2026 (recording)] | `scope` (`provider`/`cah2_subject`), `cah2_code` (null for provider), `indicator` (`progression`/`skills_use`/`earnings`), `score`, `benchmark`, `difference_pp` (score − benchmark, in percentage points), `rating` (from `RatingRuleSet`), `denominator` (n), `students_to_next_rating` (int or null), `next_rating_label`, `rating_ruleset_version`, `benchmark_source_id`, `computed_at` | Feeds the Overall bubbles (§4.2A.1) and the Subject table (§4.2A.2) |
+| **PopulationRedShare** (derived) [Call with Mo, 15 Nov 2026 (recording)] | `scope`, `indicator` (`progression`/`skills_use`/`earnings`/`headline`), `red_count`, `population_n`, `share_pct`, `computed_at` | `headline` = progression red **and** at least one other indicator red (§5.1.8) |
 | **AiRatingSuggestion** | `scope` (graduate/cohort/subject), `suggested`, `rationale`, `evidence_refs`, `reviewed_by`, `review_outcome` | Never overwrites RagAssessment |
 | **OfficialOutcomeRecord** [DESIGN-ADD from the early-engagement model, §5.10] | `graduate_id`, `source` (`jisc_go`/`hesa`), `survey_year`, `activity`, `soc_code`, `skills_use`, `matched_at`, `lawful_basis_ref` | **OPEN**: needs lawful access and matching approval. Import only when authorised |
 
@@ -357,6 +367,7 @@ erDiagram
 | Entity | Key fields |
 |---|---|
 | **ImportJob** | `source` (`csv`/`xlsx`/`perlos_file`/`live_connection`), `file_asset_id`, `mapping` jsonb, `mode` (`dry_run`/`commit`), `status` (`uploaded`/`mapped`/`validated`/`committed`/`rolled_back`/`failed`), counts (`source_rows`, `imported`, `updated`, `rejected`, `duplicates`), `error_report_asset_id`, `idempotency_key` |
+| **ImportMappingProfile** [Call with Mo, 15 Nov 2026 (recording)] | `tenant_id`, `name`, `column_map` jsonb (client header → required field), `course_level_map` (client values → detailed level + UG/PG band), `mode_map` (client values → FT/PT), `population_map` (→ taught/registered), `version` | Saved so the next file from the same university maps automatically |
 | **ImportRow** | `job_id`, `row_no`, `raw` (encrypted, short retention), `result` (`created`/`updated`/`duplicate`/`rejected`), `errors[]`, `graduate_id` |
 | **LiveConnection** [OPEN scope] | `system` (SRS/CRM), `status`, `last_sync_at`, `mapping` |
 | **BenchmarkSource** | `publisher` (`OfS`/`Jisc`/`HESA`/`CUG`/`internal_illustrative`), `release_name`, `release_date`, `url`, `licence_note`, `is_illustrative bool` |
@@ -425,6 +436,9 @@ The mockup has **41 screens** (48 anchor sections; the 7 Settings sub-panels sit
 - **Login / SSO / MFA / unlock / invitation acceptance** pages (§4.16).
 - **Finance (cost per completion):** nested in Billing (§4.14.4) [OPEN nesting].
 - **Getting-started checklist** for new tenants [DESIGN-ADD, inspired by the Klaviyo onboarding checklist researched in chat].
+- **Analytics → "1. Overall performance against benchmark" (bubbles) and "Subject" (master-row table), with population red shares:** Analytics → Benchmarks (§4.2A) [Call with Mo, 15 Nov 2026 (recording)].
+- **Course → CAH2 mapping:** import step 3a + Students → Cohorts & lists (§4.6.1) [Call with Mo, 15 Nov 2026 (recording)].
+- **Objectives step (first in campaign setup):** builder Setup guide → Goals / Goals page (§4.9.1 step 0) [Call with Mo, 15 Nov 2026 (recording)].
 
 ### 4.1 Global shell (every portal page)
 
@@ -434,15 +448,17 @@ Layout from the mockup [MOCK]. Desktop grid: **left rail 180 px | main (fluid, c
 
 **Left rail (sidebar):**
 - **Brand block** at top: small RISE HE logo (32 px rounded square) + "RISE HE Portal" + tenant display name (mockup "Northbridge Institute").
+- **Global search** sits under the brand block and above Home. The field says Search. `Ctrl+K` or `/` focuses it. An empty field lists create actions and recent queries. Typing searches the catalogue. Choosing a result only opens the screen. [Euan, 15 Nov 2026]
+- The menu has three desktop states. **Rail** (default, 60px) shows icons. **Preview** floats the 200px menu over the page on hover and does not move the page. **Open** pins it and pushes the page. The pinned width can be dragged from 200 to 400px. There is no Insight or Action label. The Ask RISE prompt card sits above Notifications when the menu is previewed or pinned, and is hidden on the icon rail. The card and the search field grow and shrink on the same 420ms curve as the menu. Notifications and Support stay in the footer. [Euan, 16 Nov 2026]
 - **Nav items** with lucide-style icons: Dashboard, Reports, Profiles, Traffic lights, Campaigns, Careers | separator | Settings, Billing.
   - Active item uses `bg-sidebar-accent`; hover uses a tint; focus-visible shows a 2 px ring.
   - Items the user's role cannot access are **hidden**, e.g. Billing role sees only Billing; Careers sees Dashboard, Profiles (scoped), Traffic lights (scoped) and Careers.
 - **Footer**: avatar initials (e.g. "RP"), name ("Dr R. Patel") and role ("University admin").
-  - Clicking opens a user menu [DESIGN-ADD]: Profile, MFA, Notification preferences, Switch institution (if the user has multiple memberships), Sign out.
+  - Clicking opens a user menu [DESIGN-ADD]: Profile, MFA, Notification preferences, Switch institution (if the user has multiple memberships), Sign out. Support stays a sidebar item only. The account menu does not repeat it as "Help and support".
 
 **Top bar (sticky, blurred background, min-height ~52–56 px).** Left-to-right order, exactly as in the mockup:
 1. **RISE HE logo, far left** (`logo-rise`, ~40 px high) [REQ-CHAT 9 Nov; REQ-MEM 9 Nov].
-2. **Global search** (`⌕ Search graduates, campaigns, reports…`). Production: a typeahead across graduates (name, student ID), campaigns and reports, scoped by RBAC; `Cmd/Ctrl+K` opens a command palette (Pulse kit `command.tsx`) [DESIGN-ADD behaviour].
+2. **Global search** has moved to the left rail, above Home. It is not in this bar. [Euan, 15 Nov 2026]
 3. **Account label**: "{Tenant} · {Role}" (navy, semibold).
 4. **Environment/demo note**, pushed right (`margin-left:auto`). Mockup text: "Static design demo · synthetic data · nothing is sent or saved". Production: show it only for **Demo** and **Sandbox** tenants ("Sandbox · simulated sends only"); hide it in production [DESIGN-ADD].
 5. **Client university logo, far right** (`logo-bnu`, ~36 px high). The demo uses the official **Buckinghamshire New University** logo (bucks.ac.uk). Production uses the tenant logo from Settings → Branding.
@@ -541,6 +557,44 @@ Purpose: the analyst's summary first, then a route into individuals (the "indivi
 - W missing → buffer cards show "Needs verification".
 
 **AI dock context:** "Using this page · Cohort overview". Suggested prompts: "Which subjects need attention?", "Draft a board summary". Example answer: "Film & media is 7.4 pp below the comparator on progression — the largest gap. 184 graduates are Amber or Red overall; 53 are Red."
+
+### 4.2A Analytics → benchmark views (Overall · Subject · population red shares) [Call with Mo, 15 Nov 2026 (recording)]
+
+**Where it lives.** In portal-v2 navigation this belongs under **Analytics** (tabs Dashboards · Metrics · **Benchmarks** · Deliverability · Custom reports). Recommended placement [REC]: Analytics → Benchmarks gets two sub-tabs, **"1. Overall performance against benchmark"** and **"Subject"**, with the population red-share panel at the bottom of both. The Home/Dashboard keeps a compact version of the three bubbles linking here. The call did not fix the route; only the content and layout below were agreed.
+
+**Labelling rules still apply:** these are **RISE early proxies** compared with the selected benchmark source, never official OfS results (§0.4 rule 3, §5.1.5). Every view shows the benchmark source, release and date, or the "illustrative comparator" caption in demo.
+
+#### 4.2A.1 Tab "1. Overall performance against benchmark": bubbles, NOT a table
+- **Three coloured bubbles in one row**, one per indicator: **Progression**, **Use of skills**, **Earnings**. **Do not render this as a table.**
+- Each bubble shows:
+  - the indicator name;
+  - the **difference against benchmark** as large text with sign and unit, e.g. **"-4 percentage points"**;
+  - small text: score %, benchmark %, n.
+- **The whole bubble is filled with the rating colour** (e.g. the bronze colour when the indicator rates Bronze), from `RatingRuleSet.colour_map`. Until Euan's rules are approved, the bubble is neutral grey with the caption "Rating rules pending".
+- **Beside each bubble**: "**X students till {next rating}**", e.g. **"9 students till silver"**. This comes from `students_to_next_rating` (§5.1.7). When the indicator is already at the top rating, show "Top rating reached". When the rules are pending, show "—".
+- Clicking a bubble opens the Subject tab filtered to that indicator, sorted worst first [DESIGN-ADD].
+- If a target was set in campaign Objectives (§4.9.1 step 0), show "Target: {rating}" under each bubble, with the gap in students [DESIGN-ADD, follows the call's "drive targets"].
+- States:
+  - no benchmark loaded → bubbles show the score only, with "No benchmark loaded";
+  - n below the suppression threshold → "n<10";
+  - no data → empty state "Results appear once graduates answer the survey".
+
+#### 4.2A.2 Tab "Subject": stays a table, with master rows
+- **Columns, in this order:** **CAH2 subject | Indicator | Score | Benchmark | Difference | TEF rating | Denominator | Students for next benchmark**.
+- **Master row per CAH2 subject** (e.g. **"Computing overall"**). It is expandable (chevron) and has three child rows beneath it: Progression, Use of skills, Earnings. This makes the link between the subject and its three indicators visible. The master row shows the subject's overall rating and, under the Denominator column, the total n. Its other cells are blank or summary. How a subject's "overall" rating is derived from its three indicators is part of Euan's rules (OQ-MO-1); until then the master row shows "Rating rules pending".
+- Controls:
+  - Expand all / Collapse all;
+  - sort by subject, worst difference, or most students to next benchmark;
+  - indicator filter (all / one);
+  - show unmapped courses link → the CAH2 mapping screen (§4.6.1 step 3a);
+  - Export CSV (master and child rows flattened, with `rating_ruleset_version`).
+- The TEF rating cell is a coloured pill from `RatingRuleSet.colour_map`. **Do not invent colour or rating rules.** They are owned by Euan (OQ-MO-1).
+- Difference is shown in signed percentage points. Small n is suppressed. Subjects with no CAH2 code don't appear (see the "Unmapped" count in the header).
+
+#### 4.2A.3 Bottom of both tabs: population red shares
+- **One stat per indicator:** "% of population red on Progression", "% red on Use of skills", "% red on Earnings", each with count / n.
+- **Headline stat, largest and first:** **"% where Progression AND at least one other indicator are red"** (§5.1.8), with count / n and a one-line caption explaining the rule.
+- It honours the active subject filter. Clicking a stat opens Traffic lights pre-filtered to those graduates [DESIGN-ADD].
 
 ### 4.3 Reports (`#reports`)
 
@@ -681,13 +735,31 @@ Sub-label rule: **always show numerator ÷ denominator under each rate.**
 #### 4.6.1 Import wizard (not in mockup; PROD) [SPEC-8NOV §7; ADMIN-9NOV §5.4]
 
 Steps:
-1. **Upload:** CSV/XLSX (size limit, type sniffing, virus scan) and source label. A downloadable template lists the minimal agreed schema: student ID, names, email, phone, course, subject, level, mode, graduation date, cohort, and consent source if held.
-2. **Map columns:** auto-match headers, require mandatory fields, preview the first 20 rows.
+1. **Upload:** CSV/XLSX (size limit, type sniffing, virus scan) and source label. The downloadable template lists the **client data file fields agreed on the call** [Call with Mo, 15 Nov 2026 (recording)]:
+
+   | # | Field (template header) | Required | Validation |
+   |---|---|---|---|
+   | 1 | HESA SID/HUSID | Required if the university holds it; warn if blank | 13-digit HUSID format check [REC]; unique in tenant |
+   | 2 | Student ID | **Required** | Non-empty; unique in file and tenant (duplicates go to linking) |
+   | 3 | First name | **Required** | Non-empty |
+   | 4 | Last name | **Required** | Non-empty |
+   | 5 | Phone number | Required for WhatsApp/phone outreach; warn if blank | Normalise to E.164 (default region GB); reject unparseable |
+   | 6 | Taught or registered student? | **Required** | `Taught` / `Registered` (mapped values allowed) |
+   | 7 | Email | **Required** | Valid syntax; lowercase; duplicates flagged |
+   | 8 | Course Mode (FT/PT) | **Required** | `FT` / `PT` (mapped values allowed) |
+   | 9 | Course Level | **Required** | Detailed level preferred (e.g. "First degree"); otherwise `UG`/`PG`. Store detailed + derived band |
+   | 10 | Domicile | **Required** | Value from the domicile list ([OPEN] which code list) |
+   | 11 | Course Name | **Required** | Non-empty; used for the CAH2 mapping |
+   | 12 | CAH2 subject | Optional ("if available") | Must match a CAH2 code or label. If blank, resolved via the course mapping (step 3a) |
+
+   Graduation date, cohort and the consent source stay in the template as **additional fields** from earlier specs (needed by the timing engine and consent rules) [SPEC-8NOV §7].
+2. **Map columns:** auto-match headers, require mandatory fields, preview the first 20 rows. Value maps for Course Mode, Course Level and Taught/Registered are stored in a reusable **ImportMappingProfile** [Call with Mo, 15 Nov 2026 (recording)].
 3. **Validate (dry run, no writes):**
    - errors per row: bad email/phone, missing ID, invalid date
    - duplicates within the file and against existing records
    - consent source recorded
    - result shown as a downloadable error report
+3a. **Map courses to CAH2** [Call with Mo, 15 Nov 2026 (recording)]: lists every distinct Course Name in the file that has no CAH2 subject in the file and no confirmed mapping. Each row shows course name, number of graduates, suggested CAH2 (from an existing mapping or name similarity, labelled "suggested"), and a searchable CAH2 picker. The user must confirm or choose; "Skip for now" leaves those graduates as **Unmapped subject**. Confirmed mappings are saved to `CourseCah2Mapping` and reused. The same table is editable later at **Students → Cohorts & lists → Course → CAH2 mapping** (or Settings → Institution if preferred [REC]), with history and an "Unmapped courses" count badge. Changing a mapping recalculates subject results and is audited.
 4. **Review linking** (§4.6.2).
 5. **Commit:** staged transactional load, idempotent re-run (`idempotency_key` = file hash + mapping version), with **rollback** available.
 6. **Reconciliation summary:** source rows vs created vs updated vs rejected vs duplicates. Audited.
@@ -741,6 +813,12 @@ Note under the chips: "Overall signal can be switched off in Settings". When Set
 - "Earnings below illustrative £27k threshold"
 - "No flags"
 - "Insufficient data"
+
+**Indicator → TEF-level link (explain the colour)** [Call with Mo, 15 Nov 2026 (recording)]:
+- Design basis: Euan's Loom video **"Designing Traffic Light Views for Student Reviews"** plus his text feedback. **The Loom has not been reviewed for this brief** (OQ-MO-2). Build to the rules below and revise when the Loom notes arrive.
+- Every graduate row **and every subset/group row** (e.g. a subject or course subset) must **say which indicators drive its TEF-level colour**. Show indicator chips (Progression · Use of skills · Earnings), each coloured by its own status, beside the TEF colour, and a plain-language line built from `driving_indicators[]`.
+- Copy pattern, from Euan's chat feedback: *"make the link clear - its red for TEF because skills is red and progression is red. So it would mean a red/bronze for that subset of the TEF cohort"*. In the UI, render e.g. **"Red for TEF because Use of skills is red and Progression is red, so this subset counts as red/bronze for the TEF cohort."** The "red/bronze" mapping label comes from `RatingRuleSet.colour_map` and shows "rating rules pending" until Euan's rules are approved.
+- Opening a row keeps the same explanation at the top of the graduate record's traffic-light card.
 
 **Footer caption (mandatory):** "Signals are RISE support indicators derived from survey answers — not official TEF grades or league-table ranks."
 
@@ -888,6 +966,7 @@ Times are shown in London time with a BST/GMT suffix.
 #### 4.9.1 Create campaign wizard + review/approve (PROD, not in mockup) [SPEC-8NOV §3]
 
 Steps:
+0. **Objectives (new first step)** [Call with Mo, 15 Nov 2026 (recording)]: asks **"What TEF rating are you hoping to get for post-study indicators?"** (picker from the `RatingRuleSet` scale; "Not sure yet" allowed). Optional per-indicator targets (Progression / Use of skills / Earnings). On save the platform shows the **derived targets**: students needed to reach the chosen rating per indicator, overall and per CAH2 subject (§5.13). These targets then appear on the Overall bubbles, the Subject table and the campaign report. In portal-v2 this maps to the builder's **Setup guide → Goals** step and the **Goals** page, and must come **first** in the setup order. Mo will mock this step up for review later in the week of 16 Nov 2026. Until the mock is reviewed, labels and layout are provisional.
 1. **Basics**: name, cohort, kind, completion target.
 2. **Survey**: pick a survey version (e.g. 2026 HE V2), or "from library".
 3. **Audience**: filters (cohort, subject, engagement state, RAG, not completed…), exclusions (do-not-contact, suppressed, completed elsewhere) and live count.
@@ -1414,6 +1493,20 @@ The OfS also says it will update these measures and the TEF dashboard in 2027. *
 - The same metrics are sliced by subject and by graduation year, with n shown per cell and small-n suppressed.
 - If the prior year is missing, show "n/a". Never invent it.
 
+#### 5.1.7 Difference, rating and "students till next rating" [Call with Mo, 15 Nov 2026 (recording)]
+- `difference_pp = score − benchmark` (percentage points; score and benchmark as % of the same denominator definition).
+- `rating = RatingRuleSet.band_rules(difference_pp, denominator, …)`. **The band rules are Euan's to supply** (OQ-MO-1). Do not code thresholds. Load them from the versioned rule set.
+- `students_to_next_rating` = the **smallest whole number k ≥ 1** such that moving k graduates from "negative" to "positive" for that indicator (denominator unchanged) makes the rule set return the next-better rating. If no k ≤ denominator achieves it, show "Not reachable this cohort". At the top rating, return null ("Top rating reached").
+  - Computed by search over k against the rule function, so it works for whatever rules Euan supplies.
+  - Example for display only: "-4 percentage points · Bronze · 9 students till silver". This is the call's example, **not** a computed fact.
+- Recalculate on every answer save that changes an indicator, on a benchmark load, on a CAH2 mapping change, and on a rule-set version change. Store the results in `IndicatorBenchmarkResult`.
+
+#### 5.1.8 Population red shares [Call with Mo, 15 Nov 2026 (recording)]
+- Per indicator: `red_share = graduates red on that indicator ÷ graduates with a valid value for that indicator`.
+- **Headline:** `headline_share = graduates where progression is red AND (use of skills is red OR earnings is red) ÷ graduates with valid progression and at least one other valid indicator`.
+- "Red on an indicator" uses the per-indicator status that drives the TEF lens (`NOT_HS_OR_STUDY` → progression red; `SKILLS_NEG` → use of skills red; `EARNINGS_BELOW_THRESHOLD` → earnings red, §5.2) until Euan's rules (OQ-MO-1) say otherwise.
+- Show the count and n with every share. Suppress small n.
+
 ### 5.2 RAG (traffic light) rules: individual support signals
 
 **Status.** These rules are **[ASSUMPTION / OPEN]**. The rules below are the **demo heuristic**: they were reconstructed from the project methodology note and they reproduce the mockup rows. There is one exception: in the mockup G2026-0023 shows TEF = Insufficient data but League = Green while its occupation is uncoded. Decide whether the league lens needs occupation coding [OPEN]. They must be **approved and versioned by the university's HE/analyst owner** before live use, and be configurable per tenant (RagRuleSet).
@@ -1440,6 +1533,8 @@ The OfS also says it will update these measures and the TEF dashboard in 2027. *
 - ≥ 2 flags → **Red**
 
 **"Why" text** = the reason of the highest-priority flag, plus "+N" for the rest. Priority order: progression, earnings, future plans, skills.
+
+**TEF-level explanation** [Call with Mo, 15 Nov 2026 (recording)]: for the TEF lens, also store `driving_indicators[]` = the indicators whose flag fired, and generate `explanation_text` = "{Colour} for TEF because {indicator list joined with 'and'} {is/are} red". For a subset row, append "so it would mean a {mapped rating} for that subset of the TEF cohort" once `RatingRuleSet.colour_map` is approved. The same explanation appears on Traffic lights, the graduate record and AI answers.
 
 **Rules that apply whatever the thresholds:**
 - RAG is recalculated on every answer save (any origin) and on any rule-set version change. The recalculation job is idempotent.
@@ -1633,6 +1728,13 @@ Nothing in this section is signed, verified or a market price. The Billing scree
 **How to build it:**
 - Model plans as data (Plan.services[], allowances, price). Support per-service line items and a year-one complimentary discount line.
 - Seed the demo with the mockup's "Graduate Outcomes · Standard" example only. Label it example data.
+
+### 5.13 Objectives → targets [Call with Mo, 15 Nov 2026 (recording)]
+- Input: `CampaignObjective.target_tef_rating_post_study` (and optional per-indicator targets).
+- For each indicator (provider level and per CAH2 subject): `students_needed = the smallest k such that rating(after moving k graduates to positive) ≥ target`. This uses the same search as §5.1.7. If the indicator is already at or above target, it's 0 ("On target").
+- Targets are shown, never auto-acted on. They can sort the Careers queue (largest gap first) only when a person turns that on [DESIGN-ADD].
+- Depends on Euan's rating rules (OQ-MO-1). Until then, show "Target set: {rating} · students needed: pending rating rules".
+
 ---
 
 ## 6. Integrations
@@ -1659,6 +1761,7 @@ All integrations sit behind adapter interfaces (`/lib/messaging`, `/lib/import`,
 > See also §11A.2: interactive buttons/lists, adaptive last-position routing (threshold default Q5), resume templates per drop-off point, sender-number options incl. a disposable number, and customer-service-window explainer copy.
 
 **WhatsApp:**
+- **Timeline dependency** [Call with Mo, 15 Nov 2026 (recording)]: the build timeline depends heavily on how complex the **Twilio WhatsApp integration** turns out to be. Mo owns the Twilio/WhatsApp integration. Euan will show Mo how his other platform uses Twilio. The name was heard on the recording as **"Purlos"**; this is probably Euan's **Pulse** project, but **unconfirmed** (OQ-MO-4). Note that "Purlos" (purlos.com) is also the name of the graduate-outcomes vendor Euan referenced on 7 Nov, and "Perlos/Purlos" is the import source in §4.6.1. Don't conflate them until Euan confirms.
 - Provider **not selected**. Twilio is the researched recommendation; Respond.io and Landbot are alternatives. IFTTT is not a survey platform [project-pack hosting plan].
 - Required features:
   - template management (approved templates for messages outside the 24h window)
@@ -2026,14 +2129,37 @@ Today is **Sun 15 Nov 2026**. The dates come from the confirmed launch milestone
 - Engineering must report feasibility risks instead of quietly cutting scope [SPEC-8NOV App. A §1].
 - The holiday gap of 19 Dec – 3 Jan is **[ASSUMPTION]**: no sprint is planned there.
 
+> **⚠ Timeline and sequencing under review** [Call with Mo, 15 Nov 2026 (recording)]
+> - **Sequencing (agreed):** Mo said to make the **portal changes first** (client-file import fields and CAH2 mapping, the Overall bubbles, the Subject master rows, the population red shares, the traffic-light indicator link and the Objectives step), **before the user/roles work**. This is now phase **P1a** below. The users/roles/auth work that was in P1 moves to **P1b**, after P1a. Tenancy and RLS still come first inside P1a, because no tenant data may exist without them (§0.4 rule 6).
+> - **Target launch (from the call): end of January 2027**, so that conversations with universities can happen **in February 2027**.
+> - **Conflict, not resolved here:** the existing milestones (below, from REQ-MEM 8 Nov and Euan's chat t25u–t27u) are university **outreach from early January**, **demos from 18 Jan 2027** and **two clients signed, set up and live by end of February 2027**. The call's plan puts university conversations in February, which leaves little or no time to sign, onboard and go live two clients by 28 Feb. The table below **still shows the existing dates** and has **not** been overwritten. Euan to decide (OQ-MO-5).
+>   - Either keep outreach in January with a demo build by 15–18 Jan, and treat end of January as the *production* launch;
+>   - or move university conversations to February and push "two clients live" into March or later.
+> - **Mo is scaffolding the project now and will confirm the timeline once scaffolding is done.** All dates after P0 are provisional until then (consistent with `docs/DECISIONS.md`, 15 Nov: "How much of portal-v2 is real by 15 Jan 2027 is decided after the scaffold exists").
+> - **Main schedule risk:** Twilio WhatsApp integration complexity (§6.3).
+
+**Action items from the call** [Call with Mo, 15 Nov 2026 (recording)]:
+
+| Owner | Action | Due |
+|---|---|---|
+| Mo | Scaffolding of the project (P0) | Now; then confirm the timeline |
+| Mo | Twilio / WhatsApp integration | Timeline after scaffolding |
+| Mo | Mock up the Overall **bubbles**, the Subject **master rows** and the **Objectives** step | For a review later in the week of 16 Nov 2026 |
+| Mo | Firm up the timeline once scaffolding is done | After P0 |
+| Euan | Provide the colour/rating rules (red/bronze/silver etc.) | Before P1a rating work (OQ-MO-1) |
+| Euan | Share the Loom link or its notes, plus the chat text, for the traffic-light view | Before P1a traffic-light work (OQ-MO-2) |
+| Euan | Show Mo how his other platform (heard as "Purlos", probably Pulse) uses Twilio | Before the Twilio integration (OQ-MO-4) |
+
 | Phase | Dates (Europe/London) | ClickUp | Goal |
 |---|---|---|---|
 | **P0 Scaffold** | 16 – 20 Nov 2026 | S0 / P01 | Repo, design system, shell, CI |
-| **P1 Foundations** | 23 Nov – 4 Dec | S1 / P02, P03 | Tenancy, auth, RBAC, audit, data model, seed |
+| **P1a Portal changes first** [Call with Mo, 15 Nov 2026 (recording)] | provisional, from 23 Nov; Mo to confirm after scaffolding | S1 | Tenancy + RLS, data model incl. client-file fields and CAH2 mapping, Overall bubbles, Subject master rows, red shares, traffic-light link, Objectives step (all on synthetic data) |
+| **P1b Foundations: users and roles** | provisional, after P1a | S1 / P02, P03 | Auth, RBAC, invitations, audit UI, 90-day lock |
 | **P2 Core data + survey** | 7 – 18 Dec | S2 / P04, P05 | Import, profiles, survey engine, hosted survey, metrics, RAG, timing |
 | **P3 Analyst + careers slice, demo-ready** | 4 – 15 Jan 2027 | S3 / P05, P06 | All 41 mockup screens working on synthetic data; AI v1; **demo-ready Fri 15 Jan** |
 | — **Outreach starts** | from **Tue 5 Jan 2027** | P07 | Euan's university outreach (not engineering) |
 | — **Demos open** | from **Mon 18 Jan 2027** | P07 | Demo tenant stable and frozen for demos |
+| — **Launch target (call with Mo)** ⚠ | **end of January 2027**; university conversations **in February 2027** | — | **Conflicts** with outreach from 5 Jan and two clients live by 28 Feb. Not reconciled; see the warning box above and OQ-MO-5. [Call with Mo, 15 Nov 2026 (recording)] |
 | **P4 Production hardening** | 18 Jan – 12 Feb | S4–S5 / P08 | SSO, 90-day lock, messaging adapters in sandbox, custom domains, billing, finance, security gates; **production target Fri 12 Feb** |
 | **P5 Onboarding + go-live readiness** | 15 – 26 Feb | S6 / P09, P10 | Client A onboarding from 15 Feb, client B from 17 Feb; **communication readiness Fri 26 Feb**; **two clients live by end Feb (Sun 28 Feb 2027)** |
 | **P6 Post-launch** | Mar 2027 → | — | Live connection, telephony, early-engagement evaluation (§5.10), official GO matching (if lawful), operator console automation |
@@ -2052,7 +2178,27 @@ Today is **Sun 15 Nov 2026**. The dates come from the confirmed launch milestone
 - [ ] Sidebar order is config-driven; the active state follows the route.
 - [ ] Logos: RISE HE far left, tenant logo far right, from tenant config.
 
-### P1 Foundations (23 Nov – 4 Dec)
+### P1a Portal changes first (provisional; dates confirmed by Mo after scaffolding) [Call with Mo, 15 Nov 2026 (recording)]
+**Build:**
+- Postgres schema for the tenant, Graduate (with all 12 client-file fields), Cah2Subject, CourseCah2Mapping, ImportMappingProfile, RatingRuleSet (empty, awaiting Euan), IndicatorBenchmarkResult, PopulationRedShare and CampaignObjective, plus RLS
+- import wizard steps 1–3a with the new template, validation and CAH2 mapping (dry-run on synthetic files)
+- Analytics → "1. Overall performance against benchmark" bubbles; Subject table with master rows; population red shares (§4.2A)
+- Traffic lights indicator → TEF-level explanation (§4.7, §5.2)
+- campaign setup **Objectives** step first, with derived targets (§4.9.1 step 0, §5.13)
+- a temporary single seeded demo user (no invitations or role management yet)
+
+**Acceptance:**
+- [ ] The import template contains exactly the 12 agreed fields (plus the documented additional fields). A file missing a required field fails the dry run with a per-row error report. Course Level accepts a detailed level and derives UG/PG. FT/PT and Taught/Registered values map through the saved profile.
+- [ ] A course with no CAH2 code in the file appears in step 3a. Confirming it saves a mapping that the next import reuses. Unmapped graduates show as "Unmapped subject" and are excluded from subject rows. Changing a mapping recalculates the subject results and writes an audit event.
+- [ ] Overall tab renders **three coloured bubbles, not a table**. Each shows the signed difference in percentage points and, beside it, "X students till {next rating}". With no approved rule set, the bubbles are grey and say "Rating rules pending".
+- [ ] Subject tab columns are exactly: CAH2 subject | Indicator | Score | Benchmark | Difference | TEF rating | Denominator | Students for next benchmark. Each subject has a "{Subject} overall" master row that expands into three indicator rows.
+- [ ] `students_to_next_rating` fixture: with a test rule set, the value is the minimum k that changes the rating, and it is null at the top rating.
+- [ ] Red-share fixture: the headline counts only graduates with progression red and at least one other indicator red. Per-indicator shares use valid-value denominators.
+- [ ] Every traffic-light graduate and subset row shows its driving indicators and the "Red for TEF because … " text.
+- [ ] Objectives is the first setup step. Choosing a target rating shows students needed per indicator. Nothing is sent or auto-assigned.
+- [ ] Mo's mock-ups of the bubbles, master rows and Objectives step are reviewed with Euan before the UI is final.
+
+### P1b Foundations: users and roles (after P1a; was P1)
 **Build:**
 - Postgres schema (§3) + RLS
 - tenant resolution by subdomain and custom host (middleware)
@@ -2193,6 +2339,13 @@ Today is **Sun 15 Nov 2026**. The dates come from the confirmed launch milestone
 13. The early-engagement evaluation features (§5.10): timing, and the lawful basis for individual GO matching.
 14. Font choice (Geist vs Inter); whether the tenant colour tints the portal.
 15. Avg completion time pause handling; small-n suppression threshold.
+16. **OQ-MO-1 (owner: Euan)**: the colour/rating rules (red/bronze/silver etc.) for indicators, subject master rows and subsets, and how "students for next benchmark" maps to the next rating. Not invented here. [Call with Mo, 15 Nov 2026 (recording)]
+17. **OQ-MO-2 (owner: Euan)**: share the Loom link "Designing Traffic Light Views for Student Reviews", or its notes, plus the text feedback. The Loom has not been reviewed. [Call with Mo, 15 Nov 2026 (recording)]
+18. **OQ-MO-3 (owner: Mo, review with Euan)**: the mock-ups of the bubbles, the subject master rows and the Objectives step, for review later in the week of 16 Nov 2026. [Call with Mo, 15 Nov 2026 (recording)]
+19. **OQ-MO-4 (owner: Euan)**: which platform is "Purlos" as heard on the recording (probably Pulse) and how it uses Twilio. [Call with Mo, 15 Nov 2026 (recording)]
+20. **OQ-MO-5 (owner: Euan, with Mo)**: reconcile launch end of January 2027 / university conversations in February with outreach early January, demos from 18 Jan and two clients live by end of February. Mo to confirm after scaffolding. [Call with Mo, 15 Nov 2026 (recording)]
+21. **OQ-MO-6**: the domicile code list to accept (HESA codes vs simple UK/EU/international); the detailed course-level list; whether HESA SID/HUSID is mandatory for every client. [Call with Mo, 15 Nov 2026 (recording)] (follow-up detail)
+22. **OQ-MO-7**: the route for the Overall/Subject tabs (Analytics → Benchmarks recommended) and whether Home shows the compact bubbles. [Call with Mo, 15 Nov 2026 (recording)] (placement not fixed on the call)
 
 ### 11.3 Unverified assumptions (do not present as fact)
 - **Pricing:**
@@ -2327,6 +2480,21 @@ Euan first wrote "send first comms by 18 Jan, uni to the students, platform read
 - "Couriers": still no feature (Appendix B #33).
 - The meeting-recording (MP4) summarisation question on 15 Nov is unrelated to the portal.
 ---
+
+## 11B. Changes from the call with Mo, 15 Nov 2026 (recording): index
+
+Source for every row: **[Call with Mo, 15 Nov 2026 (recording)]**. Each change was folded into the sections listed. This index only points to them.
+
+| # | Change | Sections changed |
+|---|---|---|
+| M1 | Client data file: 12 required fields (HESA SID/HUSID, Student ID, First/Last name, Phone, Taught/Registered, Email, Course Mode, Course Level, Domicile, Course Name, CAH2 if available); course → CAH2 mapping | 3.3, 3.7, 4.6.1, 10 (P1a), App. C |
+| M2 | Overall tab "1. Overall performance against benchmark" as three coloured rating bubbles with "X students till {rating}"; not a table | 3.5, 4.2A.1, 5.1.7, 10 (P1a) |
+| M3 | Subject tab table, exact columns, master row per CAH2 subject expanding to three indicator rows; rating rules from Euan | 3.5, 4.2A.2, 5.1.7, 11.2 (OQ-MO-1) |
+| M4 | Population red shares per indicator; headline = progression red AND ≥1 other red | 3.5, 4.2A.3, 5.1.8 |
+| M5 | Traffic-light indicator → TEF-level explanation; Loom not yet reviewed | 3.5, 4.7, 5.2, 11.2 (OQ-MO-2) |
+| M6 | "Objectives" first step in campaign setup; target TEF rating drives students-needed targets | 3.4, 4.9.1, 5.13, 10 (P1a) |
+| M7 | Portal changes before users/roles; launch end of January 2027; Feb conversations; timeline after scaffolding; Twilio dependency | 10 (warning box, P1a/P1b), 6.3, 11.2 (OQ-MO-5) |
+| M8 | Action items for Mo and Euan; "Purlos" name unclear | 10 (action table), 6.3, 11.2 (OQ-MO-3, OQ-MO-4) |
 
 ## Appendix A — 2026 HE Version 2 survey catalogue (seed data)
 
@@ -2501,6 +2669,17 @@ Source: Appendix S of the 9 Nov admin spec, extracted from `/workspace/risehe-wh
 | 58 | Live journey view with highlighted route, current step and node inspector | REQ-CHAT raw 7 Nov | 11A.6.4, 4.2 |
 | 59 | Interactive graduate-view simulator (sandbox, no sends) | REQ-CHAT raw 7 Nov | 11A.6.5 |
 | 60 | Milestone refinement: 18 Jan student comms → demos from 18 Jan; students contacted by end Feb | REQ-CHAT raw t25u–t27u | 11A.7, 10 |
+| 61 | Client data file with 12 fields; validation; ImportMappingProfile | Call with Mo, 15 Nov 2026 (recording) | 3.3, 3.7, 4.6.1 |
+| 62 | Course → CAH2 mapping step and table; "Unmapped subject" handling | Call with Mo, 15 Nov 2026 (recording) | 3.3, 4.6.1 step 3a |
+| 63 | Overall performance as rating-coloured bubbles + "X students till {rating}" | Call with Mo, 15 Nov 2026 (recording) | 4.2A.1, 5.1.7 |
+| 64 | Subject table, exact columns, expandable "{Subject} overall" master rows | Call with Mo, 15 Nov 2026 (recording) | 4.2A.2 |
+| 65 | Rating/colour rules supplied by Euan; none invented | Call with Mo, 15 Nov 2026 (recording) | 3.5 RatingRuleSet, 11.2 OQ-MO-1 |
+| 66 | Population red shares; headline progression + ≥1 other red | Call with Mo, 15 Nov 2026 (recording) | 4.2A.3, 5.1.8 |
+| 67 | Traffic light explains which indicators drive the TEF colour; Loom basis pending | Call with Mo, 15 Nov 2026 (recording); Euan chat copy quoted in the call | 4.7, 5.2, OQ-MO-2 |
+| 68 | Objectives step first in campaign setup; targets from target TEF rating | Call with Mo, 15 Nov 2026 (recording) | 3.4, 4.9.1, 5.13 |
+| 69 | Portal changes before users/roles (P1a/P1b) | Call with Mo, 15 Nov 2026 (recording) | 10 |
+| 70 | Launch end of January 2027, Feb conversations, conflict flagged; timeline after scaffolding; Twilio risk | Call with Mo, 15 Nov 2026 (recording) | 10, 6.3, OQ-MO-5 |
+| 71 | Action items (Mo: scaffold, Twilio, mocks, timeline; Euan: rules, Loom, Twilio walkthrough) | Call with Mo, 15 Nov 2026 (recording) | 10, 11.2 |
 
 ---
 
@@ -2522,6 +2701,7 @@ Source: Appendix S of the 9 Nov admin spec, extracted from `/workspace/risehe-wh
 - [ ] GDPR: lawful basis per purpose, retention jobs, SAR/erasure, no PII in URLs or logs, DPA/DPIA gates.
 - [ ] Accessibility WCAG 2.2 AA, restore test, incident runbook, release gates 1–8 signed.
 - [ ] Demo tenants are fully synthetic and labelled; the BNU-branded demo carries the "not BNU performance" label.
+- [ ] Call with Mo (15 Nov) items are present: the 12-field import with CAH2 mapping; the Overall bubbles (not a table) with students till next rating; the Subject master rows with the exact columns; the population red shares with the progression-plus-one headline; the traffic-light driving-indicator explanation; Objectives as the first setup step. No rating rules are hard-coded before Euan's are approved.
 - [ ] §11A items are present: salary hint, merge fields with a missing-value send block, both survey templates, careers support links, interactive WhatsApp formats, last-position routing rules, resume templates, sender-number options, forecast calculator, onboarding checklist, live journey view, simulator, BI export.
 
 *End of brief.*

@@ -1,0 +1,192 @@
+export type DemoSnap = {
+  route: string
+  tabs: Record<string, string>
+  grad?: string
+  campaign?: string
+  metric?: string | null
+  call?: string
+  ibk?: string
+  acctTab?: string
+  search?: string
+}
+
+const ANALYTICS: Record<string, string> = {
+  dash: "",
+  metrics: "metrics",
+  bench: "benchmarks",
+  deliver: "deliverability",
+  custom: "custom",
+}
+const STUDENTS: Record<string, string> = {
+  profiles: "",
+  cohorts: "cohorts",
+  upload: "upload",
+  linking: "linking",
+  live: "live",
+}
+const CAREERS: Record<string, string> = {
+  overview: "",
+  cases: "cases",
+  schedule: "schedule",
+  caseload: "caseload",
+  phone: "phone",
+  outreach: "outreach",
+  flow: "flow",
+  team: "team",
+  csettings: "settings",
+}
+const SETUP: Record<string, string> = {
+  institution: "institution",
+  users: "users",
+  cohorts: "cohorts",
+  branding: "branding",
+  sso: "security",
+  gdpr: "data",
+  audit: "audit",
+}
+const BILLING: Record<string, string> = {
+  overview: "overview",
+  invoices: "invoices",
+  prefs: "preferences",
+}
+const BUILDER: Record<string, string> = {
+  guide: "",
+  goals: "goals",
+  flow: "flow",
+  logic: "logic",
+  schedule: "schedule",
+  preview: "preview",
+  review: "review",
+  versions: "versions",
+}
+const REPORT: Record<string, string> = {
+  summary: "",
+  people: "people",
+  results: "results",
+  responses: "responses",
+  final: "final",
+}
+const GRADUATE: Record<string, string> = {
+  details: "",
+  responses: "responses",
+  progress: "progress",
+  messages: "messages",
+  audit: "audit",
+}
+const ACCOUNT: Record<string, string> = {
+  profile: "",
+  security: "security",
+  notifications: "notifications",
+  prefs: "preferences",
+}
+
+function invert(map: Record<string, string>) {
+  return Object.fromEntries(Object.entries(map).map(([key, slug]) => [slug, key]))
+}
+
+const FROM_ANALYTICS = invert(ANALYTICS)
+const FROM_STUDENTS = invert(STUDENTS)
+const FROM_CAREERS = invert(CAREERS)
+const FROM_SETUP = invert(SETUP)
+const FROM_BILLING = invert(BILLING)
+const FROM_BUILDER = invert(BUILDER)
+const FROM_REPORT = invert(REPORT)
+const FROM_GRADUATE = invert(GRADUATE)
+const FROM_ACCOUNT = invert(ACCOUNT)
+
+function slug(map: Record<string, string>, key: string | undefined, fallback: string) {
+  return map[key || fallback] ?? map[fallback]
+}
+
+export function urlFor(snap: DemoSnap) {
+  const { route } = snap
+  if (route === "home") return "/"
+  if (route === "analytics") {
+    const tab = snap.tabs.analytics || "dash"
+    if (tab === "metrics" && snap.metric) return `/analytics/metrics/${snap.metric}`
+    const part = slug(ANALYTICS, tab, "dash")
+    return part ? `/analytics/${part}` : "/analytics"
+  }
+  if (route === "students") {
+    const part = slug(STUDENTS, snap.tabs.students, "profiles")
+    return part ? `/students/${part}` : "/students"
+  }
+  if (route === "traffic-lights") return "/traffic-lights"
+  if (route === "goals") return "/goals"
+  if (route === "campaigns") return "/campaigns"
+  if (route === "builder") {
+    const id = snap.campaign || "c25"
+    const part = slug(BUILDER, snap.tabs.builder, "flow")
+    return part ? `/campaigns/${id}/builder/${part}` : `/campaigns/${id}/builder`
+  }
+  if (route === "campaign-report") {
+    const id = snap.campaign || "c25"
+    const part = slug(REPORT, snap.tabs.rep, "summary")
+    return part ? `/campaigns/${id}/report/${part}` : `/campaigns/${id}/report`
+  }
+  if (route === "careers") {
+    const tab = snap.tabs.careers || "overview"
+    if (tab === "phone" && snap.call) return `/careers/phone/${snap.call}`
+    const part = slug(CAREERS, tab, "overview")
+    return part ? `/careers/${part}` : "/careers"
+  }
+  if (route === "graduate") {
+    const id = snap.grad || "amara"
+    const part = slug(GRADUATE, snap.tabs.grad, "details")
+    return part ? `/graduates/${id}/${part}` : `/graduates/${id}`
+  }
+  if (route === "inbox") return snap.ibk ? `/inbox/${snap.ibk}` : "/inbox"
+  if (route === "hosted-page") return "/hosted-page"
+  if (route === "notifications") return "/notifications"
+  if (route === "support") return "/support"
+  if (route === "setup") return `/settings/${slug(SETUP, snap.tabs.setup, "institution")}`
+  if (route === "billing") return `/billing/${slug(BILLING, snap.tabs.billing, "overview")}`
+  if (route === "account") {
+    const part = slug(ACCOUNT, snap.acctTab, "profile")
+    return part ? `/account/${part}` : "/account"
+  }
+  return "/"
+}
+
+export type DemoNav = {
+  route: string
+  tabs?: Record<string, string>
+  grad?: string
+  campaign?: string
+  metric?: string | null
+  call?: string
+  ibk?: string
+  acct?: string
+  q?: string
+}
+
+export function decodePath(pathname: string, search = ""): DemoNav {
+  const parts = pathname.split("/").filter(Boolean)
+  const params = new URLSearchParams(search)
+  const q = params.get("q") || undefined
+  const campaign = params.get("campaign") || undefined
+  if (parts.length === 0) return { route: "home", campaign }
+  const [head, a, b, c] = parts
+  if (head === "analytics") {
+    const tab = FROM_ANALYTICS[a || ""] || "dash"
+    return { route: "analytics", tabs: { analytics: tab }, metric: tab === "metrics" ? b || null : null, campaign }
+  }
+  if (head === "students") return { route: "students", tabs: { students: FROM_STUDENTS[a || ""] || "profiles" }, q }
+  if (head === "traffic-lights") return { route: "traffic-lights" }
+  if (head === "goals") return { route: "goals" }
+  if (head === "graduates" && a) return { route: "graduate", grad: a, tabs: { grad: FROM_GRADUATE[b || ""] || "details" } }
+  if (head === "campaigns" && a && b === "builder") return { route: "builder", campaign: a, tabs: { builder: FROM_BUILDER[c || ""] || "guide" } }
+  if (head === "campaigns" && a && b === "report") return { route: "campaign-report", campaign: a, tabs: { rep: FROM_REPORT[c || ""] || "summary" } }
+  if (head === "campaigns") return { route: "campaigns" }
+  if (head === "careers" && a === "phone" && b) return { route: "careers", tabs: { careers: "phone" }, call: b }
+  if (head === "careers") return { route: "careers", tabs: { careers: FROM_CAREERS[a || ""] || "overview" } }
+  if (head === "inbox" && a) return { route: "inbox", ibk: a }
+  if (head === "inbox") return { route: "inbox" }
+  if (head === "hosted-page") return { route: "hosted-page" }
+  if (head === "notifications") return { route: "notifications" }
+  if (head === "support") return { route: "support" }
+  if (head === "settings") return { route: "setup", tabs: { setup: FROM_SETUP[a || "institution"] || "institution" } }
+  if (head === "billing") return { route: "billing", tabs: { billing: FROM_BILLING[a || "overview"] || "overview" } }
+  if (head === "account") return { route: "account", acct: FROM_ACCOUNT[a || ""] || "profile" }
+  return { route: "home" }
+}

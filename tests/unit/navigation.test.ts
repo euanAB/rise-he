@@ -1,0 +1,114 @@
+import { describe, expect, it } from "vitest"
+import { METRIC_IDS, itemHref, portalPaths, resolveSection, sidebarLabels } from "@/lib/navigation"
+import { PORTAL_NAV } from "@/lib/navigation"
+import { demoTenant } from "@/lib/tenant"
+
+describe("portal navigation", () => {
+  it("follows the portal-v2 order", () => {
+    expect(sidebarLabels()).toEqual([
+      "Home",
+      "Analytics",
+      "Students",
+      "Traffic lights",
+      "Goals",
+      "Campaigns",
+      "Careers",
+      "Inbox",
+      "Hosted page",
+      "Notifications",
+      "Support",
+      "Settings",
+      "Billing",
+    ])
+  })
+
+  it("sends Settings and Billing to their first panel", () => {
+    const settings = PORTAL_NAV.find((item) => item.href === "/settings")
+    const billing = PORTAL_NAV.find((item) => item.href === "/billing")
+    expect(itemHref(settings!)).toBe("/settings/institution")
+    expect(itemHref(billing!)).toBe("/billing/overview")
+  })
+
+  it("resolves a sub-page and rejects an unknown one", () => {
+    expect(resolveSection("/analytics", ["metrics"])?.title).toBe("Metrics")
+    expect(resolveSection("/analytics", ["not-a-page"])).toBeNull()
+    expect(resolveSection("/", undefined)?.title).toBe("Home")
+  })
+
+  it("lists every established portal URL once", () => {
+    const paths = portalPaths()
+    expect(paths).toEqual([...new Set(paths)])
+    expect(paths).toEqual(expect.arrayContaining([
+      "/",
+      "/analytics",
+      "/analytics/metrics",
+      "/analytics/benchmarks",
+      "/analytics/deliverability",
+      "/analytics/custom",
+      "/students",
+      "/students/cohorts",
+      "/students/upload",
+      "/students/linking",
+      "/students/live",
+      "/traffic-lights",
+      "/goals",
+      "/campaigns",
+      "/campaigns/c25/builder",
+      "/campaigns/c25/builder/goals",
+      "/campaigns/c25/builder/flow",
+      "/campaigns/c25/builder/logic",
+      "/campaigns/c25/builder/schedule",
+      "/campaigns/c25/builder/preview",
+      "/campaigns/c25/builder/review",
+      "/campaigns/c25/builder/versions",
+      "/campaigns/c25/report",
+      "/campaigns/c25/report/people",
+      "/campaigns/c25/report/results",
+      "/campaigns/c25/report/responses",
+      "/campaigns/c25/report/final",
+      "/graduates/amara",
+      "/graduates/amara/responses",
+      "/graduates/amara/progress",
+      "/graduates/amara/messages",
+      "/graduates/amara/audit",
+      "/careers",
+      "/careers/cases",
+      "/careers/schedule",
+      "/careers/caseload",
+      "/careers/phone",
+      "/careers/phone/joel",
+      "/careers/outreach",
+      "/careers/flow",
+      "/careers/team",
+      "/careers/settings",
+      "/inbox",
+      "/inbox/amara",
+      "/hosted-page",
+      "/notifications",
+      "/support",
+      "/settings/institution",
+      "/settings/users",
+      "/settings/cohorts",
+      "/settings/branding",
+      "/settings/security",
+      "/settings/data",
+      "/settings/audit",
+      "/billing/overview",
+      "/billing/invoices",
+      "/billing/preferences",
+      "/account",
+      "/account/security",
+      "/account/notifications",
+      "/account/preferences",
+      ...METRIC_IDS.map((id) => `/analytics/metrics/${id}`),
+    ]))
+  })
+})
+
+describe("demo tenant", () => {
+  it("takes both logos from tenant config", () => {
+    expect(demoTenant.riseLogoSrc).toBe("/brand/rise-he-logo.png")
+    expect(demoTenant.logoSrc).toBe("/brand/bnu-logo.svg")
+    expect(demoTenant.exampleDataLabel).toContain("not Buckinghamshire New University performance")
+  })
+})
