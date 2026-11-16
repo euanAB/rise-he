@@ -45,6 +45,8 @@ describe("screen note crop", () => {
 describe("screen note image", () => {
   it("decodes a png data url and rejects an oversized picture", () => {
     expect(decodeNoteImage("data:image/png;base64,aGk=")?.toString()).toBe("hi")
+    expect(decodeNoteImage("data:image/jpeg;base64,aGk=")?.toString()).toBe("hi")
+    expect(decodeNoteImage("data:image/gif;base64,aGk=")).toBeNull()
     const huge = Buffer.alloc(MAX_NOTE_IMAGE_BYTES + 1).toString("base64")
     expect(decodeNoteImage(huge)).toBeNull()
     expect(decodeNoteImage("not-a-picture")).toBeNull()
@@ -60,13 +62,16 @@ describe("Zoho note row", () => {
     const columns = zohoColumns({
       id: "6f1e2c8a-1b2c-4d3e-8f90-123456789abc",
       createdAt: new Date("2026-11-16T12:00:00Z"),
-      author: "Mo",
+      author: "",
       comment: "The meter is clipped",
-      path: "/analytics",
+      path: "https://trusting-galois.217-154-51-81.plesk.page/analytics",
       title: "Analytics",
       imageUrl: "https://example.test/api/screen-notes/6f1e2c8a-1b2c-4d3e-8f90-123456789abc/image",
     })
-    expect(columns["Image URL"]).toContain("/image")
+    expect(columns["Image URL"]).toMatch(/\/image$/)
+    expect(columns.Page).toBe("https://trusting-galois.217-154-51-81.plesk.page/analytics")
+    expect(columns.Author).toBe("")
+    expect(Object.keys(columns)).toEqual(["Note id", "Created at", "Author", "Comment", "Page", "Title", "Image URL"])
     expect(columns.Comment).toBe("The meter is clipped")
     expect(columns["Created at"]).toBe("2026-11-16 12:00:00")
     expect(JSON.stringify(columns)).not.toContain("base64")

@@ -9,3 +9,6 @@ CREATE TABLE IF NOT EXISTS "screen_notes" (
   "image_type" text NOT NULL DEFAULT 'image/png',
   "zoho_synced_at" timestamptz
 );
+
+ALTER TABLE "screen_notes" ADD COLUMN IF NOT EXISTS "screen" bytea;
+ALTER TABLE "screen_notes" ADD COLUMN IF NOT EXISTS "screen_type" text;

@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm"
+import { desc, eq, sql } from "drizzle-orm"
 import { noteDatabase } from "@/db/client"
 import { screenNotes } from "@/db/schema"
 
@@ -10,12 +10,17 @@ export type StoredNote = {
   path: string
   title: string | null
   zohoSyncedAt: string | null
+  hasScreen: boolean
 }
 
 export type NoteConnection = { connected: true } | { connected: false; reason: "missing" | "unreachable" }
 
 function stamp(value: Date | null) {
   return value ? value.toISOString() : null
+}
+
+function flagged(value: unknown) {
+  return value === true || value === "t"
 }
 
 export async function listNotes(): Promise<NoteConnection & { notes: StoredNote[] }> {
@@ -31,6 +36,7 @@ export async function listNotes(): Promise<NoteConnection & { notes: StoredNote[
         path: screenNotes.path,
         title: screenNotes.title,
         zohoSyncedAt: screenNotes.zohoSyncedAt,
+        hasScreen: sql<boolean>`${screenNotes.screen} is not null`.as("has_screen"),
       })
       .from(screenNotes)
       .orderBy(desc(screenNotes.createdAt))
@@ -44,6 +50,7 @@ export async function listNotes(): Promise<NoteConnection & { notes: StoredNote[
         path: row.path,
         title: row.title,
         zohoSyncedAt: stamp(row.zohoSyncedAt),
+        hasScreen: flagged(row.hasScreen),
       })),
     }
   } catch {
@@ -57,6 +64,7 @@ export async function insertNote(input: {
   path: string
   title: string | null
   image: Buffer
+  screen: Buffer
 }) {
   const status = await noteDatabase()
   if (!status.connected) return status
@@ -70,6 +78,8 @@ export async function insertNote(input: {
         title: input.title,
         image: input.image,
         imageType: "image/png",
+        screen: input.screen,
+        screenType: "image/jpeg",
       })
       .returning({ id: screenNotes.id, createdAt: screenNotes.createdAt })
     if (!row) return { connected: false as const, reason: "unreachable" as const }
@@ -85,12 +95,14 @@ export async function markNoteSynced(id: string) {
   await status.db.update(screenNotes).set({ zohoSyncedAt: new Date() }).where(eq(screenNotes.id, id))
 }
 
-export async function readNoteImage(id: string) {
+export async function readNoteImage(id: string, kind: "snippet" | "screen" = "snippet") {
   const status = await noteDatabase()
   if (!status.connected) return status
+  const imageColumn = kind === "screen" ? screenNotes.screen : screenNotes.image
+  const typeColumn = kind === "screen" ? screenNotes.screenType : screenNotes.imageType
   try {
     const [row] = await status.db
-      .select({ image: screenNotes.image, imageType: screenNotes.imageType })
+      .select({ image: imageColumn, imageType: typeColumn })
       .from(screenNotes)
       .where(eq(screenNotes.id, id))
       .limit(1)

@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useRef } from "react"
 import { ScreenNotes } from "@/components/rise/screen-notes/widget"
-import { decodePath, urlFor, type DemoSnap } from "@/lib/portal-v2/url"
+import { decodePath, preserveFeedbackRecord, urlFor, type DemoSnap } from "@/lib/portal-v2/url"
 
 type RiseWindow = Window & {
   __riseRoute?: string
@@ -53,7 +53,8 @@ export function PortalV2Host() {
       const snap = rise.__riseState?.()
       if (!snap || !document.getElementById("view")) return
       const url = urlFor(snap)
-      if (url === `${window.location.pathname}${window.location.search}`) return
+      const here = `${window.location.pathname}${window.location.search}`
+      if (url === here || preserveFeedbackRecord(window.location.pathname, url)) return
       pushing.current = true
       pushRef.current(url)
     }

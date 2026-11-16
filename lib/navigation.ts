@@ -150,7 +150,7 @@ export const PORTAL_NAV: NavItem[] = [
       { slug: "security", label: "Security & SSO", description: "Single sign-on and sign-in rules." },
       { slug: "data", label: "Data & GDPR", description: "Consent, retention and subject-access requests." },
       { slug: "audit", label: "Audit", description: "An append-only record of changes. Rows are not edited or deleted." },
-      { slug: "feedback", label: "Feedback", description: "Notes left on a screen, with the cropped picture." },
+      { slug: "feedback", label: "Feedback", description: "Notes left on a screen. Open a request to see the address, the snippet and the feedback." },
     ],
   },
   {

@@ -5,11 +5,11 @@ import { deleteNote, insertNote, listNotes, markNoteSynced } from "@/lib/screen-
 import { pushZohoNote } from "@/lib/screen-notes/zoho"
 
 const noteInput = z.object({
-  author: z.string().trim().min(1).max(80),
   comment: z.string().trim().min(1).max(2000),
-  path: z.string().trim().min(1).max(500),
+  path: z.string().trim().min(1).max(2000),
   title: z.string().trim().max(200).optional(),
   image: z.string().min(1),
+  screen: z.string().min(1),
 })
 
 export async function GET() {
@@ -20,18 +20,20 @@ export async function GET() {
 export async function POST(request: Request) {
   const payload = noteInput.safeParse(await request.json().catch(() => null))
   if (!payload.success) {
-    return Response.json({ error: "Enter a name and a comment, and include the picture." }, { status: 400 })
+    return Response.json({ error: "Enter the feedback, and include both pictures." }, { status: 400 })
   }
   const image = decodeNoteImage(payload.data.image)
-  if (!image) {
-    return Response.json({ error: "The picture is missing or larger than 2MB." }, { status: 400 })
+  const screen = decodeNoteImage(payload.data.screen)
+  if (!image || !screen) {
+    return Response.json({ error: "A picture is missing or larger than 2MB." }, { status: 400 })
   }
   const saved = await insertNote({
-    author: payload.data.author,
+    author: "",
     comment: payload.data.comment,
     path: payload.data.path,
     title: payload.data.title || null,
     image,
+    screen,
   })
   if (!saved.connected) return Response.json(saved, { status: 503 })
 
@@ -42,7 +44,7 @@ export async function POST(request: Request) {
     const pushed = await pushZohoNote({
       id: saved.id,
       createdAt: saved.createdAt,
-      author: payload.data.author,
+      author: "",
       comment: payload.data.comment,
       path: payload.data.path,
       title: payload.data.title || null,

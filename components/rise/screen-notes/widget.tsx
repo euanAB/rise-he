@@ -1,11 +1,11 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname, useRouter } from "next/navigation"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { captureSelection } from "@/components/rise/screen-notes/capture"
 import { databasePrompt } from "@/lib/screen-notes/prompt"
-import { demoUser } from "@/lib/tenant"
 
 type NoteRow = {
   id: string
@@ -15,7 +15,10 @@ type NoteRow = {
   path: string
   title: string | null
   zohoSyncedAt: string | null
+  hasScreen: boolean
 }
+
+const RECORD = /^\/settings\/feedback\/([0-9a-f-]{36})$/i
 
 type NoteList = {
   connected: boolean
@@ -53,7 +56,54 @@ function ConnectPrompt({ reason }: { reason: "missing" | "unreachable" }) {
   )
 }
 
+function NoteRecord({ note, busy, onDelete }: { note: NoteRow; busy: boolean; onDelete: () => void }) {
+  const address = /^https?:\/\//i.test(note.path) ? (
+    <a href={note.path} style={{ wordBreak: "break-all" }}>
+      {note.path}
+    </a>
+  ) : (
+    <p style={{ margin: 0, wordBreak: "break-all" }}>{note.path}</p>
+  )
+  return (
+    <div className="rh-stack" style={{ gap: 16 }}>
+      <div className="split">
+        <Link href="/settings/feedback" className="rh-btn rh-btn--ghost rh-btn--sm">
+          Back
+        </Link>
+        <button type="button" className="rh-btn rh-btn--ghost rh-btn--sm" disabled={busy} onClick={onDelete}>
+          {busy ? "Deleting…" : "Delete"}
+        </button>
+      </div>
+      <div className="rh-stack" style={{ gap: 4 }}>
+        <p className="rh-label-sm" style={{ margin: 0 }}>Request ID</p>
+        <p style={{ margin: 0, fontFamily: "var(--font-mono, ui-monospace, monospace)" }}>{note.id}</p>
+      </div>
+      <div className="rh-stack" style={{ gap: 4 }}>
+        <p className="rh-label-sm" style={{ margin: 0 }}>URL</p>
+        {address}
+      </div>
+      <div className="rh-stack" style={{ gap: 4 }}>
+        <p className="rh-label-sm" style={{ margin: 0 }}>Feedback</p>
+        <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{note.comment}</p>
+      </div>
+      <div className="rh-stack" style={{ gap: 6 }}>
+        <p className="rh-label-sm" style={{ margin: 0 }}>Snippet</p>
+        <img className="note-record" src={`/api/screen-notes/${note.id}/image`} alt="" />
+      </div>
+      {note.hasScreen ? (
+        <div className="rh-stack" style={{ gap: 6 }}>
+          <p className="rh-label-sm" style={{ margin: 0 }}>Screen</p>
+          <img className="note-record" src={`/api/screen-notes/${note.id}/screen`} alt="" />
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
 function FeedbackList({ mount }: { mount: HTMLElement }) {
+  const pathname = usePathname()
+  const router = useRouter()
+  const openId = pathname.match(RECORD)?.[1] ?? null
   const [list, setList] = useState<NoteList | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
 
@@ -69,47 +119,61 @@ function FeedbackList({ mount }: { mount: HTMLElement }) {
 
   async function remove(id: string) {
     setBusy(id)
-    await fetch(`/api/screen-notes?id=${id}`, { method: "DELETE" })
+    const response = await fetch(`/api/screen-notes?id=${id}`, { method: "DELETE" })
     setBusy(null)
+    if (!response.ok) return
     refresh()
+    router.push("/settings/feedback")
   }
 
+  const open = openId ? list?.notes.find((note) => note.id === openId) : undefined
   const body = !list ? (
     <p className="rh-label-sm">Loading notes…</p>
   ) : !list.connected ? (
     <ConnectPrompt reason={list.reason ?? "missing"} />
+  ) : openId ? (
+    open ? (
+      <NoteRecord note={open} busy={busy === open.id} onDelete={() => void remove(open.id)} />
+    ) : (
+      <div className="rh-stack" style={{ gap: 12 }}>
+        <Link href="/settings/feedback" className="rh-btn rh-btn--ghost rh-btn--sm">
+          Back
+        </Link>
+        <p className="rh-label-sm">This request is not in the list.</p>
+      </div>
+    )
   ) : list.notes.length === 0 ? (
     <p className="rh-label-sm">No notes yet. Use Note in the header to leave one.</p>
   ) : (
-    <div className="rh-stack" style={{ gap: 16 }}>
-      {list.notes.map((note) => (
-        <article key={note.id} className="rh-card">
-          <div className="rh-card__body" style={{ display: "grid", gridTemplateColumns: "160px minmax(0, 1fr)", gap: 16 }}>
-            <img
-              src={`/api/screen-notes/${note.id}/image`}
-              alt=""
-              style={{ width: "100%", height: "auto", borderRadius: 8, border: "1px solid var(--border)", background: "var(--surface)" }}
-            />
-            <div className="rh-stack" style={{ gap: 6, minWidth: 0 }}>
-              <div className="split">
-                <strong style={{ fontWeight: 600 }}>{note.author}</strong>
-                <span className="rh-label-sm">{new Date(note.createdAt).toLocaleString("en-GB")}</span>
-              </div>
-              <p style={{ margin: 0 }}>{note.comment}</p>
-              <p className="rh-label-sm" style={{ margin: 0 }}>
-                {note.title ? `${note.title} · ` : ""}
-                {note.path}
-                {note.zohoSyncedAt ? " · In Zoho Analytics" : ""}
-              </p>
-              <div>
-                <button type="button" className="rh-btn rh-btn--ghost rh-btn--sm" disabled={busy === note.id} onClick={() => void remove(note.id)}>
-                  Delete
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-      ))}
+    <div className="rh-table-wrap">
+      <table className="rh-table">
+        <thead>
+          <tr>
+            <th>Request ID</th>
+            <th>Screenshot</th>
+            <th>When</th>
+          </tr>
+        </thead>
+        <tbody>
+          {list.notes.map((note) => (
+            <tr key={note.id} className="note-row" onClick={() => router.push(`/settings/feedback/${note.id}`)}>
+              <td>
+                <Link
+                  href={`/settings/feedback/${note.id}`}
+                  style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)" }}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  {note.id}
+                </Link>
+              </td>
+              <td>
+                <img className="note-thumb" src={`/api/screen-notes/${note.id}/image`} alt="" />
+              </td>
+              <td>{new Date(note.createdAt).toLocaleString("en-GB")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 
@@ -122,7 +186,8 @@ export function ScreenNotes() {
   const [capturing, setCapturing] = useState(false)
   const [draft, setDraft] = useState<Box | null>(null)
   const [picture, setPicture] = useState<string | null>(null)
-  const [author, setAuthor] = useState(demoUser.name)
+  const [screenShot, setScreenShot] = useState<string | null>(null)
+  const [pageUrl, setPageUrl] = useState("")
   const [comment, setComment] = useState("")
   const [message, setMessage] = useState("")
   const [saving, setSaving] = useState(false)
@@ -170,6 +235,8 @@ export function ScreenNotes() {
     setCapturing(false)
     setDraft(null)
     setPicture(null)
+    setScreenShot(null)
+    setPageUrl("")
     setComment("")
     setMessage("")
     origin.current = null
@@ -189,7 +256,10 @@ export function ScreenNotes() {
     setDraft(null)
     if (box.width < 16 || box.height < 16) return
     try {
-      setPicture(await captureSelection(box))
+      const shot = await captureSelection(box)
+      setScreenShot(shot.screen)
+      setPicture(shot.snippet)
+      setPageUrl(window.location.href)
     } catch {
       setMessage("The picture could not be taken. Try the selection again.")
     }
@@ -220,8 +290,8 @@ export function ScreenNotes() {
   }
 
   async function save() {
-    if (!picture || !comment.trim() || !author.trim()) {
-      setMessage("Add your name and a comment.")
+    if (!picture || !screenShot || !pageUrl || !comment.trim()) {
+      setMessage("Add the feedback.")
       return
     }
     const inkCanvas = drawRef.current
@@ -253,11 +323,11 @@ export function ScreenNotes() {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        author: author.trim(),
         comment: comment.trim(),
-        path: `${window.location.pathname}${window.location.search}`,
+        path: pageUrl,
         title: document.querySelector(".topbar__title h1")?.textContent?.trim() || document.title,
         image: flattened,
+        screen: screenShot,
       }),
     })
     const body = (await response.json().catch(() => null)) as { zoho?: string; zohoReason?: string; reason?: "missing" | "unreachable"; error?: string } | null
@@ -272,6 +342,8 @@ export function ScreenNotes() {
     }
     window.dispatchEvent(new Event(CHANGED))
     setPicture(null)
+    setScreenShot(null)
+    setPageUrl("")
     setComment("")
     setMessage(body?.zoho === "synced" ? "Saved, and added to Zoho Analytics." : `Saved here. ${body?.zohoReason || "Zoho Analytics did not receive it."}`)
   }
@@ -306,7 +378,11 @@ export function ScreenNotes() {
         .note-box { position: fixed; border: 2px solid var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); pointer-events: none; }
         .note-hint { position: fixed; z-index: 121; left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: var(--radius-full); background: var(--surface); border: 1px solid var(--border); font: 500 13px/18px var(--font-sans); }
         .note-dialog { position: fixed; z-index: 130; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--foreground) 28%, transparent); padding: 24px; }
-        .note-card { width: min(560px, 100%); max-height: min(80dvh, 720px); overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .note-card { width: min(880px, 100%); max-height: min(80dvh, 720px); overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .note-row { cursor: pointer; }
+        .note-thumb { display: block; height: 48px; width: auto; max-width: 120px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); }
+        .note-shot, .note-record { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); }
+        .note-url { margin: 0; word-break: break-all; }
         .note-stage { position: relative; width: fit-content; max-width: 100%; }
         .note-stage img, .note-stage canvas { display: block; max-width: 100%; height: auto; border-radius: 8px; }
         .note-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
@@ -375,6 +451,11 @@ export function ScreenNotes() {
             <h2 id="note-title" style={{ margin: 0, font: "600 18px/24px var(--font-sans)" }}>
               Leave a note
             </h2>
+            <p className="rh-label-sm" style={{ margin: 0 }}>URL</p>
+            <p className="note-url">{pageUrl}</p>
+            <p className="rh-label-sm" style={{ margin: 0 }}>Screen</p>
+            {screenShot ? <img className="note-shot" src={screenShot} alt="Current screen" /> : null}
+            <p className="rh-label-sm" style={{ margin: 0 }}>Snippet</p>
             <div className="note-stage">
               <img
                 src={picture}
@@ -405,11 +486,7 @@ export function ScreenNotes() {
               />
             </div>
             <label>
-              Name
-              <input value={author} onChange={(event) => setAuthor(event.target.value)} maxLength={80} required />
-            </label>
-            <label>
-              Comment
+              Feedback
               <textarea value={comment} onChange={(event) => setComment(event.target.value)} rows={3} maxLength={2000} required />
             </label>
             {message ? <p className="rh-label-sm" style={{ margin: 0 }}>{message}</p> : null}

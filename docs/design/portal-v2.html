@@ -9285,7 +9285,7 @@ const __setupNotes = PAGES.setup;
 PAGES.setup = () => {
   const p = __setupNotes();
   if (curTab("setup", "institution") !== "feedback") return p;
-  p.head = head({ crumbs: [["Settings", "setup"], ["Feedback"]], title: "Feedback", sub: "Notes left from the header. Each record keeps the comment and the cropped picture." });
+  p.head = head({ crumbs: [["Settings", "setup"], ["Feedback"]], title: "Feedback", sub: "Notes left from the header. Open a request to see the address, the snippet and the feedback." });
   return p;
 };
 

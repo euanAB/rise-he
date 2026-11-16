@@ -209,3 +209,10 @@ export function decodePath(pathname: string, search = ""): DemoNav {
   if (head === "account") return { route: "account", acct: FROM_ACCOUNT[a || ""] || "profile" }
   return { route: "home" }
 }
+
+const FEEDBACK_RECORD = /^\/settings\/feedback\/[0-9a-f-]{36}$/i
+
+/** Leave a feedback record open while the prototype is still on the Feedback tab. */
+export function preserveFeedbackRecord(pathname: string, nextUrl: string) {
+  return nextUrl === "/settings/feedback" && FEEDBACK_RECORD.test(pathname)
+}

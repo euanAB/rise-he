@@ -33,6 +33,9 @@ export async function noteDatabase(): Promise<Status> {
     return { connected: true, db: drizzle(client, { schema }) }
   } catch {
     ready = null
+    const failed = client
+    client = null
+    if (failed) void failed.end({ timeout: 1 }).catch(() => undefined)
     return { connected: false, reason: "unreachable" }
   }
 }

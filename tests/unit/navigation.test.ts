@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { METRIC_IDS, itemHref, portalPaths, resolveSection, sidebarLabels } from "@/lib/navigation"
 import { PORTAL_NAV } from "@/lib/navigation"
+import { decodePath, preserveFeedbackRecord } from "@/lib/portal-v2/url"
 import { demoTenant } from "@/lib/tenant"
 
 describe("portal navigation", () => {
@@ -105,6 +106,16 @@ describe("portal navigation", () => {
       "/account/preferences",
       ...METRIC_IDS.map((id) => `/analytics/metrics/${id}`),
     ]))
+  })
+})
+
+describe("feedback records", () => {
+  it("keeps an open request on the Feedback screen and lets other settings pages navigate", () => {
+    const id = "6f1e2c8a-1b2c-4d3e-8f90-123456789abc"
+    expect(decodePath(`/settings/feedback/${id}`)).toMatchObject({ route: "setup", tabs: { setup: "feedback" } })
+    expect(preserveFeedbackRecord(`/settings/feedback/${id}`, "/settings/feedback")).toBe(true)
+    expect(preserveFeedbackRecord(`/settings/feedback/${id}`, "/settings/audit")).toBe(false)
+    expect(preserveFeedbackRecord("/settings/feedback", "/settings/feedback")).toBe(false)
   })
 })
 

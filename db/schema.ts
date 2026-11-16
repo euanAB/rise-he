@@ -16,5 +16,7 @@ export const screenNotes = pgTable("screen_notes", {
   title: text("title"),
   image: bytea("image").notNull(),
   imageType: text("image_type").notNull().default("image/png"),
+  screen: bytea("screen"),
+  screenType: text("screen_type"),
   zohoSyncedAt: timestamp("zoho_synced_at", { withTimezone: true }),
 })

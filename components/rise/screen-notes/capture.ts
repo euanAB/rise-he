@@ -1,6 +1,50 @@
 import { domToBlob } from "modern-screenshot"
 import { cropSource, type CropBox } from "@/lib/screen-notes/crop"
 
+type Shot = { sx: number; sy: number; sw: number; sh: number; width: number; height: number }
+
+/** Matches the API limit in lib/screen-notes/image.ts. */
+const MAX_SCREEN_BYTES = 2 * 1024 * 1024
+
+function dataBytes(url: string) {
+  const body = url.slice(url.indexOf(",") + 1)
+  return Math.floor((body.length * 3) / 4)
+}
+
+function drawCrop(bitmap: ImageBitmap, source: Shot, scale: number) {
+  const canvas = document.createElement("canvas")
+  canvas.width = Math.max(1, Math.round(source.width * scale))
+  canvas.height = Math.max(1, Math.round(source.height * scale))
+  const context = canvas.getContext("2d")
+  if (!context) throw new Error("The picture could not be cropped.")
+  context.drawImage(bitmap, source.sx, source.sy, source.sw, source.sh, 0, 0, canvas.width, canvas.height)
+  return canvas
+}
+
+function viewportJpeg(bitmap: ImageBitmap, source: Shot) {
+  let scale = 1
+  let quality = 0.72
+  let url = ""
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    url = drawCrop(bitmap, source, scale).toDataURL("image/jpeg", quality)
+    if (dataBytes(url) <= MAX_SCREEN_BYTES) return url
+    scale *= 0.75
+    quality = Math.max(0.5, quality - 0.06)
+  }
+  return url
+}
+
+function snippetPng(bitmap: ImageBitmap, source: Shot) {
+  let scale = 1
+  let url = ""
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    url = drawCrop(bitmap, source, scale).toDataURL("image/png")
+    if (dataBytes(url) <= MAX_SCREEN_BYTES) return url
+    scale *= 0.75
+  }
+  return url
+}
+
 function markScrollers() {
   const marked: HTMLElement[] = []
   document.querySelectorAll<HTMLElement>("*").forEach((element) => {
@@ -70,27 +114,22 @@ export async function captureSelection(rect: CropBox) {
     })
     const bitmap = await createImageBitmap(blob)
     const root = document.documentElement
-    const source = cropSource(
-      {
-        imageWidth: bitmap.width,
-        imageHeight: bitmap.height,
-        clientWidth: root.clientWidth,
-        clientHeight: root.clientHeight,
-        scrollWidth: root.scrollWidth,
-        scrollHeight: root.scrollHeight,
-        scrollX: window.scrollX,
-        scrollY: window.scrollY,
-      },
-      rect,
-    )
-    const canvas = document.createElement("canvas")
-    canvas.width = source.width
-    canvas.height = source.height
-    const context = canvas.getContext("2d")
-    if (!context) throw new Error("The picture could not be cropped.")
-    context.drawImage(bitmap, source.sx, source.sy, source.sw, source.sh, 0, 0, source.width, source.height)
+    const frame = {
+      imageWidth: bitmap.width,
+      imageHeight: bitmap.height,
+      clientWidth: root.clientWidth,
+      clientHeight: root.clientHeight,
+      scrollWidth: root.scrollWidth,
+      scrollHeight: root.scrollHeight,
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    }
+    const snippet = cropSource(frame, rect)
+    const screen = cropSource(frame, { left: 0, top: 0, width: root.clientWidth, height: root.clientHeight })
+    const snippetUrl = snippetPng(bitmap, snippet)
+    const screenUrl = viewportJpeg(bitmap, screen)
     bitmap.close()
-    return canvas.toDataURL("image/png")
+    return { screen: screenUrl, snippet: snippetUrl }
   } finally {
     hidden.forEach((element) => {
       element.style.visibility = ""
