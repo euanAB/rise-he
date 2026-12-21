@@ -36,6 +36,7 @@ describe("portal navigation", () => {
     expect(resolveSection("/flows", ["surveys"])?.title).toBe("Flow Survey")
     expect(decodePath("/flows/surveys/c25/builder/flow")).toMatchObject({ route: "builder", campaign: "c25", tabs: { builder: "flow" } })
     expect(decodePath("/campaigns/dropin")).toMatchObject({ route: "send-campaign", campaign: "dropin" })
+    expect(decodePath("/campaigns/dropin/audience/nursing")).toMatchObject({ route: "send-campaign", campaign: "dropin", tabs: { send: "audience:nursing" } })
     expect(decodePath("/flows/jisc-date")).toMatchObject({ route: "flow-canvas", campaign: "jisc-date" })
     expect(decodePath("/campaigns/c25/builder")).toMatchObject({ route: "builder", campaign: "c25" })
     expect(resolveSection("/analytics", ["not-a-page"])).toBeNull()

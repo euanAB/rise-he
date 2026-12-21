@@ -146,24 +146,25 @@ export const FLOW_SURVEYS = [
 /** @deprecated Use FLOW_SURVEYS. Kept so older screens still resolve the four check-ins. */
 export const CAMPAIGNS = FLOW_SURVEYS
 
+/** Server-side mirror of the example campaigns in docs/design/portal-v2.html (V16). Counts are example data. */
 export const SEND_CAMPAIGNS = [
   {
     id: "dropin",
     name: "Recruitment agency drop-in",
     purpose: "Careers event",
     kind: "Omnichannel",
-    channel: "WhatsApp and email",
+    channel: "WhatsApp, Email",
     status: "Draft",
     start: "12 Jan 2027",
     end: "14 Jan 2027",
-    audience: 260,
+    audience: 468,
     delivered: 0,
     clicked: 0,
     paths: [
-      { name: "Nursing", audience: "BSc Nursing 2024/25", n: 118 },
-      { name: "Business", audience: "BA Business", n: 142 },
+      { name: "Nursing", audience: "2024/25 UG graduates · Nursing", n: 194 },
+      { name: "Business", audience: "2024/25 UG graduates · Business", n: 274 },
     ],
-    followUp: "Not clicked · email reminder",
+    followUp: "Not clicked · reminder on 14 Jan",
   },
   {
     id: "event-reminder",
@@ -174,11 +175,44 @@ export const SEND_CAMPAIGNS = [
     status: "Draft",
     start: "13 Jan 2027",
     end: "13 Jan 2027",
-    audience: 142,
+    audience: 274,
     delivered: 0,
     clicked: 0,
-    paths: [{ name: "Event reminder", audience: "BA Business", n: 142 }],
+    paths: [{ name: "Business graduates", audience: "2024/25 UG graduates · Business", n: 274 }],
     followUp: "None",
+  },
+  {
+    id: "schemes",
+    name: "Graduate scheme deadlines",
+    purpose: "Information",
+    kind: "Single message",
+    channel: "Email",
+    status: "Scheduled",
+    start: "24 Nov 2026",
+    end: "24 Nov 2026",
+    audience: 696,
+    delivered: 0,
+    clicked: 0,
+    paths: [{ name: "Business, Computing and Marketing", audience: "2024/25 UG graduates · Business, Computing, Marketing", n: 696 }],
+    followUp: "None",
+  },
+  {
+    id: "jobs-fair",
+    name: "Autumn graduate jobs fair",
+    purpose: "Careers event",
+    kind: "Omnichannel",
+    channel: "WhatsApp, Email",
+    status: "Sent",
+    start: "13 Oct 2026",
+    end: "15 Oct 2026",
+    audience: 1739,
+    delivered: 2827,
+    clicked: 618,
+    paths: [
+      { name: "Can get WhatsApp", audience: "2024/25 UG graduates · WhatsApp consent", n: 1593 },
+      { name: "Email only", audience: "2024/25 UG graduates · email only", n: 146 },
+    ],
+    followUp: "Not clicked · WhatsApp reminder on 15 Oct",
   },
 ]
 

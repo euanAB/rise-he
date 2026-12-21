@@ -136,7 +136,9 @@ export function urlFor(snap: DemoSnap) {
   if (route === "send-campaign") {
     const id = snap.campaign || "dropin"
     const tab = snap.tabs.send || "canvas"
-    return tab === "report" ? `/campaigns/${id}/report` : `/campaigns/${id}`
+    if (tab === "report") return `/campaigns/${id}/report`
+    if (tab.startsWith("audience:") && tab.length > 9) return `/campaigns/${id}/audience/${tab.slice(9)}`
+    return `/campaigns/${id}`
   }
   if (route === "flows") {
     const tab = snap.tabs.flows || "list"
@@ -234,6 +236,7 @@ export function decodePath(pathname: string, search = ""): DemoNav {
     if (["c25", "c24", "pgt", "nur", "draft-new"].includes(a)) return { route: "campaign-report", campaign: a, tabs: { rep: FROM_REPORT[c || ""] || "summary" } }
     return { route: "send-campaign", campaign: a, tabs: { send: "report" } }
   }
+  if (head === "campaigns" && a && b === "audience" && c) return { route: "send-campaign", campaign: a, tabs: { send: `audience:${c}` } }
   if (head === "campaigns" && a) return { route: "send-campaign", campaign: a, tabs: { send: "canvas" } }
   if (head === "campaigns") return { route: "campaigns" }
   if (head === "careers" && a === "phone" && b) return { route: "careers", tabs: { careers: "phone" }, call: b }
