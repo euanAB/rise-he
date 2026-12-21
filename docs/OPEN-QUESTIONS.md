@@ -138,3 +138,10 @@ Recorded in `docs/DECISIONS.md`. Left here so they are not asked again.
 - [ ] Does the real Inbox carry voice notes, files, photos and stickers from the hub? If so, what are the size limits, virus scanning and retention rules, and are voice notes transcribed (by which service)?
 - [ ] Should graduates see read ticks and the adviser's "online" and "typing" status? Staff may not want that shown.
 - [ ] Is a 2-second wait right for every question, including long ones and for screen reader users? The HE reviewer should also confirm that asking a single regulation question on Home, outside the full survey flow, is acceptable.
+
+### From the 21 Dec Branded page preview
+
+- [ ] Should the Student Hub preview link need a sign-in or a signed, expiring token on live sites? Today anyone with the link sees the example data, and answers stay in their own browser.
+- [ ] Should the preview link carry unpublished brand changes (draft v4)? Today the link shows the published brand, and drafts show only inside the portal.
+- [ ] Will the real hosted survey link (`/r/[token]`) open the Student Hub, or keep a plain survey page with the hub one tap away?
+- [ ] Logo upload and the tenant's name, team and email in the hub still come from example data, not from the Branded page.

@@ -94,6 +94,16 @@ body.desk .app { width: 100%; height: 100%; border-radius: 0; }
 body.desk .statusbar, body.desk .island, body.desk .homebar { display: none; }
 body.desk .demo-fab { display: flex; }
 body.wide { --tabbar-h: 0px; }
+/* Inside the portal's preview frame: no demo notes, and the phone screen keeps its status bar */
+body.embed .demo, body.embed .demo-fab { display: none !important; }
+body.embed:not(.desk) { --status-h: 46px; --inset-b: 20px; --tabbar-h: 88px; }
+body.embed:not(.desk) .statusbar { display: flex; }
+body.embed:not(.desk) .island, body.embed:not(.desk) .homebar { display: block; }
+/* Brand settings sent from the portal's Branded page */
+body.square .btn, body.square .opt, body.square .inp, body.square .scale button { border-radius: 6px; }
+body.noprog .r-prog .segs { display: none; }
+.uni-foot { margin: 36px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
+.uni-foot + .powered.in-page { margin-top: 10px; }
 
 /* ---------- Screens ---------- */
 .screen { position: absolute; top: var(--status-h); bottom: var(--tabbar-h); left: 0; right: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
@@ -126,8 +136,8 @@ span.av, div.av { cursor: default; }
 .btn-lg { height: 56px; font-size: 16px; border-radius: 18px; }
 .btn-sm { height: 38px; padding: 0 14px; font-size: 14px; border-radius: 12px; }
 .btn-block { width: 100%; }
-.btn-primary { background: var(--navy); color: var(--surface); }
-.btn-primary:hover:not([disabled]) { background: color-mix(in oklch, var(--navy) 88%, var(--surface)); }
+.btn-primary { background: var(--btn, var(--navy)); color: var(--surface); }
+.btn-primary:hover:not([disabled]) { background: color-mix(in oklch, var(--btn, var(--navy)) 88%, var(--surface)); }
 .btn-soft { background: var(--primary-soft); color: var(--navy); }
 .btn-ghost { background: transparent; color: var(--navy); }
 .btn-white { background: var(--surface); color: var(--navy); }
@@ -725,7 +735,7 @@ button.item:hover { background: var(--surface-muted); }
       <button class="dbtn" data-act="preset" data-p="done"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything finished</button>
     </div>
     <p style="margin-top:18px">Voice notes and files in Messages are simulated. Nothing is recorded or uploaded.</p>
-    <p>Open this file on a phone for the full-screen view.</p>
+    <p>Open this page on a phone for the full-screen view.</p>
   </aside>
 
   <div class="phone">
@@ -1103,7 +1113,7 @@ function ringSvg(pct, size, stroke, trk, val) {
   return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${trk}" stroke-width="${stroke}"/><circle class="val" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${val}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}"/></svg>`;
 }
 function sectionGroups(id) { const sv = SURVEYS[id], p = pathOf(id); return sv.sections(st(id).answers).map((name, i) => ({ name, keys: p.filter(k => sv.sectionOf(k) === i) })).filter(g => g.keys.length); }
-const poweredBy = (cls = "in-page") => `<p class="powered ${cls}">Powered by <img src="${RISE_LOGO}" alt="RISE HE"></p>`;
+const poweredBy = (cls = "in-page") => `${cls === "in-page" && BRAND.footer ? `<p class="uni-foot">${esc(BRAND.footer)}</p>` : ""}<p class="powered ${cls}">Powered by <img src="${RISE_LOGO}" alt="RISE HE"></p>`;
 
 /* ----- Read timer: answers unlock 2 seconds after a question first appears ----- */
 function lockLeft(key, eligible) {
@@ -1712,7 +1722,7 @@ function viewAccount() {
    ===================================================================== */
 function openSurvey(id, opts = {}) {
   const s = st(id);
-  if (opts.mode === "done") R = { id, mode: "done" };
+  if (opts.mode === "done" || opts.mode === "intro") R = { id, mode: opts.mode };
   else if (opts.review || s.status === "done") R = { id, mode: "review" };
   else if (opts.key) R = { id, mode: "q", key: opts.key, dir: 0, welcome: false, draft: opts.draft ?? s.answers[opts.key] ?? "" };
   else if (s.status === "not_started") R = { id, mode: "intro" };
@@ -1767,11 +1777,11 @@ function progressView() {
     <div class="r-prog-meta"><b>${esc(cur ? cur.name : "")}</b><span>Question ${qn} of ${aboutN(id)}</span></div></div>`;
 }
 function introView() {
-  const id = R.id, sv = SURVEYS[id];
+  const id = R.id, sv = SURVEYS[id], own = id === "c25";
   return {
-    body: `<div class="intro q-fwd"><div class="tile teal">${ic(sv.icon)}</div><h1>${esc(sv.title)}</h1><p class="lead">${esc(sv.blurb)}</p>
+    body: `<div class="intro q-fwd"><div class="tile teal">${ic(sv.icon)}</div><h1>${esc(own ? BRAND.headline : sv.title)}</h1><p class="lead">${esc(own ? BRAND.intro : sv.blurb)}</p>
       <ul class="facts"><li>${ic("clock")}<span>About ${plural(minsLeft(id), "minute")}, ${aboutN(id)} questions. Most are one tap.</span></li><li>${ic("check")}<span>Saves after every answer, so you can stop and come back any time.</span></li><li>${ic("lock")}<span>Only ${esc(TENANT.team)} sees your answers.</span></li></ul>
-      <p class="fine">We use your answers to offer careers support, as described in our privacy notice.</p></div>`,
+      <p class="fine">${esc(own ? BRAND.privacy : "We use your answers to offer careers support, as described in our privacy notice.")}</p></div>`,
     foot: `<button class="btn btn-primary btn-lg grow" data-act="begin">Start</button>`,
   };
 }
@@ -2271,7 +2281,7 @@ document.addEventListener("click", e => {
     case "img-open": imageSheet(d.mid); break;
     /* runner */
     case "r-close": closeRunner(true); break;
-    case "begin": R.dir = 1; goQ(nextKey(R.id), 1); break;
+    case "begin": R.dir = 1; if (nextKey(R.id)) goQ(nextKey(R.id), 1); else openSurvey(R.id, { review: true }); break;
     case "pick": pick(+d.v); break;
     case "scale": pickScale(+d.v); break;
     case "chip": chipPick(d.v); break;
@@ -2381,6 +2391,54 @@ document.addEventListener("drop", e => {
 });
 
 addEventListener("resize", () => { if (applyView()) { render(); if (R) renderRunner(); } });
+/* Brand and wording set on the portal's Branded page. The defaults match the published page. */
+const BRAND = {
+  headline: "How are things going since graduation?",
+  intro: "This 5-minute check-in helps our Careers & Employability team support you. Your answers are only seen by Bucks Careers.",
+  privacy: "We use your answers to offer careers support, as described in our privacy notice.",
+  footer: "Bucks Careers & Employability · careers@bucks.example",
+};
+const BRAND_FONTS = {
+  "Geist": ['"Geist", "Geist Fallback", system-ui, sans-serif'],
+  "Source Sans 3": ['"Source Sans 3", system-ui, sans-serif', "400;600;700"],
+  "Lato": ['"Lato", system-ui, sans-serif', "400;700"],
+  "Merriweather": ['"Merriweather", Georgia, serif', "400;700"],
+};
+function applyBrand(b) {
+  const root = document.documentElement.style, hex = /^#[0-9a-f]{6}$/i;
+  if (hex.test(b.primary)) root.setProperty("--navy", b.primary);
+  if (hex.test(b.button)) root.setProperty("--btn", b.button);
+  const font = BRAND_FONTS[b.font];
+  if (font) {
+    root.setProperty("--font", font[0]);
+    const href = font[1] && `https://fonts.googleapis.com/css2?family=${b.font.replace(/ /g, "+")}:wght@${font[1]}&display=swap`;
+    if (href && !document.querySelector(`link[href="${href}"]`)) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); }
+  }
+  document.body.classList.toggle("square", b.radius === "square");
+  document.body.classList.toggle("noprog", b.progress === false);
+  let copy = false;
+  for (const k of Object.keys(BRAND)) if (typeof b[k] === "string" && b[k].slice(0, 400) !== BRAND[k]) { BRAND[k] = b[k].slice(0, 400); copy = true; }
+  if (copy) { render(); if (R) renderRunner(); }
+}
+/* Jump the preview to a screen of the check-in */
+function showScreen(name) {
+  const id = "c25";
+  closeSheet();
+  if (name === "home") { if (R) closeRunner(false); go("home"); }
+  else if (name === "welcome") openSurvey(id, { mode: "intro" });
+  else if (name === "question") openSurvey(id, { key: nextKey(id) || pathOf(id)[0] });
+  else if (name === "thanks") openSurvey(id, { mode: "done" });
+}
+/* The RISE HE portal shows this page in a preview frame (?embed) and can restart the demo, switch view, brand it or jump to a screen. Same site only. */
+if (new URLSearchParams(location.search).has("embed")) document.body.classList.add("embed");
+addEventListener("message", e => {
+  const d = e.data;
+  if (e.origin !== location.origin || !d || d.type !== "rise-hub") return;
+  if ((d.view === "phone" || d.view === "desktop") && d.view !== VIEW) setView(d.view);
+  if (["partway", "new", "done"].includes(d.preset)) applyPreset(d.preset);
+  if (d.brand && typeof d.brand === "object") applyBrand(d.brand);
+  if (["home", "welcome", "question", "thanks"].includes(d.screen)) showScreen(d.screen);
+});
 addEventListener("hashchange", () => { const h = location.hash.slice(1); if ((h === "desktop" || h === "phone") && h !== VIEW) setView(h); });
 applyView();
 render(true);

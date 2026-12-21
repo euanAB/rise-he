@@ -1096,30 +1096,22 @@ body.is-linking, body.is-linking * { cursor: crosshair !important; }
 /* branded page editor */
 .hpe { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: var(--space-6); align-items: start; }
 .hp-stage { width: 100%; display: flex; justify-content: center; padding: 24px; border-radius: var(--radius-lg); background-color: var(--surface-muted); background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 16px 16px; }
-.hp-device { width: 375px; border-width: 10px; }
 .colorin { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); }
 .colorin input { width: 28px; height: 28px; border: 0; padding: 0; background: none; cursor: pointer; }
-.hp { background: #ffffff; color: #1a1a1f; min-height: 600px; display: flex; flex-direction: column; }
-.hp__bar { padding: 14px 20px; border-bottom: 1px solid #e4e4e7; }
-.hp__bar img { height: 34px; }
-.hp__body { padding: 28px 22px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
-.hp__body h1 { margin: 0; font-size: 26px; line-height: 32px; }
-.hp__body h2 { margin: 0; font-size: 20px; line-height: 27px; }
-.hp__body p { margin: 0; font-size: 15px; line-height: 23px; color: #3f3f46; }
-.hp__meta { font-size: 13px; color: #5c5c66; }
-.hp__btn { height: 48px; border: 0; font-size: 16px; font-weight: 600; cursor: pointer; }
-.hp__small { font-size: 12px !important; line-height: 18px !important; color: #5c5c66 !important; }
-.hp__prog { height: 6px; border-radius: 3px; background: #ececef; overflow: hidden; }
-.hp__prog span { display: block; height: 100%; }
-.hp__opt { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 1px solid #d4d4d8; font-size: 15px; }
-.hp__radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #a1a1aa; flex: none; }
-.hp__tick { width: 52px; height: 52px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 26px; font-weight: 700; }
-.hp__foot { padding: 14px 20px; border-top: 1px solid #e4e4e7; font-size: 12px; color: #5c5c66; }
 .browser { width: 100%; max-width: 980px; border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; background: #fff; }
 .browser__bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #f4f4f5; border-bottom: 1px solid #e4e4e7; }
 .browser__bar > span { width: 10px; height: 10px; border-radius: 50%; background: #d4d4d8; }
 .browser__url { flex: 1; margin-left: 10px; padding: 4px 12px; border-radius: 6px; background: #fff; font: 12px/18px var(--font-mono); color: #3f3f46; }
-.browser .hp__body { max-width: 560px; margin: 0 auto; width: 100%; padding: 48px 22px; }
+.hub-fit { position: relative; flex: none; }
+.hub-fit > * { position: absolute; top: 0; left: 0; transform: scale(var(--s, 1)); transform-origin: 0 0; }
+.hub-phone { width: 414px; height: 868px; padding: 12px; border-radius: 60px; background: var(--foreground); box-shadow: 0 40px 80px -40px color-mix(in oklch, var(--primary) 45%, transparent); }
+.hub-phone iframe { display: block; width: 390px; height: 844px; border: 0; border-radius: 48px; background: var(--surface); }
+.hub-desk { width: 1280px; max-width: none; }
+.hub-desk iframe { display: block; width: 1280px; height: 800px; border: 0; }
+.hpshare { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: var(--space-4); align-items: start; color: var(--foreground); }
+.hpshare__qr { width: 168px; height: 168px; display: grid; place-items: center; padding: 6px; border: 1px solid var(--border); border-radius: var(--radius-md); background: #fff; }
+.hpshare__qr svg { display: block; width: 100%; height: 100%; fill: var(--foreground); }
+@media (max-width: 560px) { .hpshare { grid-template-columns: minmax(0, 1fr); } }
 /* notifications + support */
 .notifs { list-style: none; margin: 0; padding: 0; }
 .notifs li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 10px; gap: 12px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); }
@@ -1133,7 +1125,7 @@ body.is-linking, body.is-linking * { cursor: crosshair !important; }
 .help { padding: 18px; display: flex; flex-direction: column; gap: 6px; }
 .help b { font-weight: 600; }
 @media (max-width: 1100px) { .hpe { grid-template-columns: minmax(0, 1fr); } .profbar { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 860px) { .rh-sidebar__bottom { flex-direction: row; overflow-x: auto; border-top: 0; } .hp-device { width: 100%; } .pop { right: auto; left: 0; width: min(320px, 90vw); } }
+@media (max-width: 860px) { .rh-sidebar__bottom { flex-direction: row; overflow-x: auto; border-top: 0; } .pop { right: auto; left: 0; width: min(320px, 90vw); } }
 .seg-ai { display: inline-flex; align-items: center; gap: 4px; } .seg-ai .ico { color: var(--teal); }
 .ai-btn { white-space: nowrap; flex: none; } .topbar__right { flex: none; } .rh-topbar .rh-search { min-width: 180px; }
 /* Campaign picker: one control, same height as the header buttons */
@@ -5919,22 +5911,67 @@ PAGES.analytics = () => {
 const HP_FONTS = { "Geist": '"Geist", system-ui, sans-serif', "Source Sans 3": '"Source Sans 3", system-ui, sans-serif', "Lato": '"Lato", system-ui, sans-serif', "Merriweather": '"Merriweather", Georgia, serif' };
 const lum = hex => { const c = hex.replace("#", "").match(/../g).map(x => parseInt(x, 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
-function hpState() { return state.hp || (state.hp = { primary: "#0a2246", button: "#0a2246", font: "Geist", radius: "rounded", headline: "How are things going since graduation?", intro: "This 5-minute check-in helps our Careers & Employability team support you. Your answers are only seen by Bucks Careers.", privacy: "We use your answers to offer careers support, as described in our privacy notice.", progress: true, page: "welcome", device: "mobile", footer: "Bucks Careers & Employability · careers@bucks.example" }); }
+function hpState() { return state.hp || (state.hp = { primary: "#0a2246", button: "#0a2246", font: "Geist", radius: "rounded", headline: "How are things going since graduation?", intro: "This 5-minute check-in helps our Careers & Employability team support you. Your answers are only seen by Bucks Careers.", privacy: "We use your answers to offer careers support, as described in our privacy notice.", progress: true, device: "mobile", start: "partway", footer: "Bucks Careers & Employability · careers@bucks.example" }); }
+/* The Student Hub, served by the app at /preview/student-hub (or next to this file when it is opened on its own) */
+const HUB_SRC = /\.html$/.test(location.pathname) || location.protocol === "file:" ? "student-hub.html" : "/preview/student-hub";
+const HP_NOTES = { lan: "Your phone needs to be on the same Wi-Fi as this computer.", local: "Phones can't open localhost. Connect this computer to Wi-Fi, then open this again.", live: "Anyone with the link can open this example." };
+let HUB_RO = null;
 function hpPreview() {
-  const h = hpState(); const r = h.radius === "rounded" ? "12px" : "2px"; const ff = HP_FONTS[h.font];
-  const btn = `background:${h.button};color:#ffffff;border-radius:${r};font-family:${ff}`;
-  let inner;
-  if (h.page === "welcome") inner = `<h1 style="color:${h.primary}">${esc(h.headline)}</h1><p>${esc(h.intro)}</p><div class="hp__meta">⏱ About 5 minutes · answers save as you go</div><button class="hp__btn" style="${btn}">Start</button><p class="hp__small">${esc(h.privacy)}</p>`;
-  else if (h.page === "question") inner = `${h.progress ? `<div class="hp__prog"><span style="width:25%;background:${h.primary}"></span></div><div class="hp__meta">Question 4 of about 16</div>` : ""}<h2 style="color:${h.primary}">Which of these best describes your employment?</h2>${["Full-time employment","Part-time employment","Self-employed / freelance","Volunteering / unpaid"].map((o, i) => `<label class="hp__opt" style="border-radius:${r};${i === 0 ? `border-color:${h.primary};box-shadow:inset 0 0 0 1px ${h.primary}` : ""}"><span class="hp__radio" style="${i === 0 ? `border-color:${h.primary};background:radial-gradient(${h.primary} 45%, transparent 50%)` : ""}"></span>${o}</label>`).join("")}<button class="hp__btn" style="${btn}">Continue</button><p class="hp__small">You can carry on in WhatsApp at any time.</p>`;
-  else inner = `<div class="hp__tick" style="background:${h.primary}">✓</div><h1 style="color:${h.primary}">Thank you, Alex</h1><p>Your answers help us support Bucks graduates. You can keep using our Careers & Employability service for life.</p><button class="hp__btn" style="${btn}">Visit Careers & Employability</button><p class="hp__small">The national Graduate Outcomes survey is run separately by Jisc. Find out more at graduateoutcomes.ac.uk.</p>`;
-  const page = `<div class="hp" style="font-family:${ff}"><div class="hp__bar"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAzNzEuNDcgOTYuNyI+CiAgPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDMwLjEuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDIuMS4xIEJ1aWxkIDEzNikgIC0tPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuc3QwIHsKICAgICAgICBmaWxsOiAjMjMxZjIwOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTY0Ljk4LDIyLjk4YzMuMzUsMCw1LjIzLDEuNjYsNS4yMyw0LjA5LDAsMS42MS0uOSwyLjgzLTIuNCwzLjQ0LDIuNDIuNTksMy43MSwyLjIxLDMuNzEsNC4yLDAsMy4zNy0yLjk3LDQuNDctNi4yLDQuNDdoLTYuMDN2LTE2LjJoNS43Wk0xNjIuMzksMjkuODRoMS42OWMyLjExLDAsMy4wNC0uOTUsMy4wNC0yLjM3LDAtMS41NC0uODMtMi4yMy0yLjc2LTIuMjNoLTEuOTd2NC42MVpNMTY0LjcyLDM2LjkyYzIuNDIsMCwzLjYxLS43NiwzLjYxLTIuNDIsMC0xLjUyLTEuMDktMi40Mi0zLjY4LTIuNDJoLTIuMjZ2NC44NWgyLjMzWiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xNzYuODksMjIuOTh2OS4xYzAsMy4xOCwxLjQ3LDQuNjEsNC4zNSw0LjYxczQuMjgtMS4zOCw0LjI4LTQuNTh2LTkuMTJoMy4xNHY5LjE3YzAsNC42MS0yLjU3LDcuMjUtNy40MSw3LjI1cy03LjQ4LTIuNTItNy40OC03LjJ2LTkuMjJoMy4xNFoiLz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjA2LDI0LjA1djMuMDZjLTEuNzgtMS4wNy0zLjU5LTEuNjYtNS41MS0xLjY2LTMuODIsMC02LjAxLDIuNzMtNi4wMSw1LjY4czIuMTgsNS41OCw1Ljk2LDUuNThjMi4wNCwwLDMuOTItLjYyLDUuNjgtMS43OHYzLjA0Yy0xLjg1LDEtMy44NSwxLjQzLTYuMDMsMS40My01LjgyLDAtOC44NC00LjExLTguODQtOC4yOSwwLTQuOTQsMy45LTguMzQsOC44OC04LjM0LDEuODUsMCwzLjguNCw1Ljg3LDEuMjhaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTIxMi4xNiwyMi45OHY3LjQzbDYuNDgtNy40M2gzLjY2bC02LjcsNy42NSw4LjE5LDguNTVoLTQuMDZsLTcuNTgtNy45M3Y3LjkzaC0zLjE2di0xNi4yaDMuMTZaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTIzNC4zNiwyMy45N3YzLjAyYy0xLjI4LTEuMTItMi42Ni0xLjczLTQuMTEtMS43M3MtMi4xNi42OS0yLjE2LDEuNjZjMCwuODMuMzEsMS41LDIuNTcsMi43MywzLjA2LDEuNjksNC4zNywyLjg1LDQuMzcsNS4zLDAsMi41OS0yLjA5LDQuNDQtNS4xMyw0LjQ0LTEuNjksMC0zLjM1LS41Mi00LjgtMS40M3YtMy4yOGMxLjQyLDEuNDUsMi45NywyLjE4LDQuNTQsMi4xOCwxLjQsMCwyLjI2LS44MSwyLjI2LTEuODNzLS4zMS0xLjYxLTMuMjUtMy4yMWMtMi4wOS0xLjE5LTMuNjQtMi40NS0zLjY0LTQuODJzMS45Ny00LjI1LDUuMTEtNC4yNWMxLjU3LDAsMy4wNi40NSw0LjI1LDEuMjFaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTI0Ny4yNCwyMi45OGwxMC4wNSwxMS40MnYtMTEuNDJoMy4wNnYxNi4yaC0yLjc2bC05Ljk4LTExLjM1djExLjM1aC0zLjA2di0xNi4yaDIuNjhaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTI3My45MywyMi45OHYyLjQ1aC02Ljk0djQuM2g2LjY3djIuNDVoLTYuNjd2NC41NGg3LjE1djIuNDdoLTEwLjI5di0xNi4yaDEwLjA3WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yNzguNjksMjIuOThsNC4xMSwxMC40NSw0LjI4LTEwLjQ1aDIuNjFsNC4yOCwxMC40NSw0LjExLTEwLjQ1aDMuMTZsLTYuNjcsMTYuMzRoLTEuMjRsLTQuOTQtMTIuMDQtNS4wMSwxMi4wNGgtMS4yNGwtNi42My0xNi4zNGgzLjE4WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xNjIuNTEsNDYuODN2OS40OGMwLDMuMzIsMS41NCw0LjgsNC41Myw0LjhzNC40NS0xLjQ0LDQuNDUtNC43OHYtOS41aDMuMjd2OS41NWMwLDQuOC0yLjY3LDcuNTUtNy43Miw3LjU1cy03LjgtMi42Mi03LjgtNy41di05LjZoMy4yN1oiLz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTgxLjAyLDQ2LjgzbDEwLjQ3LDExLjkxdi0xMS45MWgzLjE5djE2Ljg4aC0yLjg3bC0xMC40LTExLjgzdjExLjgzaC0zLjE5di0xNi44OGgyLjhaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTIwMS42LDQ2LjgzdjE2Ljg4aC0zLjI3di0xNi44OGgzLjI3WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yMDYuNzcsNDYuODNsNC43LDExLjE5LDQuNjUtMTEuMTloMy4zMmwtNy4yNSwxNy4wM2gtMS40M2wtNy4zMy0xNy4wM2gzLjM0WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yMzEuNzYsNDYuODN2Mi41NWgtNy4yM3Y0LjQ4aDYuOTZ2Mi41NWgtNi45NnY0LjczaDcuNDV2Mi41N2gtMTAuNzJ2LTE2Ljg4aDEwLjQ5WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yNDAuNzksNDYuODNjMy42NiwwLDUuNTQsMi4xOCw1LjU0LDQuODgsMCwxLjkxLS45MiwzLjM5LTIuOCw0LjE4LDEuMDQuNjIsMS41OCwxLjE5LDIuOTQsMy40NGwyLjYsNC4zOGgtMy42OWwtMi4zMy00LjAxYy0xLjUxLTIuNjItMi41LTMuMDktMy44MS0zLjA5aC0uOTR2Ny4xaC0zLjI3di0xNi44OGg1Ljc0Wk0yMzguMzIsNTQuMjFoMS42NmMxLjcxLDAsMy4wNS0uNDcsMy4wNS0yLjQ4LDAtMS41MS0uOTItMi40My0yLjcyLTIuNDNoLTEuOTh2NC45WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yNjAuMjYsNDcuODd2My4xNGMtMS4zNC0xLjE2LTIuNzctMS44MS00LjI4LTEuODFzLTIuMjUuNzItMi4yNSwxLjczYzAsLjg3LjMyLDEuNTYsMi42NywyLjg1LDMuMTksMS43Niw0LjU1LDIuOTcsNC41NSw1LjUyLDAsMi43LTIuMTgsNC42My01LjM1LDQuNjMtMS43NiwwLTMuNDktLjU0LTUtMS40OHYtMy40MmMxLjQ4LDEuNTEsMy4wOSwyLjI4LDQuNzMsMi4yOCwxLjQ2LDAsMi4zNS0uODQsMi4zNS0xLjkxcy0uMzItMS42OC0zLjM5LTMuMzRjLTIuMTgtMS4yNC0zLjc5LTIuNTUtMy43OS01LjAyczIuMDUtNC40Myw1LjMyLTQuNDNjMS42MywwLDMuMTkuNDcsNC40MywxLjI2WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yNjcuMTQsNDYuODN2MTYuODhoLTMuMjd2LTE2Ljg4aDMuMjdaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTI4NC41Myw0Ni44M3YyLjc3aC01Ljk2djE0LjExaC0zLjI3di0xNC4xMWgtNS45MnYtMi43N2gxNS4xNVoiLz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjg4LjczLDQ2LjgzbDQuMzEsNS42Nyw0LjM2LTUuNjdoMy42OWwtNi4zNCw4LjM0djguNTRoLTMuMjl2LTguNTFsLTYuMzktOC4zN2gzLjY2WiIvPgogIDxnPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTkzLjM2LDQxLjAycy02LjM1LTIuNi02LjA2LTEwLjM1Yy4wMy0uODkuMDgtMS45OS4zNy0yLjkxLDAsMCwuODEtMi41Ljc0LTIuOTEsMCwwLDEuMjIsNS42Miw0Ljk0LDYuNSwwLDAtMi40NC00Ljg3LjA3LTkuNTQsMi41LTQuNjcuOTUtNi4xNi45NS02LjE2LDAsMCwyLjI2LjgxLDIuNzEsNC40LjI4LDIuMjIuMDcsMy4zOC4zMiw0LjEzLjEyLjM2LjMzLjgzLjgzLDEuMDgsMCwwLC4xOC0yLjM3LDEuMjctNC42My42MS0xLjI2LDEuODEtMi4zNSwyLjczLTMuMjMsMy4xMi0yLjk3LTEuNS02LjM4LTEuNS02LjM4LDAsMCw5Ljk4LjczLDkuNzMsMTQuODYsMCwwLDEuNjgtMS4wOCwxLjYxLTMuNTMtLjA5LTMuMTQtLjA3LTUuNDQsMi45NC02LjcxLDAsMC0xLjQ3LDIuMDQsMCw0LjU2LDAsMCwxLjE4LDEuNzIsMS41NywzLjA0LjgyLDIuODEuNDYsNi4xOC0uNTUsOC4xMSwwLDAsMy4zNS0uMzEsNC45NC02LjUsMCwwLC43NCwyLjkxLDEuMTMsNS4wMS4xOSwxLjA2LjA3LDIuNDgtLjMsNC4wMi0uNTMsMi4yLTIsNS40NC01Ljc3LDcuMTQsMCwwLS42OC0xLjA4LTIuNTctMS45LDAsMCwzLjg3LTEuNCw0LjQtNS4xOSwwLDAtMS42MSwxLjM1LTQuMTYsMi4zNC0xLjI3LjQ5LTEuOTQuNjMtMi43OC42NiwwLDAsMy41NS0yLjY0LDIuNjEtOC4zNCwwLDAsLjA4LDEuNDItMS4wOCwyLjIxLS42OC40Ni0xLjYzLDEuMDMtMi40NSwxLjY4LDAsMC0uNC4yOC0xLjA0LDEuMjItLjIzLjM0LS40MS43Ni0uNzIsMS4yOS0uNTEuODktMS42OSwxLjIyLTEuNiwxLjE0LjI1LS4yNC45Ni0uNTEsMS4yNC0zLjA4LjE0LTEuMjQtLjI2LTIuNi0uOTktMy42Ny0yLjI5LTMuMzQtMS45NS00LjgtMS41NC01LjY4LDAsMC00LjQ5LDMuNS0zLjkyLDcuNDMsMCwwLC4wNywxLjYyLjk1LDIuNzEsMCwwLC40OC42Mi40NSwxLjQzLS4wMi40Mi0uMDQuNTItLjEzLjc4LDAsMC0uMDItLjcyLS43OC0xLjUyLS4zOC0uNC0xLjAzLS42NC0xLjc3LTEuMTcsMCwwLTEuMjQtLjg2LTIuMjktMi4wOC0uNzUtLjg3LTEuMzQtMS45OC0xLjU0LTIuOCwwLDAtMS4zLDQuNjEsMy4wMiw4LjQ2LDAsMC0xLjI5LS4xLTMuMjUtLjczLTEuMjgtLjQxLTIuODUtMS4wNS00LjUzLTIuMDQsMCwwLC4wMy43Mi40OCwxLjY0LjUyLDEuMDksMS42MiwyLjQ2LDMuOTIsMy4zLDAsMC0xLjI1LjY0LTIuNTcsMS45WiIvPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTExOS45NSw0Ni4zOWMtLjExLTIuOC0zLjYyLTIuNjktMy42Mi0yLjY5LTIuOTEtLjI2LTIuOC0xLjEyLTUuMTItMi41OC0yLjMtMS40NC02LjQxLTEuMzItNi40Ny0xLjMyaDBzLTQuMTctLjE0LTYuNDksMS4zMmMtMi4zMiwxLjQ2LTIuMiwyLjMyLTUuMTIsMi41OCwwLDAtMy41MS0uMTEtMy42MiwyLjY5LDAsMC0uNDksMi40NywyLjI0LDMuMDYsMi4yLjQ4LDUuMjMtLjY3LDUuMjMtLjY3LDAsMCwzLjY5LTEuMDIsNy43NC0uOTNoMGM0LjE1LS4xLDcuNzYuOTQsNy43Ni45NCwwLDAsMy4wMywxLjE1LDUuMjMuNjcsMi43My0uNiwyLjI0LTMuMDYsMi4yNC0zLjA2WiIvPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTEwNC43NCw1MC4wM2wtOS40NCwxLjUxdjEuMTljNS4zOCw3LDYuMTYsMjkuMzUsNi4xNywyOS40aDYuNTRjMC0uMTguOC0yMi40Miw2LjE2LTI5LjR2LTEuMTlzLTkuNDMtMS41Mi05LjQzLTEuNTJaTTEwMy40LDcyLjk1bC0xLjIyLS4wMmMtLjk1LTEyLjE4LTIuOTgtMTguNDgtMi45OC0xOC40OCwwLDAsLjY3LS4xMiwxLjc3LS4wMy44MS4wNiwxLjI0LjY0LDEuNCwxLDEuNSwzLjQ0LDEuMDMsMTcuNTIsMS4wMywxNy41MlpNMTA3LjMsNzIuOTdsLTEuMjIuMDJzLS40Ny0xNC4wOCwxLjAzLTE3LjUyYy4xNi0uMzYuNTgtLjk0LDEuNC0xLDEuMS0uMDksMS43Ny4wMywxLjc3LjAzLDAsMC0yLjAzLDYuMy0yLjk4LDE4LjQ4WiIvPgogIDwvZz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTQzLjI0LDUxLjIyVjBoLTc3djUxLjE2YzAsLjI1LS4xOSw2LjI4LDIuNiwxMy40MiwyLjcsNi45MSwxMS41NCwyMy44NSwzNS4zMywzMS45MmwuNTcuMi41Ny0uMmMyMy44LTguMDcsMzIuNjMtMjUuMDEsMzUuMzMtMzEuOTIsMi44LTcuMTgsMi42MS0xMy4xOCwyLjYtMTMuMzZaTTEzNy4zNSw2My4zYy0yLjQ4LDYuMzYtMTAuNjMsMjEuOTgtMzIuNjEsMjkuNjUtMjEuOTgtNy42Ny0zMC4xMy0yMy4yOS0zMi42MS0yOS42NS0yLjQ3LTYuMzQtMi4zNi0xMS44NC0yLjM2LTEyLjA3VjMuNTNoNjkuOTN2NDcuNzVjMCwuMDUuMTcsNS41My0yLjM2LDEyLjAxWiIvPgo8L3N2Zz4=" alt="Bucks New University"></div><div class="hp__body">${inner}</div><div class="hp__foot">${esc(h.footer)}</div></div>`;
-  return h.device === "mobile" ? `<div class="device hp-device">${page}</div>` : `<div class="browser"><div class="browser__bar"><span></span><span></span><span></span><div class="browser__url">🔒 survey.bucks.ac.uk/r/7kq2x9a</div></div>${page}</div>`;
+  const desk = hpState().device === "desktop", src = `${HUB_SRC}?embed=1#${desk ? "desktop" : "phone"}`;
+  return desk
+    ? `<div class="hub-fit"><div class="browser hub-desk"><div class="browser__bar"><span></span><span></span><span></span><div class="browser__url">🔒 survey.bucks.ac.uk</div></div><iframe id="hubFrame" src="${src}" title="Student Hub preview on a computer"></iframe></div></div>`
+    : `<div class="hub-fit"><div class="hub-phone"><iframe id="hubFrame" src="${src}" title="Student Hub preview on a phone"></iframe></div></div>`;
+}
+function hubBrand() { const h = hpState(); return { primary: h.primary, button: h.button, font: h.font, radius: h.radius, progress: h.progress, headline: h.headline, intro: h.intro, privacy: h.privacy, footer: h.footer }; }
+function hubPost(msg) { const f = $("#hubFrame"); if (f && f.contentWindow) f.contentWindow.postMessage({ type: "rise-hub", ...msg }, location.origin === "null" ? "*" : location.origin); }
+/* Scale the frame to the space: full size when it fits, smaller on narrow or short windows */
+function hubFit() {
+  const stage = $("#hpPreview"), fit = stage && stage.querySelector(".hub-fit");
+  if (!fit) return;
+  const box = fit.firstElementChild, w = box.offsetWidth, h = box.offsetHeight, cs = getComputedStyle(stage);
+  const room = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const k = Math.min(1, room / w, box.classList.contains("hub-phone") ? Math.max(0.5, (innerHeight - 200) / h) : 1);
+  fit.style.setProperty("--s", k.toFixed(4)); fit.style.width = `${Math.floor(w * k)}px`; fit.style.height = `${Math.floor(h * k)}px`;
+}
+function hpWire() {
+  const f = $("#hubFrame"), stage = $("#hpPreview");
+  if (!f || !stage) return;
+  f.addEventListener("load", () => hubPost({ brand: hubBrand() }));
+  hubFit();
+  if (HUB_RO) HUB_RO.disconnect();
+  if (window.ResizeObserver) { HUB_RO = new ResizeObserver(() => hubFit()); HUB_RO.observe(stage); }
+}
+addEventListener("resize", () => { if ($("#hpPreview .hub-fit")) hubFit(); });
+function hpPressed(sel, on) { document.querySelectorAll(sel).forEach(b => b.setAttribute("aria-pressed", String(b === on))); }
+/* Open the preview on another device: a QR code and the link, made by the app */
+function hpShare() {
+  modal(`<div class="rh-modal__head"><h2>Open the preview on your phone</h2></div><div class="rh-modal__body"><div class="hpshare"><div class="hpshare__qr" id="hpQr" role="img" aria-label="QR code for the preview link"><span class="rh-label-sm">Making the code…</span></div><div class="rh-stack" style="gap:10px;min-width:0"><p style="margin:0">Point your phone camera at the code, or copy the link to open it on a tablet or another computer.</p><input class="rh-input rh-mono" id="hpLink" readonly aria-label="Preview link" value=""><div class="rh-row" style="gap:8px;flex-wrap:wrap"><button class="rh-btn rh-btn--primary rh-btn--sm" data-hpcopy>Copy link</button><a class="rh-btn rh-btn--secondary rh-btn--sm" id="hpOpen" target="_blank" rel="noopener">Open in a new tab</a></div><p class="rh-label-sm" id="hpNote" style="margin:0"></p></div></div><p class="rh-label-sm" style="margin:14px 0 0">Example data only. Answers stay on the device that opens the link. The link shows the published brand, so changes you haven't published show only in the preview here.</p></div><div class="rh-modal__foot"><button class="rh-btn rh-btn--ghost" data-close>Done</button></div>`, 580);
+  const fill = (url, note, qr) => {
+    const link = $("#hpLink");
+    if (!link) return;
+    link.value = url; $("#hpOpen").href = url; $("#hpNote").textContent = note;
+    const ok = qr && Number.isInteger(qr.size) && /^[MhvZz0-9 -]+$/.test(qr.path);
+    $("#hpQr").innerHTML = ok ? `<svg viewBox="0 0 ${qr.size} ${qr.size}" shape-rendering="crispEdges" aria-hidden="true"><path d="${qr.path}"/></svg>` : `<span class="rh-label-sm">No QR code</span>`;
+  };
+  const here = new URL(HUB_SRC, location.href).href;
+  if (HUB_SRC.endsWith(".html")) { fill(here, "Run the portal with npm run dev to get a QR code for your phone.", null); return; }
+  fetch("/preview/student-hub/link", { cache: "no-store" })
+    .then(r => r.ok ? r.json() : Promise.reject(new Error(String(r.status))))
+    .then(d => fill(d.url, HP_NOTES[d.mode] || "", d.qr))
+    .catch(() => fill(here, "The QR code couldn't be made. Copy the link instead.", null));
+}
+function hpCopy() {
+  const i = $("#hpLink");
+  if (!i || !i.value) return;
+  const fallback = () => { i.select(); document.execCommand("copy"); toast("Link copied"); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(i.value).then(() => toast("Link copied"), fallback);
+  else fallback();
 }
 function hpContrastHtml() { const h = hpState(); const c = contrast(h.button, "#ffffff"); const c2 = contrast(h.primary, "#ffffff"); return `<span class="rh-badge rh-badge--${c >= 4.5 ? "green" : "red"}">Button text ${c.toFixed(1)}:1</span><span class="rh-badge rh-badge--${c2 >= 4.5 ? "green" : "red"}">Headings ${c2.toFixed(1)}:1</span>${c < 4.5 || c2 < 4.5 ? `<span class="rh-label-sm">Needs 4.5:1 to publish.</span>` : ""}`; }
 PAGES["hosted-page"] = () => {
   const h = hpState();
   return {
-    head: head({ crumbs: [["Branded page"]], title: "Branded page", sub: "The survey graduates see on survey.bucks.ac.uk · draft v4 · live v3", actions: `<button class="rh-btn rh-btn--secondary" data-toast="Preview link sent to your phone (demo)">Send preview to my phone</button><button class="rh-btn rh-btn--primary" data-hppublish>Publish changes…</button>` }),
+    head: head({ crumbs: [["Branded page"]], title: "Branded page", sub: "The Student Hub graduates open from their survey link on survey.bucks.ac.uk · draft v4 · live v3", actions: `<button class="rh-btn rh-btn--secondary" data-hpshare>Open on your phone</button><button class="rh-btn rh-btn--primary" data-hppublish>Publish changes…</button>` }),
     body: `<div class="hpe">
       <aside class="rh-stack" style="gap:16px">
         ${card("Brand", "Matches your university's guidelines", `<div class="rh-stack" style="gap:14px">
@@ -5953,12 +5990,14 @@ PAGES["hosted-page"] = () => {
         </div>`)}
         ${card("Domain", "", `<div class="split"><span class="rh-mono">survey.bucks.ac.uk</span><span class="rh-badge rh-badge--amber">Issuing certificate</span></div><p class="rh-label-sm" style="margin:8px 0 0">Until it's active, links use bucks.risehe.example.</p>`)}
       </aside>
-      <section class="rh-stack" style="gap:14px;align-items:center;min-width:0">
-        <div class="split" style="width:100%"><div class="rh-seg" role="group" aria-label="Page"><button class="rh-seg__opt" data-hppage="welcome" aria-pressed="${h.page === "welcome"}">Welcome</button><button class="rh-seg__opt" data-hppage="question" aria-pressed="${h.page === "question"}">Question</button><button class="rh-seg__opt" data-hppage="thanks" aria-pressed="${h.page === "thanks"}">Thank you</button></div>
-          <div class="rh-seg" role="group" aria-label="Device"><button class="rh-seg__opt" data-hpdevice="mobile" aria-pressed="${h.device === "mobile"}">Mobile</button><button class="rh-seg__opt" data-hpdevice="desktop" aria-pressed="${h.device === "desktop"}">Desktop</button></div></div>
+      <section class="rh-stack" style="gap:14px;min-width:0">
+        <div class="split" style="flex-wrap:wrap;gap:10px"><div class="rh-row" role="group" aria-label="Show in the preview" style="gap:6px;flex-wrap:wrap">${[["home", "Home"], ["welcome", "Welcome"], ["question", "Question"], ["thanks", "Thank you"]].map(([k, l]) => `<button class="rh-btn rh-btn--secondary rh-btn--sm" data-hpscreen="${k}">${l}</button>`).join("")}</div>
+          <div class="rh-seg" role="group" aria-label="Device"><button class="rh-seg__opt" data-hpdevice="mobile" aria-pressed="${h.device !== "desktop"}">Mobile</button><button class="rh-seg__opt" data-hpdevice="desktop" aria-pressed="${h.device === "desktop"}">Desktop</button></div></div>
         <div id="hpPreview" class="hp-stage">${hpPreview()}</div>
-        <span class="rh-label-sm">Live preview at real size. Changes save to draft v4. Graduates keep seeing v3 until you publish.</span>
-      </section></div>`
+        <div class="split" style="flex-wrap:wrap;gap:10px;align-items:center"><span class="rh-label-sm" style="flex:1 1 280px">The Student Hub with example data. Brand and wording changes show here straight away. Graduates keep seeing v3 until you publish.</span>
+          <div class="rh-row" style="gap:8px"><label class="rh-row" style="gap:8px"><span class="rh-label-sm">Start from</span><select class="rh-select" id="hpStart" style="width:auto">${[["partway", "Part-way through"], ["new", "Nothing answered"], ["done", "Everything finished"]].map(([k, l]) => `<option value="${k}" ${(h.start || "partway") === k ? "selected" : ""}>${l}</option>`).join("")}</select></label><button class="rh-btn rh-btn--ghost rh-btn--sm" data-hpreset>Restart</button></div></div>
+      </section></div>`,
+    after: hpWire
   };
 };
 
@@ -6027,10 +6066,13 @@ document.addEventListener("click", e => {
   if ((x = el("[data-reassign]"))) { const g = GRAD[state.grad]; const to = x.dataset.reassign; if (to !== g.adviser) { const was = g.adviser; g.adviser = to; ADVISERS.forEach(a => { if (a.name === to) a.caseload++; if (a.name === was) a.caseload--; }); toast(`${g.name.split(" ")[0]} reassigned from ${was} to ${to} · applies from today`); } state.reassignOpen = false; render(); return; }
   if (state.reassignOpen && !el(".pop") && !el("[data-reassign-open]")) { state.reassignOpen = false; render(); }
   if ((x = el("[data-addnote]"))) { const t = $("#noteText").value.trim(); if (!t) { toast("Write a note first", "error"); return; } (NOTES[x.dataset.addnote] = NOTES[x.dataset.addnote] || []).unshift({ who: ME, at: "9 Nov 2026, " + new Date().toTimeString().slice(0, 5), text: t, pinned: $("#notePin").checked }); toast("Note saved"); render(); return; }
-  if ((x = el("[data-hppage]"))) { hpState().page = x.dataset.hppage; render(); return; }
-  if ((x = el("[data-hpdevice]"))) { hpState().device = x.dataset.hpdevice; render(); return; }
-  if ((x = el("[data-hpradius]"))) { hpState().radius = x.dataset.hpradius; render(); return; }
-  if (el("[data-hpprogress]")) { hpState().progress = !hpState().progress; render(); return; }
+  if ((x = el("[data-hpscreen]"))) { hubPost({ screen: x.dataset.hpscreen }); return; }
+  if ((x = el("[data-hpdevice]"))) { if (hpState().device !== x.dataset.hpdevice) { hpState().device = x.dataset.hpdevice; hpPressed("[data-hpdevice]", x); $("#hpPreview").innerHTML = hpPreview(); hpWire(); } return; }
+  if ((x = el("[data-hpradius]"))) { hpState().radius = x.dataset.hpradius; hpPressed("[data-hpradius]", x); hubPost({ brand: hubBrand() }); return; }
+  if ((x = el("[data-hpprogress]"))) { hpState().progress = !hpState().progress; x.setAttribute("aria-checked", String(hpState().progress)); hubPost({ brand: hubBrand() }); return; }
+  if (el("[data-hpreset]")) { hubPost({ preset: hpState().start || "partway" }); return; }
+  if (el("[data-hpshare]")) { hpShare(); return; }
+  if (el("[data-hpcopy]")) { hpCopy(); return; }
   if (el("[data-hppublish]")) { const h = hpState(); const ok = contrast(h.button, "#ffffff") >= 4.5 && contrast(h.primary, "#ffffff") >= 4.5; modal(`<div class="rh-modal__head"><h2>Publish branded page v4?</h2></div><div class="rh-modal__body">Graduates opening a survey link from now on will see the new design. Anyone mid-survey keeps their answers.<dl class="rh-kv"><dt>Font</dt><dd>${h.font}</dd><dt>Contrast</dt><dd>${ok ? "Passes 4.5:1" : "Fails 4.5:1"}</dd><dt>Domain</dt><dd>survey.bucks.ac.uk</dd></dl></div><div class="rh-modal__foot"><button class="rh-btn rh-btn--ghost" data-close>Cancel</button><button class="rh-btn rh-btn--primary" data-close data-toast="Design demo: branded page v4 published" ${ok ? "" : "disabled"}>${ok ? "Publish" : "Fix contrast first"}</button></div>`); return; }
   if ((x = el("[data-nf]"))) { state.nf = x.dataset.nf; render(); return; }
   if ((x = el("[data-nread]"))) { const n = NOTIFS.find(n => n.id === +x.dataset.nread); if (n) n.unread = false; NAV_BOTTOM[0][3] = String(NOTIFS.filter(n => n.unread).length || ""); return; }
@@ -6049,14 +6091,15 @@ document.addEventListener("change", e => {
   if (id === "addAttr" && e.target.value) { const [a, v] = e.target.value.split("|"); state.conds = [...(state.conds || []), { a, v }]; render(); }
   if (id === "newMonth" || id === "newYear") { state[id] = e.target.value; render(); }
   if (id === "crm" || id === "crd") { state[id] = e.target.value; render(); }
-  if (id === "hpFont") { hpState().font = e.target.value; $("#hpPreview").innerHTML = hpPreview(); }
+  if (id === "hpFont") { hpState().font = e.target.value; hubPost({ brand: hubBrand() }); }
+  if (id === "hpStart") { hpState().start = e.target.value; hubPost({ preset: e.target.value }); }
 });
 document.addEventListener("input", e => {
   const id = e.target.id;
   if (id === "sq") { state.sq = e.target.value; rerenderKeepFocus("sq"); }
   if (id === "raSearch") { state.raq = e.target.value; rerenderKeepFocus("raSearch"); }
   const HP = { hpPrimary: "primary", hpButton: "button", hpHeadline: "headline", hpIntro: "intro", hpPrivacy: "privacy", hpFooter: "footer" };
-  if (HP[id]) { hpState()[HP[id]] = e.target.value; $("#hpPreview").innerHTML = hpPreview(); $("#hpContrast").innerHTML = hpContrastHtml(); if (e.target.type === "color") e.target.nextElementSibling.textContent = e.target.value; }
+  if (HP[id]) { hpState()[HP[id]] = e.target.value; hubPost({ brand: hubBrand() }); $("#hpContrast").innerHTML = hpContrastHtml(); if (e.target.type === "color") e.target.nextElementSibling.textContent = e.target.value; }
 });
 
 /* ---------- Expandable sidebar groups ---------- */
@@ -6314,7 +6357,7 @@ const TOUR = [
   { route: "careers", tabs: { careers: "flow" }, target: () => $(".cm-rule"), title: "Calls route themselves", body: "Each graduate goes to the first rule they match, from the top. Drag a rule to change the order. Nothing is sent." },
   { route: "graduate", set: { grad: "amara", from: "careers" }, tabs: { grad: "details" }, target: () => $(".cm-ai"), title: "One record, one person at a time", body: "An AI summary, the case at a glance, and one timeline. Finish the check-in, write a note, or start the call. The arrows move you to the next person." },
   { route: "analytics", tabs: { analytics: "metrics" }, set: { metric: null }, target: () => $(".rh-table-wrap"), title: "Metrics with traffic lights", body: "Each metric is rated against its target. Click one for the AI explanation, a breakdown by subject, and the graduates pulling it down." },
-  { route: "hosted-page", target: () => $("#hpPreview"), title: "The page graduates see", body: "Brand the hosted survey with your colours, font and wording, and preview it on a real-size phone before you publish." },
+  { route: "hosted-page", target: () => $("#hpPreview"), title: "The page graduates see", body: "Brand the Student Hub with your colours, font and wording. Try it on a real-size phone here, or scan the code to open it on your own." },
   { route: "home", target: () => $("#heroAsk"), title: "Ask RISE, any time", body: "The assistant answers with its sources and drafts messages for you. It never sends or publishes anything without your confirmation." }
 ];
 let tourI = -1;
@@ -6502,7 +6545,7 @@ Object.assign(T[7], { try: { sel: '[data-cowner="Jane Okoro"]', label: "Open Jan
 Object.assign(T[8], { try: { sel: "[data-cmradd]", label: "Click “Add a rule”", done: "A new rule sits at the bottom. Drag it to change the order." } });
 Object.assign(T[9], { try: { sel: "[data-cmlog]", label: "Click “Log contact”", done: "The notes panel opens so you can write what was said." }, doneTarget: () => $("#cmpanel") });
 Object.assign(T[10], { try: { sel: '[data-metric="skills"]', label: "Click the Skills use row", done: "This is its report: why it's amber, and who is pulling it down." }, doneTarget: () => $(".ai-card") });
-Object.assign(T[11], { try: { sel: '[data-hppage="question"]', label: "Switch the preview to Question", done: "That's what graduates see part-way through." } });
+Object.assign(T[11], { try: { sel: '[data-hpscreen="question"]', label: "Show a question in the preview", done: "That's what graduates see part-way through." } });
 Object.assign(T[12], { try: { sel: "#dockToggle", label: "Open Ask RISE", done: "Try one of the suggested questions in the panel." }, doneTarget: () => $("#dock") });
 const XS = {
   phone: { route: "careers", tabs: { careers: "cases" }, target: () => $(".cm-board"), title: "Work the queue as a board", body: "Each card is one graduate. Drag it across to change the status, or open it to finish the check-in and log the call.", try: { sel: '[data-cmview="list"]', label: "Switch the case manager to List", done: "Same cases, grouped by status." } },
