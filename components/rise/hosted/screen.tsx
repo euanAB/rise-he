@@ -9,12 +9,12 @@ export function HostedScreen() {
   const [page, setPage] = useState<"Welcome" | "Question" | "Thank you">("Question")
   return (
     <ScreenFrame
-      title="Hosted page"
+      title="Branded page"
       subtitle="The survey page graduates see, and the branding around it."
       primaryAction={
         <ConfirmNothing
           label="Publish"
-          title="Publish the hosted page?"
+          title="Publish the branded page?"
           detail="Contrast passes in this example (15.8:1). Publishing here does not change the live domain."
           confirm="Publish"
         />
@@ -35,7 +35,7 @@ export function HostedScreen() {
             </div>
             <Button className="mt-3" size="sm" variant="outline" onClick={() => demoToast("Brand draft saved. The live page is unchanged.")}>Save draft</Button>
           </Panel>
-          <Banner>No arbitrary script on the hosted page. Copy belongs to the university, and the survey link uses an opaque token.</Banner>
+          <Banner>No arbitrary script on the branded page. Copy belongs to the university, and the survey link uses an opaque token.</Banner>
         </div>
         <div>
           <div className="mb-2 flex gap-1" role="tablist" aria-label="Preview">

@@ -5,6 +5,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  LabelList,
   Legend,
   Line,
   LineChart,
@@ -15,7 +16,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts"
-import { DAILY, SUBJECTS, YOY } from "@/lib/demo/data"
+import { COMPLETION_SPLIT, COHORT, DAILY, SUBJECTS, YOY, fmt } from "@/lib/demo/data"
 
 const navy = "var(--brand-navy)"
 const teal = "var(--brand-teal)"
@@ -115,9 +116,38 @@ export function FunnelChart({ data }: { data: { label: string; n: number }[] }) 
   )
 }
 
+export function CompletionSplitChart() {
+  const invited = COHORT.invited
+  const data = COMPLETION_SPLIT.map((item) => ({
+    label: item.label,
+    caption: `${fmt(item.n)} · ${((item.n / invited) * 100).toFixed(1)}%`,
+    pct: (item.n / invited) * 100,
+  }))
+  const fills = [navy, teal, "var(--chart-5)"]
+  const summary = data.map((item) => `${item.label} ${item.caption} of invited`).join(". ")
+  return (
+    <div className="h-56" role="img" aria-label={summary}>
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} layout="vertical" margin={{ top: 8, right: 96, left: 8, bottom: 0 }}>
+          <CartesianGrid stroke="var(--border)" horizontal={false} />
+          <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11 }} tickFormatter={(value) => `${value}%`} />
+          <YAxis type="category" dataKey="label" width={124} tick={{ fontSize: 12 }} />
+          <Tooltip formatter={(value) => [`${value}% of invited`, "Completion"]} />
+          <Bar dataKey="pct" name="Of invited" radius={4} barSize={18}>
+            {data.map((entry, index) => (
+              <Cell key={entry.label} fill={fills[index]} />
+            ))}
+            <LabelList dataKey="caption" position="right" style={{ fontSize: 12, fill: "var(--foreground)" }} />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  )
+}
+
 export function OriginChart() {
   const data = [
-    { label: "Hosted page", n: 512 },
+    { label: "Branded page", n: 512 },
     { label: "WhatsApp", n: 268 },
     { label: "Phone", n: 41 },
     { label: "Email assist", n: 9 },

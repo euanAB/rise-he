@@ -21,7 +21,7 @@ export function ReportSummary({ campaign }: { campaign: Campaign }) {
       <Banner>Completion is fully completed ÷ audience. Part-way graduates are not in the numerator. Read-unknown WhatsApp messages are not treated as opened.</Banner>
       <Panel title="By route" subtitle="Where completed answers were given">
         <ul className="grid gap-3 text-sm sm:grid-cols-3">
-          <li>Hosted page <span className="font-mono">512 · 60.8%</span></li>
+          <li>Branded page <span className="font-mono">512 · 60.8%</span></li>
           <li>WhatsApp automated <span className="font-mono">268 · 31.8%</span></li>
           <li>Careers-assisted <span className="font-mono">62 · 7.4%</span></li>
         </ul>

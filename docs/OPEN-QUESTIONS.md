@@ -73,6 +73,46 @@ Source for each item: Call with Mo, 15 Nov 2026 (recording).
 - [ ] **OQ-MO-6:** Domicile code list (HESA codes or UK/EU/international); the detailed course-level list; whether HESA SID/HUSID is mandatory for every client.
 - [ ] **OQ-MO-7:** route for the Overall and Subject tabs (Analytics → Benchmarks recommended), and whether Home shows compact bubbles.
 
+## From the 20 Dec campaign builder review
+
+- [ ] Setup guide Name and audience can save several lists, with a unique count. Goals still offers all stored graduates, or one list or cohort. If those two controls should become the same audience picker, that is a later decision. Until then, Goals shows a saved multi-list unique count and does not drop those lists unless the Goals choice is changed.
+
+## From the 20 Dec Flow Survey platform split
+
+- [ ] Exact example channel rates for hosted page, WhatsApp, email and SMS. The builder shows a labelled min and max for the selected audience. The pence stay example planning figures until a rate card is agreed.
+- [ ] Whether a Flow Survey Goals audience and a Campaign path audience should share one picker. Until then, Flow Survey Goals keeps the 13 Dec one-list choice, and Campaign paths can send to one list or several.
+- [ ] Whether Campaign Schedule after Approve is a simulated schedule only in the demo, or a later production send queue. The demo stays simulated. Nothing sends except the existing allowlisted path.
+
+## From the 20 Dec Version 3 Flow Survey builder
+
+- [ ] Salary "Prefer not to say" on the Hosted Page. Version 3 does not add it. HE review decides.
+- [ ] Self-employed income wording. Version 3 asks "What is your estimated annual income from employment?" The builder keeps that wording until HE review changes it.
+- [ ] `activityNoun` wording per pathway for Reflection. The Version 3 paste uses "my current work".
+- [ ] Meaning of the two green nodes on the Version 3 Miro board, likely support or triage.
+- [ ] University-specific customisation: replace BNU, `careers@bnu.ac.uk` and the Bucks careers URL with tenant tokens.
+- [ ] Whether SMS replies are in scope for launch.
+- [ ] Whether a completed session can be reopened to update answers.
+- [ ] Student Hub stays on the Version 2 demo. Portal graduate records still walk the Version 2 `plan()` for stored example answers, because those answers use 6 activity values. The Flow Survey builder uses Version 3. Remapping stored answers is a later pass.
+- [ ] Completion-rate baselines and the remake spec's four-mode canvas are out of this pass.
+
+## From the 21 Dec Zoho Survey builder walk
+
+- [ ] Zoho preview shows every question on the open page. RISE Pages shows one open page for the analyst, and the graduate still gets one question per screen. Confirm this split with HE review before production.
+- [ ] Zoho Insert Variable on the walked account offered Javascript Snippet and Collector Name. RISE piping uses `{first_name}`, `{course_name}`, `{university_short}`, `{activity}` and earlier answers. Confirm the full token list for production.
+- [ ] Zoho Page Skip can send a respondent to Survey End Page or Disqualification Page. RISE has no disqualification page. Confirm that a skipped pathway still ends at Closing.
+- [ ] Whether analysts may add extra pages beyond the ten Version 3 pages, or only edit those ten. The demo allows add, rename, clone, reorder and delete. A live survey still needs Review before go live.
+- [ ] SMS question preview is shown even when SMS is off for the university. Confirm whether that preview should stay visible with an off label, or hide until SMS is switched on.
+
+## From the 21 Dec question builder redesign
+
+- [ ] Pages is folded into the question list as section header cards (decisions of 21 Dec). Is that acceptable, or does anyone need the Zoho-style page view back as its own tab?
+- [ ] Survey logic can still edit wording and duplicates the question editor. Should it become read-only (the readable list for HE review), with editing only in Flow?
+- [ ] Self-employed title is a regulation question, but Appendix A does not say which indicator it feeds. Settings shows no indicator for it yet. Should it feed the progression proxy like Job title?
+- [ ] Questions that feed no indicator show "Feeds: Graduate record and careers follow-up" under Settings. Is that wording right for careers staff?
+- [ ] Changing a question's type keeps only the first answer's next question (a branching question becomes one route). Is that acceptable, or should the builder ask first, as it does when turning off "Go to a question based on the answer"?
+- [ ] The section list on the left lists sections only, not questions, and there is no question search now (the browser's find works, since every question is on the page). Do analysts need a question search back?
+- [x] The builder top bar holds the cost chip and eight actions. At 1440px wide they overlap the survey name. Which actions can move into a menu? Resolved 21 Dec: outlined actions fold into More when space runs out; the navy action stays (see DECISIONS).
+
 ## Resolved on 15 Nov 2026
 
 Recorded in `docs/DECISIONS.md`. Left here so they are not asked again.
@@ -83,3 +123,18 @@ Recorded in `docs/DECISIONS.md`. Left here so they are not asked again.
 - [x] Demo workspace matches portal-v2: one Bucks tenant, signed in as Euan, figures labelled as example data.
 - [x] Next build is the P0 scaffold. Later phase cuts wait until that exists.
 - [x] After the scaffold, portal changes come before users and roles (P1a, then P1b). Source: Call with Mo, 15 Nov 2026 (recording).
+
+## From the 20 Dec Student Hub design
+
+- [ ] Does the Student Hub become part of the product (a new brief section next to §4.15), and on which host? The per-student survey link is an opaque token for one Flow Survey. A hub that lists every survey and holds messages needs a sign-in or a longer-lived token. Decide the sign-in model before it is built.
+- [ ] Keep Home as the fifth bottom-bar place, or use only the four named places (Account, My tasks, Careers Hub, Messages)?
+- [ ] Hub messages: do they land in the portal Inbox for the assigned adviser? Is an automatic acknowledgement wanted, and with what reply time?
+- [ ] When a graduate changes their own email, mobile or WhatsApp number in the hub, does it update the graduate record at once (with an audit entry), or wait for careers to approve it?
+- [ ] Can graduates skip non-regulation free-text questions? And is the student-side hourly pay calculator acceptable to the HE reviewer?
+- [ ] Which course fields may the hub show a graduate (the demo shows course, school and month finished, and no student number)?
+- [ ] Careers Hub scope and timing: jobs, appointments, events and CV feedback are shown as "coming soon" only.
+- [ ] Personal email: what consent wording and lawful basis cover keeping in touch after graduation, and how long is the address kept? Which service sends the confirmation code?
+- [ ] Where does each university's student email closing date come from? The demo shows 31 January 2027 as an example.
+- [ ] Does the real Inbox carry voice notes, files, photos and stickers from the hub? If so, what are the size limits, virus scanning and retention rules, and are voice notes transcribed (by which service)?
+- [ ] Should graduates see read ticks and the adviser's "online" and "typing" status? Staff may not want that shown.
+- [ ] Is a 2-second wait right for every question, including long ones and for screen reader users? The HE reviewer should also confirm that asking a single regulation question on Home, outside the full survey flow, is acceptable.

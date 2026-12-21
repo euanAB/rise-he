@@ -48,11 +48,11 @@ export function DashboardsScreen({ campaign, state }: { campaign: string; state:
     <div>
       <PageHeader
         title="Dashboards"
-        subtitle={`Engagement and completion across campaigns · as of ${AS_OF}`}
+        subtitle={`Engagement and completion across Flow Surveys · as of ${AS_OF}`}
         secondaryActions={
           <>
             <label className="flex items-center gap-2 text-sm">
-              <span className="sr-only">Campaign</span>
+              <span className="sr-only">Flow Survey</span>
               <select
                 value={CAMPAIGNS.some((item) => item.id === campaign) ? campaign : "all"}
                 onChange={(event) => {
@@ -60,7 +60,7 @@ export function DashboardsScreen({ campaign, state }: { campaign: string; state:
                 }}
                 className="h-9 rounded-md border border-input bg-card px-3 text-sm"
               >
-                <option value="all">All campaigns</option>
+                <option value="all">All Flow Surveys</option>
                 {CAMPAIGNS.map((item) => (
                   <option key={item.id} value={item.id}>{item.name}</option>
                 ))}
@@ -108,7 +108,7 @@ export function DashboardsScreen({ campaign, state }: { campaign: string; state:
             <OriginChart />
           </Panel>
         </div>
-        <Panel title="Per-campaign summary" subtitle="Averages use completed responses only" bodyClassName="overflow-x-auto p-0">
+        <Panel title="Per-Flow-Survey summary" subtitle="Averages use completed responses only" bodyClassName="overflow-x-auto p-0">
           <table className="w-full min-w-[720px] text-sm">
             <thead className="text-left text-xs text-muted-foreground">
               <tr className="border-b">
@@ -121,7 +121,7 @@ export function DashboardsScreen({ campaign, state }: { campaign: string; state:
               {shown.map((item) => (
                 <tr key={item.id} className="border-b last:border-0">
                   <td className="px-4 py-3">
-                    <Link href={`/campaigns/${item.id}/report`} className="font-medium text-primary hover:underline">{item.name}</Link>
+                    <Link href={`/flows/surveys/${item.id}/report`} className="font-medium text-primary hover:underline">{item.name}</Link>
                     <div className="text-xs text-muted-foreground">{item.cohort}</div>
                   </td>
                   <td className="px-4 py-3"><StatusPill status={item.status} /></td>

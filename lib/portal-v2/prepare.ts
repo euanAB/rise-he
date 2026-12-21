@@ -44,7 +44,8 @@ window.__riseState = () => ({
   search: state.search || "",
   listId: state.listId || null,
   listPage: state.listPage || null,
-  estate: state.estate || null
+  estate: state.estate || null,
+  mlens: state.mlens || "both"
 });
 window.__riseApply = (nav) => {
   window.__riseRoute = nav.route || "home";
@@ -52,7 +53,9 @@ window.__riseApply = (nav) => {
   if (nav.grad) state.grad = nav.grad;
   if (nav.campaign) state.campaign = nav.campaign;
   if ("metric" in nav) state.metric = nav.metric;
+  if ("mlens" in nav) state.mlens = nav.mlens === "tef" || nav.mlens === "uni" ? nav.mlens : "both";
   if (nav.call) { state.call = nav.call; state.tabs.careers = "phone"; }
+  if (nav.tabs && (nav.tabs.careers === "flow" || nav.tabs.careers === "team") && window.CM) { window.CM.role = "manager"; if (window.CM.applyRole) window.CM.applyRole(); }
   if (nav.ibk) { state.ibk = nav.ibk; state.__ibkeep = true; state.ibv = "all"; }
   if (nav.acct) state.acctTab = nav.acct;
   if (typeof nav.q === "string") { state.search = nav.q; state.sq = nav.q; }
