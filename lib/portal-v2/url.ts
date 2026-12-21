@@ -11,6 +11,7 @@ export type DemoSnap = {
   listId?: string | null
   listPage?: string | null
   estate?: string | null
+  mlens?: string | null
 }
 
 const ANALYTICS: Record<string, string> = {
@@ -106,11 +107,18 @@ export function urlFor(snap: DemoSnap) {
   if (route === "home") return "/"
   if (route === "analytics") {
     const tab = snap.tabs.analytics || "dash"
-    if (tab === "metrics" && snap.metric) return `/analytics/metrics/${snap.metric}`
+    const lens = snap.mlens === "tef" || snap.mlens === "uni" ? snap.mlens : ""
+    if (tab === "metrics" && snap.metric) {
+      const query = snap.metric === "need" && lens ? `?lens=${lens}` : ""
+      return `/analytics/metrics/${snap.metric}${query}`
+    }
     const part = slug(ANALYTICS, tab, "dash")
     const path = part ? `/analytics/${part}` : "/analytics"
-    const estate = tab === "dash" ? snap.estate : ""
-    return estate ? `${path}?state=${encodeURIComponent(estate)}` : path
+    const params = new URLSearchParams()
+    if (tab === "dash" && snap.estate) params.set("state", snap.estate)
+    if (tab === "metrics" && lens) params.set("lens", lens)
+    const query = params.toString()
+    return query ? `${path}?${query}` : path
   }
   if (route === "profiles") return snap.search ? `/profiles?q=${encodeURIComponent(snap.search)}` : "/profiles"
   if (route === "students") {
@@ -125,15 +133,30 @@ export function urlFor(snap: DemoSnap) {
   if (route === "traffic-lights") return "/traffic-lights"
   if (route === "goals") return "/goals"
   if (route === "campaigns") return "/campaigns"
+  if (route === "send-campaign") {
+    const id = snap.campaign || "dropin"
+    const tab = snap.tabs.send || "canvas"
+    if (tab === "report") return `/campaigns/${id}/report`
+    if (tab.startsWith("audience:") && tab.length > 9) return `/campaigns/${id}/audience/${tab.slice(9)}`
+    return `/campaigns/${id}`
+  }
+  if (route === "flows") {
+    const tab = snap.tabs.flows || "list"
+    return tab === "surveys" ? "/flows/surveys" : "/flows"
+  }
+  if (route === "flow-canvas") {
+    const id = snap.campaign || "jisc-date"
+    return `/flows/${id}`
+  }
   if (route === "builder") {
     const id = snap.campaign || "c25"
     const part = slug(BUILDER, snap.tabs.builder, "flow")
-    return part ? `/campaigns/${id}/builder/${part}` : `/campaigns/${id}/builder`
+    return part ? `/flows/surveys/${id}/builder/${part}` : `/flows/surveys/${id}/builder`
   }
   if (route === "campaign-report") {
     const id = snap.campaign || "c25"
     const part = slug(REPORT, snap.tabs.rep, "summary")
-    return part ? `/campaigns/${id}/report/${part}` : `/campaigns/${id}/report`
+    return part ? `/flows/surveys/${id}/report/${part}` : `/flows/surveys/${id}/report`
   }
   if (route === "careers") {
     const tab = snap.tabs.careers || "overview"
@@ -172,6 +195,7 @@ export type DemoNav = {
   listId?: string | null
   listPage?: string | null
   estate?: string | null
+  mlens?: "tef" | "uni" | "both"
 }
 
 export function decodePath(pathname: string, search = ""): DemoNav {
@@ -183,7 +207,8 @@ export function decodePath(pathname: string, search = ""): DemoNav {
   const [head, a, b, c] = parts
   if (head === "analytics") {
     const tab = FROM_ANALYTICS[a || ""] || "dash"
-    return { route: "analytics", tabs: { analytics: tab }, metric: tab === "metrics" ? b || null : null, campaign, estate: params.get("state") }
+    const lens = params.get("lens")
+    return { route: "analytics", tabs: { analytics: tab }, metric: tab === "metrics" ? b || null : null, campaign, estate: params.get("state"), mlens: lens === "tef" || lens === "uni" ? lens : "both" }
   }
   if (head === "profiles") return { route: "profiles", q }
   if (head === "students" && a === "cohorts") return { route: "students", tabs: { students: "lists" }, q }
@@ -194,8 +219,25 @@ export function decodePath(pathname: string, search = ""): DemoNav {
   if (head === "traffic-lights") return { route: "traffic-lights" }
   if (head === "goals") return { route: "goals" }
   if (head === "graduates" && a) return { route: "graduate", grad: a, tabs: { grad: FROM_GRADUATE[b || ""] || "details" } }
+  if (head === "flows" && a === "surveys" && b && c === "builder") {
+    const step = parts[4]
+    return { route: "builder", campaign: b, tabs: { builder: FROM_BUILDER[step || ""] || "guide" } }
+  }
+  if (head === "flows" && a === "surveys" && b && c === "report") {
+    const tab = parts[4]
+    return { route: "campaign-report", campaign: b, tabs: { rep: FROM_REPORT[tab || ""] || "summary" } }
+  }
+  if (head === "flows" && a === "surveys" && b) return { route: "builder", campaign: b, tabs: { builder: "guide" } }
+  if (head === "flows" && a === "surveys") return { route: "flows", tabs: { flows: "surveys" } }
+  if (head === "flows" && a) return { route: "flow-canvas", campaign: a }
+  if (head === "flows") return { route: "flows", tabs: { flows: "list" } }
   if (head === "campaigns" && a && b === "builder") return { route: "builder", campaign: a, tabs: { builder: FROM_BUILDER[c || ""] || "guide" } }
-  if (head === "campaigns" && a && b === "report") return { route: "campaign-report", campaign: a, tabs: { rep: FROM_REPORT[c || ""] || "summary" } }
+  if (head === "campaigns" && a && b === "report") {
+    if (["c25", "c24", "pgt", "nur", "draft-new"].includes(a)) return { route: "campaign-report", campaign: a, tabs: { rep: FROM_REPORT[c || ""] || "summary" } }
+    return { route: "send-campaign", campaign: a, tabs: { send: "report" } }
+  }
+  if (head === "campaigns" && a && b === "audience" && c) return { route: "send-campaign", campaign: a, tabs: { send: `audience:${c}` } }
+  if (head === "campaigns" && a) return { route: "send-campaign", campaign: a, tabs: { send: "canvas" } }
   if (head === "campaigns") return { route: "campaigns" }
   if (head === "careers" && a === "phone" && b) return { route: "careers", tabs: { careers: "phone" }, call: b }
   if (head === "careers") return { route: "careers", tabs: { careers: FROM_CAREERS[a || ""] || "overview" } }

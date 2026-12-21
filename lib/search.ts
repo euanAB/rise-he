@@ -1,4 +1,4 @@
-import { CAMPAIGNS, GRADUATES, THREADS } from "@/lib/demo/data"
+import { FLOWS, FLOW_SURVEYS, GRADUATES, SEND_CAMPAIGNS, THREADS } from "@/lib/demo/data"
 import { PORTAL_NAV, childHref, itemHref } from "@/lib/navigation"
 
 export type SearchHit = {
@@ -25,13 +25,35 @@ export function searchPortal(raw: string): SearchHit[] {
     }
   }
 
-  for (const campaign of CAMPAIGNS) {
-    if (`${campaign.name} ${campaign.cohort}`.toLowerCase().includes(q)) {
+  for (const survey of FLOW_SURVEYS) {
+    if (`${survey.name} ${survey.cohort}`.toLowerCase().includes(q)) {
       hits.push({
-        href: `/campaigns/${campaign.id}/builder`,
+        href: `/flows/surveys/${survey.id}/builder`,
+        title: survey.name,
+        meta: survey.status,
+        kind: "Flow Survey",
+      })
+    }
+  }
+
+  for (const campaign of SEND_CAMPAIGNS) {
+    if (`${campaign.name} ${campaign.purpose}`.toLowerCase().includes(q)) {
+      hits.push({
+        href: `/campaigns/${campaign.id}`,
         title: campaign.name,
         meta: campaign.status,
         kind: "Campaign",
+      })
+    }
+  }
+
+  for (const flow of FLOWS) {
+    if (`${flow.name} ${flow.trigger}`.toLowerCase().includes(q)) {
+      hits.push({
+        href: `/flows/${flow.id}`,
+        title: flow.name,
+        meta: flow.status,
+        kind: "Flow",
       })
     }
   }

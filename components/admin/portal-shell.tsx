@@ -20,6 +20,7 @@ import {
   Settings,
   Target,
   Users,
+  Workflow,
   X,
   type LucideIcon,
 } from "lucide-react"
@@ -65,6 +66,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   students: Users,
   traffic: CircleDot,
   goals: Target,
+  flows: Workflow,
   campaigns: Megaphone,
   careers: Briefcase,
   inbox: Inbox,

@@ -7,7 +7,7 @@ import { Workspace, demoToast } from "@/components/rise/bits"
 import { PageHeader } from "@/components/admin/page-header"
 import { RouteTabs } from "@/components/rise/route-tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { REPORT_TABS, reportHref } from "@/lib/navigation"
+import { REPORT_TABS, builderHref, reportHref } from "@/lib/navigation"
 import { fmt, type Campaign } from "@/lib/demo/data"
 import { withReportQuery, type GoalLens } from "@/lib/demo/report-lens"
 import { useReportQuery } from "@/components/rise/campaigns/use-report-query"
@@ -16,16 +16,19 @@ export function ReportChrome({ campaign, children }: { campaign: Campaign; child
   const pathname = usePathname()
   const { lens, search, setReportQuery } = useReportQuery()
   const pct = campaign.audience ? ((campaign.completed / campaign.audience) * 100).toFixed(1) : "0.0"
-  const tabs = REPORT_TABS.map((tab) => ({ href: withReportQuery(reportHref(campaign.id, tab.slug), search), label: tab.label }))
+  const tabs = [
+    ...REPORT_TABS.map((tab) => ({ href: withReportQuery(reportHref(campaign.id, tab.slug), search), label: tab.label })),
+    { href: builderHref(campaign.id, "flow"), label: "Flow" },
+  ]
   return (
     <div>
       <PageHeader
-        breadcrumbs={[{ label: "Campaigns", href: "/campaigns" }, { label: campaign.name }]}
-        title="Campaign report"
+        breadcrumbs={[{ label: "Flow Survey", href: "/flows/surveys" }, { label: campaign.name }]}
+        title="Flow Survey report"
         subtitle={`${campaign.name} · ${pct}% complete (${fmt(campaign.completed)} of ${fmt(campaign.audience)}) · example figures`}
         secondaryActions={
           <>
-            <Button asChild variant="outline"><Link href={`/campaigns/${campaign.id}/builder`}>View flow</Link></Button>
+            <Button asChild variant="outline"><Link href={builderHref(campaign.id, "flow")}>View flow</Link></Button>
             <Button variant="outline" onClick={() => demoToast("Report export queued with the methodology and as-of time")}>Export</Button>
           </>
         }

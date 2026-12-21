@@ -8,18 +8,21 @@ test("shell matches the portal chrome", async ({ page }) => {
   await page.goto("/")
 
   await expect(page.getByRole("link", { name: "RISE HE home" })).toBeVisible()
-  await expect(page.getByRole("img", { name: "Bucks New University" })).toBeVisible()
-  await expect(page.getByRole("heading", { name: "Hi Euan", level: 1 })).toBeVisible()
-  await expect(page.getByText("Synthetic demo data")).toBeVisible()
+  await expect(page.locator(".rh-topbar")).toBeHidden()
+  await expect(page.getByRole("heading", { name: "Hi Euan", level: 1 })).toHaveCount(0)
   await expect(page.getByRole("heading", { name: "How can I help today, Euan?" })).toBeVisible()
+  await expect(page.getByText("Pick up where you left off")).toBeVisible()
+  await expect(page.getByText("Graduate outcomes summary")).toHaveCount(0)
   await expect(page.locator("a.rh-nav[href='#students']")).toBeVisible()
 
-  await page.locator("#dockToggle").click()
+  await page.getByRole("button", { name: "Summarise this campaign for the board" }).click()
   await expect(page.getByText("The RISE assistant uses AI and can make mistakes")).toBeVisible()
 
   await page.locator("a.rh-nav[href='#analytics']").click()
   await expect(page).toHaveURL("/analytics")
   await expect(page.getByRole("heading", { name: "Analytics", level: 1 })).toBeVisible()
+  await expect(page.locator(".rh-topbar")).toBeVisible()
+  await expect(page.getByRole("img", { name: "Bucks New University" })).toBeVisible()
 })
 
 test("old brief paths redirect onto the v2 routes", async ({ page }) => {
@@ -35,6 +38,8 @@ test("old brief paths redirect onto the v2 routes", async ({ page }) => {
   await expect(page).toHaveURL("/settings/institution")
   await page.goto("/billing")
   await expect(page).toHaveURL("/billing/overview")
+  await page.goto("/campaigns/c25/report")
+  await expect(page).toHaveURL("/flows/surveys/c25/report")
 })
 
 test("portal screens are real pages and the survey token stays hidden", async ({ page }) => {
@@ -84,7 +89,7 @@ test("collapsed sidebar opens on hover and closes when the pointer leaves", asyn
   await page.goto("/")
   const panel = page.locator(".nav-container")
   const spacer = page.locator(".nav-spacer")
-  const heading = page.getByRole("heading", { name: "Hi Euan", level: 1 })
+  const heading = page.getByRole("heading", { name: "How can I help today, Euan?" })
   const label = page.locator("a.rh-nav[href='#analytics'] .rh-nav__label")
 
   await heading.hover()
@@ -102,7 +107,7 @@ test("collapsed sidebar opens on hover and closes when the pointer leaves", asyn
   const menu = await panel.boundingBox()
   expect(during).not.toBeNull()
   expect(menu).not.toBeNull()
-  expect((during?.x ?? 0) - (before?.x ?? 0)).toBeGreaterThan(120)
+  expect((during?.x ?? 0) - (before?.x ?? 0)).toBeGreaterThan(40)
   expect((menu?.x ?? 0) + (menu?.width ?? 0)).toBeLessThanOrEqual((during?.x ?? 0) + 1)
 
   await page.getByRole("button", { name: "Expand menu" }).click()
@@ -114,7 +119,7 @@ test("collapsed sidebar opens on hover and closes when the pointer leaves", asyn
   await expect(label).toHaveCSS("opacity", "0")
   await expect.poll(() => page.evaluate(() => localStorage.getItem("risehe-nav"))).toBe("collapsed")
 
-  await page.locator("#dockToggle").hover()
+  await heading.hover()
   await expect(spacer).toHaveCSS("width", "60px")
 })
 
@@ -136,8 +141,9 @@ test("drill-down links change the address", async ({ page }) => {
   await expect(page).toHaveURL("/inbox/amara")
 
   await page.goto("/campaigns/c25/builder")
+  await expect(page).toHaveURL("/flows/surveys/c25/builder")
   await page.getByRole("tab", { name: "Flow", exact: true }).click()
-  await expect(page).toHaveURL("/campaigns/c25/builder/flow")
+  await expect(page).toHaveURL("/flows/surveys/c25/builder/flow")
 })
 
 test("sign-in does not pretend to authenticate", async ({ page }) => {

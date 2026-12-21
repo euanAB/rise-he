@@ -55,6 +55,19 @@ export const COHORT = {
   messagesSent: 3914,
 }
 
+/** League-table support counts from portal-v2 LEAGUE_RAG. Same 842 answered graduates. */
+export const LEAGUE_STANDING = {
+  red: 98,
+  amber: 271,
+  green: 473,
+} as const
+
+export const COMPLETION_SPLIT = [
+  { label: "Fully completed", n: COHORT.completed },
+  { label: "Part-way", n: COHORT.inProgress },
+  { label: "Not started", n: COHORT.invited - COHORT.completed - COHORT.inProgress },
+]
+
 export const KPIS = [
   { label: "Progression", value: 71.4, delta: 3.1, n: 842, note: "Highly skilled work or further study" },
   { label: "Skills use", value: 64.2, delta: -1.8, n: 811, note: "Strongly agree or agree" },
@@ -122,12 +135,109 @@ export const OBJECTIVES = [
   { id: "o6", name: "Check-in response rate", now: "46.8%", target: "≥ 60%", rag: "red" as Rag, owner: "Data team", feeds: "TEF evidence quality" },
 ]
 
-export const CAMPAIGNS = [
+/** Flow Surveys. Same check-in ids, names, audiences, statuses and figures as the previous campaign list. */
+export const FLOW_SURVEYS = [
   { id: "c25", name: "Class of 2025 · 15-month check-in", cohort: "2024/25 graduates", channel: "WhatsApp first, then email", status: "Live", start: "20 Oct 2026", end: "18 Dec 2026", audience: 1800, completed: 842, partial: 213, jiscReady: 318 },
   { id: "c24", name: "Class of 2024 · follow-up", cohort: "2023/24 graduates", channel: "Email only", status: "Completed", start: "6 Jan 2026", end: "27 Feb 2026", audience: 1540, completed: 911, partial: 0, jiscReady: 602 },
-  { id: "pgt", name: "PGT 2025 · pilot", cohort: "PGT 2024/25", channel: "WhatsApp + hosted page", status: "In review", start: "12 Jan 2027", end: "5 Mar 2027", audience: 320, completed: 0, partial: 0, jiscReady: 0 },
+  { id: "pgt", name: "PGT 2025 · pilot", cohort: "PGT 2024/25", channel: "WhatsApp + branded page", status: "In review", start: "12 Jan 2027", end: "5 Mar 2027", audience: 320, completed: 0, partial: 0, jiscReady: 0 },
   { id: "nur", name: "Nursing · non-completer nudge", cohort: "BSc Nursing 2024/25", channel: "WhatsApp", status: "Draft", start: "Not scheduled", end: "Not scheduled", audience: 118, completed: 0, partial: 0, jiscReady: 0 },
 ]
+
+/** @deprecated Use FLOW_SURVEYS. Kept so older screens still resolve the four check-ins. */
+export const CAMPAIGNS = FLOW_SURVEYS
+
+/** Server-side mirror of the example campaigns in docs/design/portal-v2.html (V16). Counts are example data. */
+export const SEND_CAMPAIGNS = [
+  {
+    id: "dropin",
+    name: "Recruitment agency drop-in",
+    purpose: "Careers event",
+    kind: "Omnichannel",
+    channel: "WhatsApp, Email",
+    status: "Draft",
+    start: "12 Jan 2027",
+    end: "14 Jan 2027",
+    audience: 468,
+    delivered: 0,
+    clicked: 0,
+    paths: [
+      { name: "Nursing", audience: "2024/25 UG graduates · Nursing", n: 194 },
+      { name: "Business", audience: "2024/25 UG graduates · Business", n: 274 },
+    ],
+    followUp: "Not clicked · reminder on 14 Jan",
+  },
+  {
+    id: "event-reminder",
+    name: "Event reminder",
+    purpose: "Careers event",
+    kind: "Single message",
+    channel: "Email",
+    status: "Draft",
+    start: "13 Jan 2027",
+    end: "13 Jan 2027",
+    audience: 274,
+    delivered: 0,
+    clicked: 0,
+    paths: [{ name: "Business graduates", audience: "2024/25 UG graduates · Business", n: 274 }],
+    followUp: "None",
+  },
+  {
+    id: "schemes",
+    name: "Graduate scheme deadlines",
+    purpose: "Information",
+    kind: "Single message",
+    channel: "Email",
+    status: "Scheduled",
+    start: "24 Nov 2026",
+    end: "24 Nov 2026",
+    audience: 696,
+    delivered: 0,
+    clicked: 0,
+    paths: [{ name: "Business, Computing and Marketing", audience: "2024/25 UG graduates · Business, Computing, Marketing", n: 696 }],
+    followUp: "None",
+  },
+  {
+    id: "jobs-fair",
+    name: "Autumn graduate jobs fair",
+    purpose: "Careers event",
+    kind: "Omnichannel",
+    channel: "WhatsApp, Email",
+    status: "Sent",
+    start: "13 Oct 2026",
+    end: "15 Oct 2026",
+    audience: 1739,
+    delivered: 2827,
+    clicked: 618,
+    paths: [
+      { name: "Can get WhatsApp", audience: "2024/25 UG graduates · WhatsApp consent", n: 1593 },
+      { name: "Email only", audience: "2024/25 UG graduates · email only", n: 146 },
+    ],
+    followUp: "Not clicked · WhatsApp reminder on 15 Oct",
+  },
+]
+
+export const FLOWS = [
+  {
+    id: "jisc-date",
+    name: "Jisc date approaching",
+    trigger: "Jisc date approaching",
+    channels: "WhatsApp, Email",
+    status: "Draft",
+    updated: "9 Nov 2026",
+    entered: 0,
+  },
+  {
+    id: "clicked-noreply",
+    name: "Campaign clicked, no reply",
+    trigger: "Campaign clicked",
+    channels: "Email",
+    status: "Draft",
+    updated: "9 Nov 2026",
+    entered: 0,
+  },
+]
+
+export const SURVEY_IDS = FLOW_SURVEYS.map((survey) => survey.id)
 
 export const ADVISERS = [
   { name: "Jas Patel", initials: "JP", caseload: 31, capacity: 40, subjects: "Business, Marketing", calls: 14, messages: 22 },
@@ -158,7 +268,7 @@ function person(partial: Omit<Graduate, "school" | "faculty" | "email" | "phone"
   }
 }
 
-const employed = (via = "Hosted page") => [
+const employed = (via = "Branded page") => [
   { n: "01", question: "Main activity", answer: "Employed / self-employed", via },
   { n: "02", question: "Employment type", answer: "Full-time employment", via },
   { n: "03", question: "Job title and company", answer: "Staff Nurse, Stoke Mandeville Hospital", via },
@@ -174,13 +284,13 @@ export const GRADUATES: Graduate[] = [
     { n: "02", question: "Jobs sought", answer: "Junior marketing roles in London", via: "WhatsApp" },
     { n: "03", question: "Had interviews", answer: "Yes", via: "WhatsApp" },
     { n: "04", question: "Blocker", answer: "Rejection following interview", via: "WhatsApp" },
-    { n: "05", question: "Fits future plans", answer: "Disagree", via: "Hosted page" },
-    { n: "06", question: "Life satisfaction", answer: "4 / 10", via: "Hosted page" },
+    { n: "05", question: "Fits future plans", answer: "Disagree", via: "Branded page" },
+    { n: "06", question: "Life satisfaction", answer: "4 / 10", via: "Branded page" },
   ] }),
   person({ id: "daniel", name: "Daniel Price", sid: "22003318", phone: "07700 900102", course: "BA Film & TV", subject: "Film & TV", month: "Jul 2025", rag: "red", uni: "amber", league: "amber", buffer: "risk", days: 19, engagement: "full", adviser: "Sinead Byrne", last: "6 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Plans don't fit current activity; asked for support", next: "Call about portfolio routes", completion: 100, activity: "Working on a portfolio", answers: [
-    { n: "01", question: "Main activity", answer: "Working on a professional portfolio", via: "Hosted page" },
-    { n: "02", question: "Portfolio details", answer: "Short film in post-production", via: "Hosted page" },
-    { n: "03", question: "Fits future plans", answer: "Disagree", via: "Hosted page" },
+    { n: "01", question: "Main activity", answer: "Working on a professional portfolio", via: "Branded page" },
+    { n: "02", question: "Portfolio details", answer: "Short film in post-production", via: "Branded page" },
+    { n: "03", question: "Fits future plans", answer: "Disagree", via: "Branded page" },
   ] }),
   person({ id: "hannah", name: "Hannah Kerr", sid: "22002904", phone: "07700 900103", course: "BSc Computing", subject: "Computing", month: "Jul 2025", rag: "amber", uni: "amber", league: "green", buffer: "overdue", days: 4, engagement: "full", adviser: "Unassigned", last: "—", consent: "Email only", suppressed: false, reason: "Employed, not using skills learned", next: "Send the graduate scheme list", completion: 100, activity: "Employed", answers: [
     { n: "01", question: "Main activity", answer: "Employed / self-employed", via: "Email link" },
@@ -202,19 +312,19 @@ export const GRADUATES: Graduate[] = [
     { n: "03", question: "Jobs sought", answer: "Graduate business schemes", via: "Phone" },
   ] }),
   person({ id: "lewis", name: "Lewis Grant", sid: "22001187", phone: "07700 900107", course: "BSc Nursing", subject: "Nursing", month: "Jul 2025", rag: "green", uni: "green", league: "green", buffer: "done", days: 0, engagement: "full", adviser: "—", last: "—", consent: "WhatsApp · Email", suppressed: false, reason: "Full-time; qualification required", next: "No action — ready for the Jisc survey", completion: 100, activity: "Employed", answers: employed("WhatsApp") }),
-  person({ id: "ella", name: "Ella Brooks", sid: "22004102", phone: "07700 900108", course: "BSc Nursing", subject: "Nursing", month: "Sep 2025", rag: "green", uni: "green", league: "green", buffer: "track", days: 102, engagement: "full", adviser: "—", last: "—", consent: "Email only", suppressed: false, reason: "Full-time; using skills learned", next: "No action — ready for the Jisc survey", completion: 100, activity: "Employed", answers: employed("Hosted page") }),
+  person({ id: "ella", name: "Ella Brooks", sid: "22004102", phone: "07700 900108", course: "BSc Nursing", subject: "Nursing", month: "Sep 2025", rag: "green", uni: "green", league: "green", buffer: "track", days: 102, engagement: "full", adviser: "—", last: "—", consent: "Email only", suppressed: false, reason: "Full-time; using skills learned", next: "No action — ready for the Jisc survey", completion: 100, activity: "Employed", answers: employed("Branded page") }),
   person({ id: "sofia", name: "Sofia Marin", sid: "22005502", phone: "07700 900109", course: "BA Music", subject: "Music", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "verify", days: null, engagement: "delivered", adviser: "Unassigned", last: "—", consent: "WhatsApp · Email", suppressed: false, reason: "No answer yet; Jisc window date not verified", next: "Check the Jisc window, then send a reminder", completion: 0, activity: "—", answers: [] }),
   person({ id: "ryan", name: "Ryan Doyle", sid: "22002655", phone: "07700 900110", course: "BA Business", subject: "Business", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "risk", days: 33, engagement: "clicked", adviser: "Jas Patel", last: "5 Nov", consent: "WhatsApp", suppressed: false, reason: "Clicked the link, has not started", next: "Finish the survey with them by phone", completion: 0, activity: "—", answers: [] }),
   person({ id: "mei", name: "Mei Chen", sid: "22003044", phone: "07700 900111", course: "BSc Computing", subject: "Computing", month: "Jul 2025", rag: "green", uni: "green", league: "green", buffer: "done", days: 0, engagement: "full", adviser: "—", last: "—", consent: "WhatsApp · Email", suppressed: false, reason: "In further study (MSc)", next: "No action — ready for the Jisc survey", completion: 100, activity: "In education", answers: [
-    { n: "01", question: "Main activity", answer: "In education", via: "Hosted page" },
-    { n: "02", question: "Course", answer: "MSc Data Science, University of Reading", via: "Hosted page" },
-    { n: "03", question: "Fits future plans", answer: "Strongly agree", via: "Hosted page" },
-    { n: "04", question: "Life satisfaction", answer: "8 / 10", via: "Hosted page" },
+    { n: "01", question: "Main activity", answer: "In education", via: "Branded page" },
+    { n: "02", question: "Course", answer: "MSc Data Science, University of Reading", via: "Branded page" },
+    { n: "03", question: "Fits future plans", answer: "Strongly agree", via: "Branded page" },
+    { n: "04", question: "Life satisfaction", answer: "8 / 10", via: "Branded page" },
   ] }),
   person({ id: "joel", name: "Joel Adeyemi", sid: "22003590", phone: "07700 900112", course: "BSc Policing", subject: "Policing", month: "Jul 2025", rag: "amber", uni: "amber", league: "green", buffer: "track", days: 64, engagement: "partial", adviser: "Marcus Lee", last: "7 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Partial: stopped at the skills questions", next: "Call and carry on from the saved question", completion: 58, activity: "Employed", answers: [
-    { n: "01", question: "Main activity", answer: "Employed / self-employed", via: "Hosted page" },
-    { n: "02", question: "Employment type", answer: "Full-time employment", via: "Hosted page" },
-    { n: "03", question: "Job title and company", answer: "Police staff investigator, Thames Valley", via: "Hosted page" },
+    { n: "01", question: "Main activity", answer: "Employed / self-employed", via: "Branded page" },
+    { n: "02", question: "Employment type", answer: "Full-time employment", via: "Branded page" },
+    { n: "03", question: "Job title and company", answer: "Police staff investigator, Thames Valley", via: "Branded page" },
   ] }),
   person({ id: "grace", name: "Grace Walsh", sid: "22004871", phone: "07700 900113", course: "BA Marketing", subject: "Marketing", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "overdue", days: 9, engagement: "read", adviser: "Unassigned", last: "—", consent: "Suppressed", suppressed: true, reason: "Opted out of WhatsApp; email suppressed", next: "No messages — they opted out", completion: 0, activity: "—", answers: [] }),
   person({ id: "sam", name: "Sam Turner", sid: "22001934", phone: "07700 900114", course: "BA Music", subject: "Music", month: "Jul 2025", rag: "red", uni: "red", league: "red", buffer: "overdue", days: 6, engagement: "full", adviser: "Sinead Byrne", last: "3 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Other activity; life satisfaction 3/10", next: "Call within 48 hours, and keep wellbeing in mind", completion: 100, activity: "Other", answers: [
@@ -222,7 +332,7 @@ export const GRADUATES: Graduate[] = [
     { n: "02", question: "Current activity", answer: "Caring", via: "WhatsApp" },
     { n: "03", question: "Life satisfaction", answer: "3 / 10", via: "WhatsApp" },
   ] }),
-  person({ id: "aisha", name: "Aisha Rahman", sid: "22006011", phone: "07700 900115", course: "BA Business", subject: "Business", month: "Jul 2025", rag: "green", uni: "green", league: "amber", buffer: "track", days: 70, engagement: "full", adviser: "Jas Patel", last: "4 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Graduate scheme; qualification gave an advantage", next: "Nothing else to do", completion: 100, activity: "Employed", answers: employed("Hosted page").slice(0, 4) }),
+  person({ id: "aisha", name: "Aisha Rahman", sid: "22006011", phone: "07700 900115", course: "BA Business", subject: "Business", month: "Jul 2025", rag: "green", uni: "green", league: "amber", buffer: "track", days: 70, engagement: "full", adviser: "Jas Patel", last: "4 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Graduate scheme; qualification gave an advantage", next: "Nothing else to do", completion: 100, activity: "Employed", answers: employed("Branded page").slice(0, 4) }),
   person({ id: "noah", name: "Noah Clarke", sid: "22006022", phone: "07700 900116", course: "BSc Computing", subject: "Computing", month: "Jul 2025", rag: "amber", uni: "red", league: "amber", buffer: "risk", days: 22, engagement: "partial", adviser: "Unassigned", last: "9 Nov", consent: "WhatsApp", suppressed: false, reason: "Looking for work after a short contract ended", next: "Assign an adviser, then give them a call", completion: 42, activity: "Looking for a job", answers: [
     { n: "01", question: "Main activity", answer: "Looking for a job", via: "WhatsApp" },
     { n: "02", question: "Had interviews", answer: "Yes", via: "WhatsApp" },
@@ -230,17 +340,17 @@ export const GRADUATES: Graduate[] = [
   person({ id: "freya", name: "Freya Holt", sid: "22006033", phone: "07700 900117", course: "BSc Nursing", subject: "Nursing", month: "Sep 2025", rag: "green", uni: "green", league: "green", buffer: "track", days: 96, engagement: "full", adviser: "Marcus Lee", last: "1 Nov", consent: "Email only", suppressed: false, reason: "Full-time; using skills learned", next: "No action — ready for the Jisc survey", completion: 100, activity: "Employed", answers: employed("Email link") }),
   person({ id: "omar", name: "Omar Farooq", sid: "22006044", phone: "07700 900118", course: "BSc Policing", subject: "Policing", month: "Jun 2025", rag: "amber", uni: "amber", league: "red", buffer: "overdue", days: 8, engagement: "clicked", adviser: "Marcus Lee", last: "8 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Opened the page, has not started", next: "WhatsApp reminder goes out in about 6 hours", completion: 0, activity: "—", answers: [] }),
   person({ id: "leah", name: "Leah Patel", sid: "22006055", phone: "07700 900119", course: "BA Marketing", subject: "Marketing", month: "Jul 2025", rag: "green", uni: "amber", league: "green", buffer: "done", days: 0, engagement: "full", adviser: "Jas Patel", last: "28 Oct", consent: "WhatsApp · Email", suppressed: false, reason: "Employed part-time; plans mostly fit", next: "Nothing else to do", completion: 100, activity: "Employed", answers: [
-    { n: "01", question: "Main activity", answer: "Employed / self-employed", via: "Hosted page" },
-    { n: "02", question: "Employment type", answer: "Part-time employment", via: "Hosted page" },
-    { n: "03", question: "Fits future plans", answer: "Agree", via: "Hosted page" },
+    { n: "01", question: "Main activity", answer: "Employed / self-employed", via: "Branded page" },
+    { n: "02", question: "Employment type", answer: "Part-time employment", via: "Branded page" },
+    { n: "03", question: "Fits future plans", answer: "Agree", via: "Branded page" },
   ] }),
   person({ id: "hugo", name: "Hugo Bennett", sid: "22006066", phone: "07700 900120", course: "BA Music", subject: "Music", month: "Jul 2025", rag: "red", uni: "amber", league: "red", buffer: "risk", days: 15, engagement: "full", adviser: "Sinead Byrne", last: "2 Nov", consent: "WhatsApp", suppressed: false, reason: "Portfolio work and low earnings", next: "Careers will call", completion: 100, activity: "Working on a portfolio", answers: [
     { n: "01", question: "Main activity", answer: "Working on a professional portfolio", via: "WhatsApp" },
     { n: "02", question: "Fits future plans", answer: "Neither agree nor disagree", via: "WhatsApp" },
   ] }),
   person({ id: "nina", name: "Nina Kowalski", sid: "22006077", phone: "07700 900121", course: "BA Film & TV", subject: "Film & TV", month: "Jul 2025", rag: "green", uni: "green", league: "amber", buffer: "track", days: 80, engagement: "full", adviser: "Sinead Byrne", last: "29 Oct", consent: "Email only", suppressed: false, reason: "In further study", next: "No action — ready for the Jisc survey", completion: 100, activity: "In education", answers: [
-    { n: "01", question: "Main activity", answer: "In education", via: "Hosted page" },
-    { n: "02", question: "Course", answer: "MA Documentary, UAL", via: "Hosted page" },
+    { n: "01", question: "Main activity", answer: "In education", via: "Branded page" },
+    { n: "02", question: "Course", answer: "MA Documentary, UAL", via: "Branded page" },
   ] }),
   person({ id: "callum", name: "Callum Wright", sid: "22006088", phone: "07700 900122", course: "BA Business", subject: "Business", month: "Jul 2025", rag: "none", uni: "none", league: "none", buffer: "risk", days: 29, engagement: "read", adviser: "Jas Patel", last: "6 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Read the invite; survey not opened", next: "Survey link goes out by SMS in about 4 hours", completion: 0, activity: "—", answers: [] }),
   person({ id: "yasmin", name: "Yasmin Ali", sid: "22006099", phone: "07700 900123", course: "BSc Nursing", subject: "Nursing", month: "Sep 2025", rag: "amber", uni: "green", league: "green", buffer: "track", days: 90, engagement: "partial", adviser: "Marcus Lee", last: "9 Nov", consent: "WhatsApp · Email", suppressed: false, reason: "Stopped after the salary question", next: "WhatsApp picks the survey up in about 3 hours", completion: 61, activity: "Employed", answers: employed("WhatsApp").slice(0, 3) }),
@@ -260,7 +370,15 @@ export function graduateById(id: string) {
 }
 
 export function campaignById(id: string) {
-  return CAMPAIGNS.find((campaign) => campaign.id === id) ?? null
+  return FLOW_SURVEYS.find((campaign) => campaign.id === id) ?? null
+}
+
+export function sendCampaignById(id: string) {
+  return SEND_CAMPAIGNS.find((campaign) => campaign.id === id) ?? null
+}
+
+export function flowById(id: string) {
+  return FLOWS.find((flow) => flow.id === id) ?? null
 }
 
 export function campaignForBuilder(id: string): Campaign | null {
@@ -269,7 +387,7 @@ export function campaignForBuilder(id: string): Campaign | null {
   if (id !== "draft-new") return null
   return {
     id,
-    name: "Untitled campaign",
+    name: "Untitled Flow Survey",
     cohort: "Not chosen",
     channel: "WhatsApp first",
     status: "Draft",
@@ -304,6 +422,16 @@ export const LISTS = [
   { id: "l3", name: "Creative careers event", members: 64, kind: "List", created: "18 Oct 2026", light: "green" as Rag, progress: 81, ready: 40 },
   { id: "l4", name: "Needs verification", members: 64, kind: "List", created: "3 Nov 2026", light: "red" as Rag, progress: 12, ready: 0 },
 ]
+
+/** Example plan allowance. Not a signed price. */
+export const LIST_ALLOWANCE = 2500
+
+export function uniqueListCount(ids: string[]) {
+  const chosen = LISTS.filter((list) => ids.includes(list.id))
+  if (!chosen.length) return 0
+  if (chosen.length === 1) return chosen[0].members
+  return Math.min(COHORT_SIZE, chosen.reduce((sum, list) => sum + list.members, 0))
+}
 
 export const IMPORTS = [
   { when: "3 Nov 2026, 10:12", file: "Student records export.xlsx", method: "File import", source: "1,800", imported: "1,792", rejected: "8", status: "Completed" },
@@ -407,26 +535,26 @@ export const TICKETS = [
 export const SETUP_STEPS = [
   { title: "Import graduates", detail: "1,792 imported from your records export", done: true, href: "/students/upload" },
   { title: "Invite your team", detail: "5 colleagues, 1 invite waiting", done: true, href: "/settings/users" },
-  { title: "Build your first campaign", detail: "Class of 2025 · 15-month check-in is live", done: true, href: "/campaigns/c25/builder/flow" },
+  { title: "Build your first Flow Survey", detail: "Class of 2025 · 15-month check-in is live", done: true, href: "/flows/surveys/c25/builder/flow" },
   { title: "Verify Jisc window dates", detail: "64 graduates still need a verified date", done: false, href: "/settings/cohorts" },
-  { title: "Brand your hosted page", detail: "Draft v4 waiting to be published", done: false, href: "/hosted-page" },
+  { title: "Your branded page", detail: "Draft v4 waiting to be published", done: false, href: "/hosted-page" },
   { title: "Set up the workload flow", detail: "12 amber graduates match no rule", done: false, href: "/careers/flow" },
 ]
 
 export const PICKUP = [
-  { title: "Nursing · non-completer nudge", meta: "Campaign · 118 graduates", status: "Draft", when: "Started 7 Nov, 22:10", progress: 35, href: "/campaigns/nur/builder" },
-  { title: "PGT 2025 · pilot", meta: "Campaign · 320 graduates", status: "In review", when: "Submitted 6 Nov, 16:02", progress: 80, href: "/campaigns/pgt/builder" },
+  { title: "Nursing · non-completer nudge", meta: "Flow Survey · 118 graduates", status: "Draft", when: "Started 7 Nov, 22:10", progress: 35, href: "/flows/surveys/nur/builder" },
+  { title: "PGT 2025 · pilot", meta: "Flow Survey · 320 graduates", status: "In review", when: "Submitted 6 Nov, 16:02", progress: 80, href: "/flows/surveys/pgt/builder" },
   { title: "Phone-assist queue · 41 graduates", meta: "Careers · your queue", status: "Open", when: "Updated today, 09:02", progress: 48, href: "/careers/phone/joel" },
 ]
 
 export const AGENDA = [
   { time: "09:30", title: "Call back Joel Adeyemi", detail: "Booked by Joel · finish the survey by phone", href: "/careers/phone/joel", action: "Call" },
   { time: "10:30", title: "Call Sam Turner", detail: "Wellbeing-aware call · life satisfaction 3/10", href: "/graduates/sam", action: "Call" },
-  { time: "11:00", title: "42 automatic WhatsApp reminders", detail: "Part-way and unread invites", href: "/campaigns/c25/report", action: "Automatic" },
+  { time: "11:00", title: "42 automatic WhatsApp reminders", detail: "Part-way and unread invites", href: "/flows/surveys/c25/report", action: "Automatic" },
   { time: "12:00", title: "Reply to Kofi Mensah", detail: "Asked for a CV review before 19 Nov", href: "/inbox/kofi", action: "Reply" },
   { time: "14:00", title: "Rebook Amara Okafor", detail: "No answer on 8 Nov · she's free Thursday", href: "/graduates/amara", action: "Rebook" },
   { time: "15:30", title: "Team caseload review", detail: "Weekly · 15 minutes", href: "/careers/team", action: "Meet" },
-  { time: "17:00", title: "18 hosted page links by SMS", detail: "Read the invite, didn't open the survey · automatic", href: "/analytics/deliverability", action: "Automatic" },
+  { time: "17:00", title: "18 branded page links by SMS", detail: "Read the invite, didn't open the survey · automatic", href: "/analytics/deliverability", action: "Automatic" },
 ]
 
 export const FLOW_NODES = [
@@ -457,7 +585,7 @@ export const REVIEW_GROUPS = [
   ] },
   { name: "Timing and access", items: [
     { ok: true, text: "Ends 18 Dec, before the example intervention deadline" },
-    { ok: true, text: "Hosted page contrast is 15.8:1" },
+    { ok: true, text: "Branded page contrast is 15.8:1" },
   ] },
 ]
 
@@ -469,13 +597,13 @@ export const VERSIONS = [
 
 /** Final metric catalogue from portal-v2.html (the last METRICS assignment). */
 export const METRICS = [
-  { id: "progression", name: "Progression", value: "71.4%", delta: "+3.1 pts", rag: "green" as Rag, n: "842 / 842", note: "Highly skilled work or further study.", target: "OfS benchmark 68.0% (placeholder)", offLabel: "aren't yet in highly skilled work or further study" },
-  { id: "skills", name: "Skills use", value: "64.2%", delta: "−1.8 pts", rag: "amber" as Rag, n: "521 / 811", note: "Strongly agree or agree that they use what they learned.", target: "Target 65%", offLabel: "say they aren't using what they learned" },
-  { id: "fit", name: "Future-plan fit", value: "68.9%", delta: "+0.6 pts", rag: "green" as Rag, n: "565 / 820", note: "Strongly agree or agree that their activity fits their plans.", target: "Target 65%", offLabel: "say their activity doesn't fit their plans" },
-  { id: "salary", name: "Median salary band", value: "£27–30k", delta: "unchanged", rag: "amber" as Rag, n: "389 employed", note: "Employed graduates. The share earning £27k or more is 47%. Band only.", target: "Aim: half earning £27k+", offLabel: "earn under £27k" },
-  { id: "response", name: "Response rate", value: "46.8%", delta: "+5.2 pts", rag: "amber" as Rag, n: "842 / 1,800", note: "Fully completed of invited. Below the 50% target, with 39 days left in this example.", target: "Target 50%", offLabel: "haven't completed yet" },
-  { id: "time", name: "Median time to complete", value: "6m 40s", delta: "−0.4 min", rag: "green" as Rag, n: "842 completed", note: "Active time on the survey. Under the 8-minute target.", target: "Target: 60% within 8 min", offLabel: "took longer than 8 minutes" },
-  { id: "need", name: "Need support", value: "43.3%", delta: "−2.1 pts", rag: "red" as Rag, n: "365 / 842", note: "Red or amber of answered. Above the 40% threshold.", target: "Threshold 40%", offLabel: "are red or amber" },
+  { id: "progression", group: "performance" as const, name: "Progression", value: "71.4%", delta: "+3.1 pts", rag: "green" as Rag, n: "842 / 842", note: "Highly skilled work or further study.", target: "OfS benchmark 68.0% (placeholder)", offLabel: "aren't yet in highly skilled work or further study" },
+  { id: "skills", group: "performance" as const, name: "Skills use", value: "64.2%", delta: "−1.8 pts", rag: "amber" as Rag, n: "521 / 811", note: "Strongly agree or agree that they use what they learned.", target: "Target 65%", offLabel: "say they aren't using what they learned" },
+  { id: "fit", group: "performance" as const, name: "Future-plan fit", value: "68.9%", delta: "+0.6 pts", rag: "green" as Rag, n: "565 / 820", note: "Strongly agree or agree that their activity fits their plans.", target: "Target 65%", offLabel: "say their activity doesn't fit their plans" },
+  { id: "salary", group: "performance" as const, name: "Median salary band", value: "£27–30k", delta: "unchanged", rag: "amber" as Rag, n: "389 employed", note: "Employed graduates. The share earning £27k or more is 47%. Band only.", target: "Aim: half earning £27k+", offLabel: "earn under £27k" },
+  { id: "response", group: "completion" as const, name: "Response rate", value: "46.8%", delta: "+5.2 pts", rag: "amber" as Rag, n: "842 / 1,800", note: "Fully completed of invited. Below the 50% target, with 39 days left in this example.", target: "Target 50%", offLabel: "haven't completed yet" },
+  { id: "time", group: "completion" as const, name: "Median time to complete", value: "6m 40s", delta: "−0.4 min", rag: "green" as Rag, n: "842 completed", note: "Active time on the survey. Under the 8-minute target.", target: "Target: 60% within 8 min", offLabel: "took longer than 8 minutes" },
+  { id: "need", group: "performance" as const, name: "Need support", value: "43.3%", delta: "−2.1 pts", rag: "red" as Rag, n: "365 / 842", note: "Red or amber of answered. Above the 40% threshold.", target: "Threshold 40%", offLabel: "are red or amber" },
 ]
 
 export const BENCHMARKS = [
@@ -512,6 +640,19 @@ export const GUIDES = [
 
 export function fmt(value: number) {
   return value.toLocaleString("en-GB")
+}
+
+export type StandingCounts = { red: number; amber: number; green: number }
+
+export function standingFor(lens: "tef" | "uni"): StandingCounts {
+  return lens === "uni" ? LEAGUE_STANDING : { red: COHORT.red, amber: COHORT.amber, green: COHORT.green }
+}
+
+export function needSupportOf(counts: StandingCounts) {
+  const answered = counts.red + counts.amber + counts.green
+  const n = counts.red + counts.amber
+  const pct = (n / answered) * 100
+  return { n, answered, pct, value: `${pct.toFixed(1)}%`, count: `${fmt(n)} / ${fmt(answered)}` }
 }
 
 export function sampleLine() {

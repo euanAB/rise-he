@@ -6,6 +6,7 @@ export type IconName =
   | "students"
   | "traffic"
   | "goals"
+  | "flows"
   | "campaigns"
   | "careers"
   | "inbox"
@@ -84,11 +85,22 @@ export const PORTAL_NAV: NavItem[] = [
     description: "Institution objectives. A target on this page is not an official TEF result.",
   },
   {
+    href: "/flows",
+    label: "Flows",
+    icon: "flows",
+    group: "Action",
+    description: "Triggered sequences and the Flow Survey check-in. Opening a flow does not send anything.",
+    children: [
+      { slug: "", label: "Flows", description: "Triggered sequences. A flow may start or chase a Flow Survey. It never sends the survey link." },
+      { slug: "surveys", label: "Flow Survey", description: "The check-in list. Complete, part-way and Jisc ready live here." },
+    ],
+  },
+  {
     href: "/campaigns",
     label: "Campaigns",
     icon: "campaigns",
     group: "Action",
-    description: "Survey outreach. Opening a campaign does not send anything.",
+    description: "Omnichannel sends. Opening a campaign does not send anything.",
   },
   {
     href: "/careers",
@@ -117,7 +129,7 @@ export const PORTAL_NAV: NavItem[] = [
   },
   {
     href: "/hosted-page",
-    label: "Hosted page",
+    label: "Branded page",
     icon: "hosted",
     group: "Action",
     description: "The survey page graduates see, and the branding around it.",
@@ -146,7 +158,7 @@ export const PORTAL_NAV: NavItem[] = [
       { slug: "institution", label: "Institution", description: "The university name, UKPRN and timezone." },
       { slug: "users", label: "Users & roles", description: "Who can sign in, and the 90-day lock. The lock cannot be switched off." },
       { slug: "cohorts", label: "Cohorts & timing", description: "A rollup of each list's Jisc window. Edit the dates on the list." },
-      { slug: "branding", label: "Branding & domain", description: "Logo, survey domain and the hosted-page look." },
+      { slug: "branding", label: "Branding & domain", description: "Logo, survey domain and the branded page look." },
       { slug: "security", label: "Security & SSO", description: "Single sign-on and sign-in rules." },
       { slug: "data", label: "Data & GDPR", description: "Consent, retention and subject-access requests." },
       { slug: "audit", label: "Audit", description: "An append-only record of changes. Rows are not edited or deleted." },
@@ -171,7 +183,7 @@ export const METRIC_IDS = ["progression", "skills", "fit", "salary", "response",
 
 export const BUILDER_STEPS: NavChild[] = [
   { slug: "", label: "Setup guide", description: "Six steps before anything can be approved." },
-  { slug: "goals", label: "Goals", description: "University objectives this campaign is measured against." },
+  { slug: "goals", label: "Goals", description: "University objectives this Flow Survey is measured against." },
   { slug: "flow", label: "Flow", description: "The journey from invite to thank-you." },
   { slug: "logic", label: "Survey logic", description: "Which questions are asked, and when." },
   { slug: "schedule", label: "Schedule", description: "Dates computed from the Jisc window." },
@@ -182,7 +194,7 @@ export const BUILDER_STEPS: NavChild[] = [
 
 export const REPORT_TABS: NavChild[] = [
   { slug: "", label: "Summary", description: "Completion and where answers were given." },
-  { slug: "people", label: "People", description: "Graduates in this campaign." },
+  { slug: "people", label: "People", description: "Graduates in this Flow Survey." },
   { slug: "results", label: "Results", description: "Answers to the questions that were asked." },
   { slug: "responses", label: "Responses", description: "Individual answers, with their origin." },
   { slug: "final", label: "Final report", description: "A draft narrative. It is not an official TEF statement." },
@@ -213,11 +225,11 @@ export function nestedHref(base: string, child: NavChild) {
 }
 
 export function builderHref(campaignId: string, slug = "") {
-  return slug ? `/campaigns/${campaignId}/builder/${slug}` : `/campaigns/${campaignId}/builder`
+  return slug ? `/flows/surveys/${campaignId}/builder/${slug}` : `/flows/surveys/${campaignId}/builder`
 }
 
 export function reportHref(campaignId: string, slug = "") {
-  return slug ? `/campaigns/${campaignId}/report/${slug}` : `/campaigns/${campaignId}/report`
+  return slug ? `/flows/surveys/${campaignId}/report/${slug}` : `/flows/surveys/${campaignId}/report`
 }
 
 export function graduateHref(graduateId: string, slug = "") {
@@ -257,7 +269,7 @@ export function resolveMetricId(id: string) {
 export function portalPaths() {
   const campaignId = "c25"
   const graduateId = "amara"
-  const paths = ["/", "/traffic-lights", "/goals", "/campaigns", "/inbox", "/hosted-page", "/notifications", "/support"]
+  const paths = ["/", "/traffic-lights", "/goals", "/flows", "/flows/surveys", "/campaigns", "/campaigns/dropin", "/campaigns/dropin/report", "/campaigns/event-reminder", "/flows/jisc-date", "/flows/clicked-noreply", "/inbox", "/hosted-page", "/notifications", "/support"]
   for (const item of PORTAL_NAV) {
     if (!item.children) continue
     for (const child of item.children) paths.push(childHref(item, child))

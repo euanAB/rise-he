@@ -4,7 +4,7 @@
 >
 > **Prepared:** Sunday 15 November 2026 (Europe/London) for Euan McGinness.
 > **Repo path:** `docs/webportal-project.md` (Windows: `C:\Users\euanm\CODING\RISE HE\docs\webportal-project.md`).
-> **Last updated:** Sunday 15 November 2026 (Europe/London), after the recorded call with Mo (Mohammed Yakub). Changes from that call are tagged [Call with Mo, 15 Nov 2026 (recording)] and indexed in §11B.
+> **Last updated:** Monday 21 December 2026 (Europe/London). Flow Survey is the check-in product. The builder uses 2026 HE Version 3. Flow opens on Questions: one column of question cards, edited in place like a familiar form builder, with Logic map and Messages one click away. Campaigns and Flows are included outreach tools. Earlier call items stay tagged [Call with Mo, 15 Nov 2026 (recording)] and indexed in §11B.
 > **Status:** requirements to build. Nothing here is live software, a signed price, a selected vendor, or permission to send messages, import real graduate data, buy services or deploy.
 
 ---
@@ -16,7 +16,7 @@
 1. **This brief** (it reconciles everything below and flags conflicts).
 2. `docs/source/RISE-HE-University-Admin-FINAL-Specification.md`: the 9 Nov 2026 university-admin spec (copy from REFS, see §11.4). Its **Appendix S** holds the verbatim survey wording.
 3. `docs/source/rise-he-cursor-build-spec.md`: the 8 Nov 2026 production build spec. Sections 1–12 are normative; its Appendix A gives the detailed acceptance tests.
-4. `docs/design/portal-v2.html` is the **visual source of truth** (decision of 15 Nov 2026, `docs/DECISIONS.md`). Navigation follows portal-v2 (Home, Analytics, Students, Traffic lights, Goals, Campaigns, Careers, …), and the brief's older page names are route aliases. The older `docs/design/rise-he-portal-upgraded.html` is **archive only**. It was the earlier visual source (41-screen static click-through, SHA256 `7d203048dbd088989ba2933a79302cb934239824eae8db8b04ebe845b4951f46`). Copy its **look, layout, labels and screen structure**. Do **not** copy its numbers, which are synthetic and in places internally inconsistent (see §9.4).
+4. `docs/design/portal-v2.html` is the **visual source of truth** (decision of 15 Nov 2026, `docs/DECISIONS.md`). Navigation follows portal-v2 (Home, Analytics, Students, Traffic lights, Goals, Flows, Campaigns, Careers, …), and the brief's older page names are route aliases. Flows has children Flows and Flow Survey. The older `docs/design/rise-he-portal-upgraded.html` is **archive only**. It was the earlier visual source (41-screen static click-through, SHA256 `7d203048dbd088989ba2933a79302cb934239824eae8db8b04ebe845b4951f46`). Copy its **look, layout, labels and screen structure**. Do **not** copy its numbers, which are synthetic and in places internally inconsistent (see §9.4).
 5. The Pulse UI kit (`REFS\02-pulse-ui-kit\pulse-ui-kit\`), for styling tokens and components only.
 
 ### 0.2 Source tags used throughout
@@ -71,7 +71,9 @@ The brief was compiled from:
 - **Post-study analytics as the default lens.** This means the TEF post-study indicators: **progression, use of skills, earnings** (§5.1) [REQ-CHAT; OfS method 2026]. The views break down by institution, subject and year, with benchmarks.
 - **Separate individual support traffic lights (RAG)**: a TEF lens, a league-table lens and an optional overall signal. Each light shows its reasons and suggested next actions [REQ-CHAT 7 Nov; MOCK].
 - **A Careers CRM workspace for advisers.** It holds overview numbers, a prioritised queue, a personal caseload and an allocation flow. Calls, emails and WhatsApp are logged, and AI captures and collates contact information [REQ-MEM 8 Nov].
-- **A campaign and flow builder** (Klaviyo-like), white-label hosted survey pages, stage reminders and cross-channel resume [REQ-CALL 8 Nov].
+- **Flow Survey**, the check-in product universities buy: ask graduates the right questions, keep them answering across WhatsApp, SMS and the branded page, and turn those answers into completion, traffic lights, TEF proxies and Jisc ready. This is the current campaign builder, moved. Setup guide, Goals, questions, survey logic, messages, schedule, preview, review, versions, reports, resume, HE wording review and cost range all stay. [REQ-CALL 8 Nov; Flow Survey split, 20 Dec 2026]
+- **Campaigns**, included omnichannel sends: several paths, several audiences, several messages, every enabled channel, over several days. Single message stays as one path with one message. Campaigns never collect survey answers and never send the survey link.
+- **Flows**, included triggered sequences: trigger, filters, delays, splits, messages and careers actions. A Flow may start or chase a Flow Survey. The Flow Survey then sends its own invite, reminder and resume messages. Flows never send the survey link.
 - **A right-docked AI assistant** ("RISE HE Assistant") styled like Klaviyo Composer [REQ-MEM 8 Nov].
 - **Admin**: settings, users and roles, SSO, the 90-day lock, cohorts and timing buffers, branding and domains, GDPR, audit and billing [REQ-CALL 8 Nov; MOCK].
 
@@ -315,7 +317,7 @@ erDiagram
 | **CourseCah2Mapping** (per tenant) [Call with Mo, 15 Nov 2026 (recording)] | `tenant_id`, `course_name` (normalised), `course_code` (optional internal code), `cah2_code`, `source` (`client_file`/`manual`/`suggested`), `confirmed_by`, `confirmed_at`, `version` | Universities map internal courses to CAH2 sector subjects. One course maps to exactly one CAH2 code per mapping version. A suggested mapping never takes effect until a person confirms it |
 | **List** [Chat, 16 Nov 2026] | `name`, `kind` (`cohort`/`manual`), `jisc_window_opens` (date, the list's W), `jisc_source` (text), `verification_state` (`unverified`/`verified`), `last_contact_on` (date; do not contact this list after), `created_at` | A list is what a campaign can send to. Each list has its own allowance from the plan. Dates are edited on the list's settings page |
 | **ListMembership** | `graduate_id`, `list_id` | A graduate may be on more than one list and counts once toward each list. The mockup line "2026 cohort · Main survey wave · Careers support" is these memberships |
-| **ConsentRecord / Suppression** | `graduate_id`, `channel` (`email`/`whatsapp`/`phone`/`all`), `purpose`, `lawful_basis`, `status` (`granted`/`withdrawn`/`suppressed`), `source` (import/hosted page/staff/inbound STOP), `captured_at`, `evidence` | Channel preference ≠ consent [MOCK set-gdpr] |
+| **ConsentRecord / Suppression** | `graduate_id`, `channel` (`email`/`whatsapp`/`phone`/`all`), `purpose`, `lawful_basis`, `status` (`granted`/`withdrawn`/`suppressed`), `source` (import/branded page/staff/inbound STOP), `captured_at`, `evidence` | Channel preference ≠ consent [MOCK set-gdpr] |
 | **BufferStatus** (derived, stored for querying) | `graduate_id`, `campaign_id`, `W`, `I`, `campaign_start`, `campaign_end`, `runway_days`, `status` (`needs_verification`/`on_track`/`at_risk`/`overdue`/`completed`), `reason`, `timing_policy_version`, `computed_at` | §5.3 |
 
 ### 3.4 Surveys, campaigns, answers
@@ -324,19 +326,25 @@ erDiagram
 
 | Entity | Key fields | Notes |
 |---|---|---|
-| **Survey** | `name` (e.g. "2026 HE V2") | Template library ("View library") |
+| **Survey** | `name` (e.g. "2026 HE V3") | Template library ("View library") |
 | **SurveyVersion** | `survey_id`, `version`, `status` (`draft`/`published`/`retired`), `published_at`, `published_by`, `he_specialist_reviewed bool`, `review_note` | Publishing never rewrites historical answers |
-| **QuestionVersion** | `key` (e.g. `activity`, `empType`, `salary`, `useSkills`, `fitPlans`, `life`), `type` (`choice`/`text`/`scale`/`likert`), `text`, `dynamic_text_rule` (e.g. `activityNoun`), `options[]` (`value`, `label`), `metric_tags[]` (e.g. `progression_input`, `skills_use`, `future_fit`, `earnings_band`) | Seeded from Appendix S |
+| **QuestionVersion** | `key` (e.g. `activity`, `empType`, `salary`, `useSkills`, `fitPlans`, `life`), `type` (`choice`/`text`/`scale`/`likert`), `purpose` (`regulation`/`feedback`/`general`/`business_intel`), `text`, `dynamic_text_rule` (e.g. `activityNoun`), `options[]` (`value`, `label`), `metric_tags[]` (e.g. `progression_input`, `skills_use`, `future_fit`, `earnings_band`) | Seeded from Appendix S. `regulation` is the TEF or league-table set. A new blank question starts as `general` |
 | **BranchRule** | `from_question_key`, `condition` (JSON: equals / in / ≥), `to_question_key`, `order` | Plain-language rendering: "If answer is X, then ask Y" |
-| **Campaign** | `name`, `cohort_id`, `list_ids[]`, `kind` (`main_wave`/`continuation`/`phone_followup`/`pilot`/`warm_up`/`baseline`/`follow_up`), `channel_strategy` (`hosted_page`/`hosted_page+whatsapp`/`whatsapp`/`careers_phone`/`email+whatsapp`/`email`), `status` (`draft`/`in_review`/`approved`/`live`/`paused`/`closed`/`archived`), `starts_on`, `ends_on`, `completion_target int`, `budget_allowance`, `current_version_id` | Mockup statuses: Live / Draft / Closed. Audience is the unique graduates across `list_ids`. That count cannot pass `Plan.list_allowance` |
-| **CampaignVersion** | `campaign_id`, `version`, `survey_version_id`, `flow_graph` jsonb (nodes/edges, see §4.8), `audience_filter` jsonb, `templates` (email/WhatsApp ids), `reminder_policy` (cooldown, cap, quiet hours), `routing_policy` (§5.6), `approved_by`, `approved_at` | An approved live version is immutable |
-| **CampaignMember** | `campaign_id`, `graduate_id`, `engagement_state` (see §5.5), `invited_at`, `first_click_at`, `started_at`, `completed_at`, `excluded_reason` | |
-| **SurveyState** | unique (`tenant`, `graduate`, `campaign`, `survey_version`); `position_question_key`, `next_question_key`, `answered_count`, `applicable_count`, `progress_pct`, `last_channel`, `status` (`not_started`/`partial`/`complete`/`opted_out`/`cancelled`), `last_inbound_whatsapp_at`, `wa_window_expires_at` | One shared state across web, WhatsApp and phone [SPEC-8NOV §3.5] |
-| **CurrentAnswer** | unique (`tenant`, `graduate`, `campaign`, `survey_version`, `question_key`); `value` jsonb, `answer_origin` (enum below), `transport` (`web`/`whatsapp`/`email`/`phone`), `ingest_method` (`native`/`file_import`/`live_connection`), `actor` (`student`/`staff`/`system`), `assisted_by` (membership id; **required** for CAREERS_*), `current_revision_id`, `missing_origin_evidence bool` | [SPEC-8NOV §8] |
+| **FlowSurvey** | `name`, `cohort_id`, `list_ids[]`, `kind` (`main_wave`/`continuation`/`phone_followup`/`pilot`/`warm_up`/`baseline`/`follow_up`), `channel_strategy` (`hosted_page`/`hosted_page+whatsapp`/`whatsapp`/`careers_phone`/`email+whatsapp`/`email`), `status` (`draft`/`in_review`/`approved`/`live`/`paused`/`closed`/`archived`), `starts_on`, `ends_on`, `completion_target int`, `budget_allowance`, `current_version_id` | The check-in. Demo ids stay `c25`, `c24`, `pgt`, `nur`. Audience is the unique graduates across `list_ids`. That count cannot pass `Plan.list_allowance`. Only Flow Survey sends survey messages, and every survey message includes the survey link |
+| **FlowSurveyVersion** | `flow_survey_id`, `version`, `survey_version_id`, `flow_graph` jsonb (nodes/edges), `audience_filter` jsonb, `templates` (email/WhatsApp ids), `reminder_policy` (cooldown, cap, quiet hours), `routing_policy` (§5.6), `approved_by`, `approved_at` | An approved live version is immutable |
+| **FlowSurveyMember** | `flow_survey_id`, `graduate_id`, `engagement_state` (see §5.5), `invited_at`, `first_click_at`, `started_at`, `completed_at`, `excluded_reason` | |
+| **Campaign** | `name`, `purpose` (required), `kind` (`omnichannel`/`single_message`), `status` (`draft`/`in_review`/`approved`/`live`/`paused`/`closed`/`archived`), `starts_on`, `ends_on`, `current_version_id` | Omnichannel send. Paths, audiences, messages and follow-ups live on the version. Never collects survey answers. Never sends the survey link. Cap for this build: 5 paths and 12 messages |
+| **CampaignVersion** | `campaign_id`, `version`, `paths` jsonb, `messages` jsonb, `follow_ups` jsonb, `audience_filter` jsonb, `approved_by`, `approved_at` | An approved live version is immutable |
+| **CampaignMember** | `campaign_id`, `graduate_id`, `path_id`, `delivery_state` (`delivered`/`clicked`/`failed`/`opted_out`/`pending`), `excluded_reason` | Send report only. A click never creates an answer |
+| **Flow** | `name`, `trigger` (`added_to_list`/`campaign_clicked`/`campaign_not_clicked`/`jisc_date_approaching`), `status` (`draft`/`in_review`/`approved`/`live`/`paused`/`closed`/`archived`), `current_version_id` | Triggered sequence. Never sends the survey link |
+| **FlowVersion** | `flow_id`, `version`, `graph` jsonb (trigger, filters, delays, splits, messages, careers actions, Start Flow Survey, Chase Flow Survey), `approved_by`, `approved_at` | An approved live version is immutable |
+| **FlowMember** | `flow_id`, `graduate_id`, `entered_at`, `current_step`, `status` | |
+| **SurveyState** | unique (`tenant`, `graduate`, `flow_survey`, `survey_version`); `position_question_key`, `next_question_key`, `answered_count`, `applicable_count`, `progress_pct`, `last_channel`, `status` (`not_started`/`partial`/`complete`/`opted_out`/`cancelled`), `last_inbound_whatsapp_at`, `wa_window_expires_at` | Rekeyed from `campaign` to `flow_survey`. One shared state across web, WhatsApp and phone [SPEC-8NOV §3.5]. `applicable_count` and `progress_pct` use regulation questions that are still on the flow and on this graduate's branch. `status` is `complete` when every one of those is answered. Feedback, general and business intel do not hold `progress_pct` below 100 |
+| **CurrentAnswer** | unique (`tenant`, `graduate`, `flow_survey`, `survey_version`, `question_key`); `value` jsonb, `answer_origin` (enum below), `transport` (`web`/`whatsapp`/`email`/`phone`), `ingest_method` (`native`/`file_import`/`live_connection`), `actor` (`student`/`staff`/`system`), `assisted_by` (membership id; **required** for CAREERS_*), `current_revision_id`, `missing_origin_evidence bool` | Rekeyed from `campaign` to `flow_survey`. [SPEC-8NOV §8] |
 | **AnswerRevision** | immutable; `current_answer_id`, `value`, `answer_origin`, `transport`, `actor`, `assisted_by`, `created_at` | Never counted as an extra answer |
-| **ResumeToken** | `campaign_member_id`, `token_hash`, `expires_at`, `revoked_at`, `last_used_at` | Opaque per-student URL |
+| **ResumeToken** | `flow_survey_member_id`, `token_hash`, `expires_at`, `revoked_at`, `last_used_at` | Opaque per-student URL. Rekeyed from campaign member to Flow Survey member |
 
-`answer_origin` enum: `HOSTED_PAGE`, `WHATSAPP_AUTOMATED`, `CAREERS_PHONE_ASSISTED`, `CAREERS_EMAIL_ASSISTED`, `CAREERS_WHATSAPP_ASSISTED`, plus `UNKNOWN`, which is **allowed only for imported historical rows with `missing_origin_evidence = true`; reject it on new answers**. The mockup "Answered via" labels map as: Hosted page = HOSTED_PAGE, Automated WhatsApp = WHATSAPP_AUTOMATED, Careers phone = CAREERS_PHONE_ASSISTED, and the Careers channel card also shows "Careers email" and "Careers WhatsApp".
+`answer_origin` enum: `HOSTED_PAGE`, `WHATSAPP_AUTOMATED`, `CAREERS_PHONE_ASSISTED`, `CAREERS_EMAIL_ASSISTED`, `CAREERS_WHATSAPP_ASSISTED`, plus `UNKNOWN`, which is **allowed only for imported historical rows with `missing_origin_evidence = true`; reject it on new answers**. The mockup "Answered via" labels map as: Branded page = HOSTED_PAGE, Automated WhatsApp = WHATSAPP_AUTOMATED, Careers phone = CAREERS_PHONE_ASSISTED, and the Careers channel card also shows "Careers email" and "Careers WhatsApp".
 
 ### 3.5 Signals (RAG) and outcomes
 
@@ -403,13 +411,13 @@ The mockup has **41 screens** (48 anchor sections; the 7 Settings sub-panels sit
 |---|---|---|---|
 | 1 | Dashboard | `#dashboard` (default) | `/` → `/dashboard` |
 | 2 | Reports (overview) | `#reports` | `/reports` |
-| 3–6 | Campaign report × 4 | `#rep-c1` … `#rep-c4` | `/reports/campaigns/[id]` |
+| 3–6 | Flow Survey report × 4 | `#rep-c1` … `#rep-c4` | `/flows/surveys/[id]/report` |
 | 7 | Profiles | `#profiles` | `/profiles` |
 | 8 | Traffic lights | `#lights` | `/traffic-lights` |
 | 9–32 | Graduate record × 24 (G2026-0001…0024) | `#r-G2026-00NN` | `/profiles/[graduateId]` (tabs: overview, responses, journey, audit) |
-| 33 | Campaigns | `#campaigns` | `/campaigns` |
-| 34 | Campaign builder | `#builder` | `/campaigns/[id]/builder` |
-| 35 | WhatsApp preview | `#wapreview` | `/campaigns/[id]/preview/whatsapp` |
+| 33 | Campaigns (omnichannel sends) | `#campaigns` | `/campaigns` |
+| 34 | Flow Survey builder | `#builder` | `/flows/surveys/[id]/builder` |
+| 35 | WhatsApp preview | `#wapreview` | `/flows/surveys/[id]/preview/whatsapp` |
 | 36 | Careers · Overview | `#careers` | `/careers` |
 | 37 | Careers · Allocation flow | `#alloc` | `/careers/allocation` |
 | 38 | Careers · My caseload | `#caseload` | `/careers/caseload` |
@@ -417,7 +425,7 @@ The mockup has **41 screens** (48 anchor sections; the 7 Settings sub-panels sit
 | 40 | Settings (Institution · Users & roles · Cohorts & timing · Branding & domain · Security & SSO · Data & GDPR · Audit log) | `#settings` + `#set-*` | `/settings/{institution,users,cohorts,branding,security,data,audit}` |
 | 41 | Billing (Overview · Payments & invoices · Preferences) | `#billing` | `/billing/{overview,invoices,preferences}` |
 
-**Sidebar order (mockup, confirmed design):** 1 Dashboard · 2 Reports · 3 Profiles · 4 Traffic lights · 5 Campaigns · 6 Careers · *(separator)* · 7 Settings · 8 Billing.
+**Sidebar order (portal-v2, 20 Dec 2026):** Home · Analytics · Students · Traffic lights · Goals · Flows (Flows, Flow Survey) · Campaigns · Careers · Inbox · Branded page · Settings · Billing.
 - The **six main tabs confirmed by Euan on 8 Nov** were Dashboard, Profiles, Campaigns, Careers, Settings and Billing [REQ-MEM 8 Nov].
 - **Reports** and **Traffic lights** were added on the 9 Nov call [REQ-CALL 9 Nov].
 - The permanent order is [OPEN] (ADMIN-9NOV §10.1). Build the sidebar from a config array so the order can change without code changes.
@@ -426,7 +434,9 @@ The mockup has **41 screens** (48 anchor sections; the 7 Settings sub-panels sit
 - **Upload graduate data / Import wizard:** Profiles → "Upload graduate data" (§4.6.1).
 - **Student linking / dedupe review:** Profiles → Import → Linking (§4.6.2).
 - **Live connection:** Settings → Data & GDPR (§4.13.6) [OPEN scope].
-- **Campaign create wizard / review & approve:** Campaigns (§4.9.1).
+- **Flow Survey create / review & approve:** Flows → Flow Survey (§4.10).
+- **Omnichannel Campaign create / review & approve:** Campaigns (§4.9).
+- **Triggered Flow create / canvas:** Flows (§4.10A).
 - **Manual outreach composer (non-completers):** Careers (§4.12.5).
 - **Phone-assisted completion queue and answer-entry form:** Careers and the graduate record (§4.12.6).
 - **Careers Team Analytics:** Careers → new sub-tab "Team analytics" (§4.12.7).
@@ -450,8 +460,8 @@ Layout from the mockup [MOCK]. Desktop grid: **left rail 180 px | main (fluid, c
 **Left rail (sidebar):**
 - **Brand block** at top: small RISE HE logo (32 px rounded square) + "RISE HE Portal" + tenant display name (mockup "Northbridge Institute").
 - **Global search** sits under the brand block and above Home. The field says Search. `Ctrl+K` or `/` focuses it. An empty field lists create actions and recent queries. Typing searches the catalogue. Choosing a result only opens the screen. [Euan, 15 Nov 2026]
-- The menu has three desktop states. **Rail** (default, 60px) shows icons. **Preview** opens the full menu on hover and pushes the page aside, so the menu never covers the content. **Open** pins that same width. The pinned width can be dragged from 200 to 400px. There is no Insight or Action label. The Ask RISE prompt card sits above Notifications when the menu is previewed or pinned, and is hidden on the icon rail. The card and the search field grow and shrink on the same 420ms curve as the menu. Notifications and Support stay in the footer. [Euan, 16 Nov 2026]
-- **Nav items** with lucide-style icons: Dashboard, Reports, Profiles, Traffic lights, Campaigns, Careers | separator | Settings, Billing.
+- The menu has three desktop states. **Rail** (default, 60px) shows icons. **Preview** opens the full menu on hover and pushes the page aside, so the menu never covers the content. **Open** pins that same width. The pinned width can be dragged from 200 to 400px. There is no Insight or Action label. The Ask RISE prompt card sits above Notifications when the menu is previewed or pinned, and is hidden on the icon rail. The search field grows and shrinks on the same 420ms curve as the menu. The prompt card waits until that open is underway, then rises in with the full question showing. A later question fades the words only. Notifications and Support stay in the footer. [Euan, 16 Nov 2026; prompt card, 24 Nov 2026]
+- **Nav items** with lucide-style icons: Home, Analytics, Students, Traffic lights, Goals, Flows, Campaigns, Careers, Inbox, Branded page, Settings, Billing. Flows opens Flows and Flow Survey.
   - Active item uses `bg-sidebar-accent`; hover uses a tint; focus-visible shows a 2 px ring.
   - Items the user's role cannot access are **hidden**, e.g. Billing role sees only Billing; Careers sees Dashboard, Profiles (scoped), Traffic lights (scoped) and Careers.
 - **Footer**: avatar initials (e.g. "RP"), name ("Dr R. Patel") and role ("University admin").
@@ -464,7 +474,7 @@ Layout from the mockup [MOCK]. Desktop grid: **left rail 180 px | main (fluid, c
 
 **Right dock: "RISE HE Assistant"** (§4.17). Present on every page with page-specific context and suggested prompts.
 
-**Page header pattern.** The title (about 20px/600) and the page actions live in the top bar. There is no eyebrow, no second title band, and no purpose sentence under the title. The page content starts under the bar. The graduate record still has its tool rows (lights, phone, channel buttons) under the bar; the person's name is the top-bar title. [Euan, 16 Nov 2026]
+**Page header pattern.** The title (about 20px/600) and the page actions live in the top bar. Those actions are 32px tall, 13px, with an 8px gap and a light outline; the navy action is last, and a view switch is one joined control. When the actions do not fit beside the title, the outlined actions fold into a **More** menu, right to left, until the title has room. The navy action never folds. A cost chip folds last, so its "Example" label is never cut. Nothing overlaps the title. There is no eyebrow, no second title band, and no purpose sentence under the title. The page content starts under the bar. The graduate record still has its tool rows (lights, phone, channel buttons) under the bar; the person's name is the top-bar title. Home has no bar. [Euan, 16 Nov 2026; heading controls, 24 Nov 2026]
 
 **Global states (apply to every data view):**
 - **Loading:** skeletons for cards, tables and charts (Pulse `skeleton.tsx`). Never show a spinner-only blank page.
@@ -481,14 +491,18 @@ Layout from the mockup [MOCK]. Desktop grid: **left rail 180 px | main (fluid, c
 
 Purpose: the analyst's summary first, then a route into individuals (the "individual USP path") [REQ-CHAT 7 Nov; MOCK].
 
+**Home page** [Euan, 24 Nov 2026]. Home is the executive start. The top bar is hidden on Home only: no greeting, campaign picker, Note, note count, Tours, Ask RISE button, or university crest. Those stay on every other page, and the icon sidebar stays. The first screen is the ask: the connected pill, **How can I help today, Euan?**, the ask field, the four action cards and the four suggestion chips, on a lilac, peach and mint wash that fades before the next section. The empty ask field fades between four real questions, and Tab fills the one on screen. Under that is **Pick up where you left off**, which collapses, with three items and no counts: Nursing nudge (draft), PGT 2025 (in review), and the phone-assist queue (open). Each card is a title, a status word, a pill and a date. Below that is a **Check-in summary** for 20 Oct – 9 Nov 2026, compared with Class of 2024 at the same campaign day: 842 fully completed (46.8% of 1,800), 0.47 completions per person invited, and the same 842 split by route (branded page 512, WhatsApp automated 268, careers-assisted 62, SMS not used). Then the campaigns in this window, and the four sent messages with how many people completed after each one. Those message counts are not a split of the 842. A line links to the 64 graduates who still need a verified Jisc date. The summary is example data, and these completions are the RISE check-in, not an official TEF figure. TEF outlook, University objectives, Overall, Jisc survey ready, Get started, the graduate outcomes summary, the KPI cards and the charts are not on Home. They stay on Analytics, Traffic lights, Goals and Campaigns. The four action cards and the chips open Ask RISE. Nothing is sent from Home.
+
+**Home response rates** [Euan, 16 Nov 2026]. Withdrawn from Home the same evening: the organisation strip is four cards again, and this fifth card is not shown. The measure remains defined for later use. The withdrawn card was Response rates, after Jisc survey ready. It followed the campaign in the top bar. The figure is the share of everyone in that campaign who answered positively on both Progression and Use of skills. People who have not answered stay in the denominator. Earnings is not part of this count. A partial check-in counts only when both questions are already answered and positive. The lamp reads green at 60% or above, amber from 50%, and red below. There is no target mark. Class of 2024 has no check-in answers in the example, so that campaign shows no percentage. All campaigns adds Class of 2025, PGT 2025 and the nursing nudge, and says Class of 2024 is left out. The Overall card's Response rate line stays the completion figure. Goals keeps four cards. The home card opens Analytics → Metrics on the TEF lens.
+
 **Header:**
 - eyebrow "{TENANT} · {ROLE}"
 - H1 greeting **"Good morning, {title surname}"**. Make it time-of-day aware (morning/afternoon/evening) [DESIGN-ADD].
 - subtitle "Your graduate-outcomes overview for the {cohort} cohort." In demo tenants it also says "All figures are synthetic example data."
 
 **Controls:**
-1. **Campaign selector** (custom dropdown, `csel`):
-   - Options: "All campaigns ({n})" with total completions, then each campaign with its completed count. Mockup values: "2026 HE V2 · Main survey wave — 1,000 completed", "Non-completers · WhatsApp continuation — 104", "Careers phone-assisted follow-up — 58", "Postgraduate pilot · Hosted page — 172".
+1. **Flow Survey selector** (custom dropdown, `csel`). Outcome figures follow Flow Survey:
+   - Options: "All campaigns ({n})" with total completions, then each campaign with its completed count. Mockup values: "2026 HE V2 · Main survey wave — 1,000 completed", "Non-completers · WhatsApp continuation — 104", "Careers phone-assisted follow-up — 58", "Postgraduate pilot · Branded page — 172".
    - In the mockup, choosing an entry jumps to that campaign's report (`#rep-cN`; "All campaigns" → `#reports`).
    - Production: selecting a campaign re-scopes **all** dashboard metrics in place, kept in the URL query (`?campaign=`), and offers an "Open report" link [ADMIN-9NOV UF-29: "Filter dashboard to a campaign"].
    - Add filters [ADMIN-9NOV §4 REQ-NAV-01 — PROD]: cohort, subject, graduation year, traffic-light / buffer status. Place them as chips beside the selector.
@@ -551,6 +565,8 @@ Purpose: the analyst's summary first, then a route into individuals (the "indivi
 
 **AI dock context:** "Using this page · Cohort overview". Suggested prompts: "Which subjects need attention?", "Draft a board summary". Example answer: "Film & media is 7.4 pp below the comparator on progression — the largest gap. 184 graduates are Amber or Red overall; 53 are Red."
 
+**Home ask cards** [Euan, 16 Nov 2026]. The four cards under the ask field open Ask RISE, with the questions already written for them. Nothing is sent.
+
 ### 4.2A Analytics → benchmark views (Overall · Subject · population red shares) [Call with Mo, 15 Nov 2026 (recording)]
 
 **Where it lives.** In portal-v2 navigation this belongs under **Analytics** (tabs Dashboards · Metrics · **Benchmarks** · Deliverability · Custom reports). Recommended placement [REC]: Analytics → Benchmarks gets two sub-tabs, **"1. Overall performance against benchmark"** and **"Subject"**, with the population red-share panel at the bottom of both. The Home/Dashboard keeps a compact version of the three bubbles linking here. The call did not fix the route; only the content and layout below were agreed.
@@ -589,15 +605,29 @@ Purpose: the analyst's summary first, then a route into individuals (the "indivi
 - **Headline stat, largest and first:** **"% where Progression AND at least one other indicator are red"** (§5.1.8), with count / n and a one-line caption explaining the rule.
 - It honours the active subject filter. Clicking a stat opens Traffic lights pre-filtered to those graduates [DESIGN-ADD].
 
+### 4.2B Analytics → Metrics (`/analytics/metrics`) [Euan, 16 Nov 2026]
+
+This is the Head of Graduate Outcomes overview: where the university stands now. It is two sections. A light here is not an official TEF grade or a league rank.
+
+**Performance.** A control labelled Goals: **TEF**, **League table**, **Both**. Both is the default when `?lens=` is absent. The address stores `?lens=tef` or `?lens=uni`. The control changes only the support standing:
+
+- TEF: 127 red, 238 amber, 477 green of 842 answered. Need support is 365 / 842, **43.3%**.
+- League table: 98 red, 271 amber, 473 green of the same 842. Need support is 369 / 842, **43.8%**.
+- Both: the two standings, kept apart.
+
+Red is the large figure. Amber and green sit beside it. Progression, skills use, future-plan fit and median salary stay the shared early proxies. They are not a second league-table score. Need support follows the lens. Opening a performance row leaves the query off, except Need support, which keeps `?lens=` when the lens is not Both.
+
+**Completion.** This section does not follow the lens. The large figure is **842 fully completed of 1,800 invited**. A chart shows that split as a percentage of invited: fully completed 842 (**46.8%**), part-way 213 (**11.8%**), not started 745 (**41.4%**). Response rate and median time to complete sit here as the extra information. They are not rows in the performance table.
+
 ### 4.3 Reports (`#reports`)
 
 **Header:**
 - eyebrow "INSTITUTION ADMIN · REPORTS"
 - H1 "Reports"
-- subtitle "Key metrics across your portal and a report for every campaign."
+- subtitle "Key metrics across your portal and a report for every Flow Survey."
 
 **Controls:**
-- **Campaign selector:** same component as the Dashboard.
+- **Flow Survey selector:** same component as the Dashboard. Outcome figures follow Flow Survey. Deliverability can still show send figures, labelled by Campaign, Flow or Flow Survey.
 - **"Export summary CSV"** (disabled in demo). Production: permissioned, audited export of the summary metrics with methodology version, filters and as-of.
 
 **KPI cards (5):**
@@ -631,14 +661,17 @@ Purpose: the analyst's summary first, then a route into individuals (the "indivi
 
 **AI context:** "Using this page · All campaigns". Prompts: "Compare campaign completion rates", "Explain the denominators".
 
-### 4.4 Campaign report (`#rep-c1…c4`, one per campaign)
+### 4.4 Flow Survey report (`#rep-c1…c4`, one per Flow Survey)
 
 **Header:**
 - "← Reports" back link
-- eyebrow "CAMPAIGN REPORT · {CHANNEL}"
+- eyebrow "FLOW SURVEY REPORT · {CHANNEL}"
 - H1 campaign name
 - date window (e.g. "14 Sep 2026 – 30 Nov 2026") + status badge
 - "Export report CSV" (disabled in demo)
+- "View flow" opens that Flow Survey on the Flow step
+
+**Top menu:** Summary · People & progress · Results · View responses · Final report · Flow. Flow opens that Flow Survey on the Flow step, with Flow selected in the builder menu. The report tabs stay. Nothing on this menu sends.
 
 **KPI cards:**
 
@@ -658,10 +691,10 @@ Sub-label rule: **always show numerator ÷ denominator under each rate.**
 - **Outcomes among completers:** stacked bar or legend of Green / Amber / Red / **Insufficient data** shares (e.g. 70/14/6/10). State which lens is used [DESIGN-ADD: lens selector].
 
 **Mockup campaigns (example data):**
-1. 2026 HE V2 · Main survey wave (Hosted page + WhatsApp, Live, 14 Sep–30 Nov 2026)
+1. 2026 HE V2 · Main survey wave (Branded page + WhatsApp, Live, 14 Sep–30 Nov 2026)
 2. Non-completers · WhatsApp continuation (WhatsApp, Live, 20 Oct–30 Nov)
 3. Careers phone-assisted follow-up (Careers phone, Live, 27 Oct–30 Nov)
-4. Postgraduate pilot · Hosted page (Closed, 1 Jun–31 Jul 2026)
+4. Postgraduate pilot · Branded page (Closed, 1 Jun–31 Jul 2026)
 
 **Add in production:**
 - engagement-state cards (100%)
@@ -727,7 +760,7 @@ The filter bar, table columns, bulk select and empty states below still apply to
 1. **Graduate**: avatar initial, name, student/record ID (e.g. "Amara A. · G2026-0001")
 2. **Subject**
 3. **Activity**: Employed / Self-employed / In further study / Looking for work…
-4. **Answered via**: Hosted page / Automated WhatsApp / Careers phone…
+4. **Answered via**: Branded page / Automated WhatsApp / Careers phone…
 5. **TEF lens**: RAG badge
 6. **League-table lens**: RAG badge
 7. **View →** link to the graduate record
@@ -889,7 +922,7 @@ Note under the chips: "Overall signal can be switched off in Settings". When ove
 - Survey link clicked ("From WhatsApp")
 - Q1…Qn saved ("Progress n / 7")
 - **Paused** ("Answers saved; left at Q4")
-- **Resumed via Hosted page** ("Continued from Q4 — no answers lost")
+- **Resumed via Branded page** ("Continued from Q4 — no answers lost")
 - Survey completed ("Thank-you page shown")
 
 Times are shown in London time with a BST/GMT suffix.
@@ -941,85 +974,107 @@ Times are shown in London time with a BST/GMT suffix.
 
 ### 4.9 Campaigns (`#campaigns`)
 
-The list is a navigator. It answers where each check-in is, and opens the tool that campaign needs next. Selecting or opening a campaign never sends.
+Campaigns are omnichannel sends. They help events, careers contact and follow-up. They never collect survey answers and never send the survey link. Outcome figures stay on Flow Survey. Selecting or opening a campaign never sends.
 
 **Header:**
 - H1 "Campaigns"
 - subtitle "Draft → review → approve → live. Selecting graduates never sends."
-- Actions, least to most important: **Export all** (CSV, audited) · **List / Calendar** · **Create campaign** (primary) → create wizard (§4.9.1).
+- Actions, least to most important: **Export all** (CSV, audited) · **List / Calendar** · **Create campaign** (primary).
 
-**Shortcut strip** (collapsible for the session). Four ways in, using the campaigns already on the list:
-- Finish the draft → builder, Setup guide.
-- Open the campaign that is in review → builder, Review.
-- Open part-way graduates on the live campaign → report, People, part-way stage.
-- Show the gap after the live window → month calendar.
+**Create campaign** asks for name, purpose (required), and Omnichannel or Single message. Single message is one path with one message. Omnichannel allows up to 5 paths and 12 messages.
 
-**Banner** (dismissible for the session): how many graduates on the live campaign are part-way, with a link to those people. No product rating.
+**Omnichannel canvas:**
+- Path = one audience. Send to one list or several, unique count, Don’t send to.
+- Messages: WhatsApp, Email, Branded page, SMS if that university has SMS on.
+- Follow-up: not clicked, clicked, delivered with read unknown, or custom.
+- Live preview, date, Review per message.
+- Example cost for the current config, labelled as example planning figures.
 
-**Filters:**
-- **Search** matches campaign name and cohort.
-- **Window** is always set, so its border stays solid. Presets write out the real dates from the demo as-of: All campaigns (default), On now, Upcoming, Finished. A campaign with no dates stays visible unless the filter is Finished, so a date filter cannot hide a draft that still needs setup.
-- **Cohort**, **Channel** (WhatsApp, Email, Hosted page, Phone) and **Status** (Live, In review, Draft, Completed) are dashed until something is selected, then solid. Nothing selected means all.
-- No tags, folders, archive toggle, A/B switch, or conversion-metric picker.
-- No matches: a line and a control that clears the filters.
+**Review** checks purpose, consent, suppression, quiet hours, template approval, unique count and cost. Approve, then Schedule, each with confirm. Demo send stays simulated.
 
-**List columns:** Campaign · Channels · Status · Window · Complete · Jisc ready · Next.
-- The campaign's second line is the audience: cohort and graduate count.
-- Channel icons for the channels in that campaign.
-- Status badge: Draft, In review, Live, Completed. Approved and Paused stay available when a campaign is in those states.
-- Window is the date range, or "Not scheduled".
-- **Complete** shows the rate, the completed count, and the part-way count only once the campaign has started. Draft and in review show "—" and "Not started", not 0%. Part-way is labelled part-way.
-- **Jisc ready** is a number only for live and completed campaigns. Otherwise "—".
-- **Next** is one primary button. The name opens the same place:
-  - Draft → builder, Setup guide
-  - In review → builder, Review
-  - Live → report, People, filtered to part-way
-  - Completed → report, Final report
-- **Expand** shows the other tools on a muted row, in two groups. Build: Setup, Goals, Flow, Schedule, Review, Versions. Follow: People, Results, Final report. Each is a link with a one-line status. Follow links on a draft or a campaign in review say "Nothing sent yet" and still open.
-- **More**: Ask RISE about this campaign (the existing assistant; a draft answer stays a draft) and Duplicate (a note only; nothing is sent). Approve, pause, close, and archive stay on the builder review step, and each is permission-gated there.
+**Campaign report:** Overview, Recipient activity, Link activity, Deliverability. No completion, no Jisc ready, no survey answers.
 
-The survey journey, the hosted-page preview, and the Jisc timing card are not on this list. Setup, Schedule, and Preview in the expanded row open those tools. Dates are still computed per §5.3.
+Starter library: Recruitment drop-in and Event reminder.
 
-**Calendar** (same campaigns, same filters): a month grid, not a day or hour grid. November 2026 opens first. Today is the demo as-of. Each campaign with dates is one bar across the days it covers, one colour per campaign. The bar opens that campaign's Next destination. Days outside the month are muted. A month with no window says "Nothing scheduled". A caption names the gap between the live campaign and the next one, and names any campaign that is not scheduled.
+**List:** search, status, purpose, channels, window. Columns: Campaign, Purpose, Channels, Status, Window, Delivered, Clicked, Next. Complete and Jisc ready stay off this list.
 
-**AI context:** "Using this page · Campaign list". Prompts: "Draft a reminder message", "Describe a new campaign". Example: "42 starters are still partial in the main wave — a WhatsApp continuation could recover them." The assistant stays in the dock. This page does not add a second composer.
+**Calendar:** same sends, same filters. A bar opens the canvas or the send report.
 
-#### 4.9.1 Create campaign wizard + review/approve (PROD, not in mockup) [SPEC-8NOV §3]
+**AI context:** "Using this page · Campaign list". Prompts: "Draft a reminder message", "Describe a new campaign". The assistant stays in the dock. This page does not add a second composer. A draft stays a draft.
 
-Steps:
+#### 4.9.1 Create campaign + review/approve (PROD, not in mockup) [SPEC-8NOV §3]
+
+**Create Flow Survey** opens the full-page Setup guide on a new draft (`/flows/surveys/draft-new/builder`). Old check-in URLs `/campaigns/draft-new/builder` and `/campaigns/{c25,c24,pgt,nur}/builder` redirect there. The side drawer is not the Flow Survey entry. The Setup guide is the front door: name and audience, then Goals, Questions, Channels and timing, Test it, and Review.
+
+**Create campaign** is the omnichannel send in §4.9. It does not open the Flow Survey Setup guide.
+
+Steps that still apply, even though they are spread across the builder rather than a drawer:
 0. **Objectives (new first step)** [Call with Mo, 15 Nov 2026 (recording)]: asks **"What TEF rating are you hoping to get for post-study indicators?"** (picker from the `RatingRuleSet` scale; "Not sure yet" allowed). Optional per-indicator targets (Progression / Use of skills / Earnings). On save the platform shows the **derived targets**: students needed to reach the chosen rating per indicator, overall and per CAH2 subject (§5.13). These targets then appear on the Overall bubbles, the Subject table and the campaign report. In portal-v2 this maps to the builder's **Setup guide → Goals** step and the **Goals** page, and must come **first** in the setup order. Mo will mock this step up for review later in the week of 16 Nov 2026. Until the mock is reviewed, labels and layout are provisional.
 1. **Basics**: name, cohort, kind, completion target.
-2. **Survey**: pick a survey version (e.g. 2026 HE V2), or "from library".
-3. **Audience**: one list, or several. The live count is the **unique** graduates across the chosen lists (a person on two selected lists counts once). The count cannot pass `Plan.list_allowance`; the control that would pass it stays disabled and shows the count. Exclusions (do-not-contact, suppressed, completed elsewhere) still apply inside that audience. Subject, engagement and RAG filters remain available as a narrowing of the selected lists.
-4. **Channels & routing**: hosted page / WhatsApp / email / careers phone, routing policy (§5.6), templates.
+2. **Survey**: pick a survey version (e.g. 2026 HE V3), or "from library". A new Flow Survey draft starts from the Version 3 template.
+3. **Audience**:
+   - On the Setup guide, one list or several. The live count is the **unique** graduates across the chosen lists (a person on two selected lists counts once). The count cannot pass `Plan.list_allowance`; Save stays disabled and shows the count. The allowance figure is example plan data, not a signed price.
+   - On Goals, who the campaign reaches is all stored graduates, or one list or cohort. That card shows the unique graduate count and the same example allowance. If Setup already saved several lists, Goals shows that saved unique count and does not drop those lists until the analyst changes the Goals choice.
+   - Exclusions (do-not-contact, suppressed, completed elsewhere) still apply inside that audience. Subject, engagement and RAG filters remain available as a narrowing of the selected lists.
+   - Conflict: the earlier brief line allowed several lists on every audience control. Goals stays the 13 Dec one-list choice, with the unique count shown. See `docs/DECISIONS.md`.
+4. **Channels & routing**: branded page / WhatsApp / email / careers phone, routing policy (§5.6), templates.
 5. **Timing**: auto-calculated start/end from the timing policy (§5.3), with a manual override needing a reason, reminder cadence (cooldown, cap, quiet hours) and stage reminders.
 6. **Budget estimate**: 65p planning allowance × contacted (toggle × completed). Show provider-rate estimates separately.
 7. **Review**: summary of recipients, routes, dates, unknown timing count, budget/usage, channel eligibility and consent exclusions.
 
 States: **Save draft** → **Submit for review** → **Approve** (role-gated) → **Go live** (explicit confirmation) → Pause/Resume → Close.
 - An approved live version is immutable; edits create a new draft version.
-- The AI can pre-fill the wizard from plain English ("Describe a new campaign") and saves only as **draft**.
+- The AI can pre-fill the campaign from plain English ("Describe a new campaign") and saves only as **draft**.
+- Nothing on create, Setup, Goals, Schedule or Review sends to graduates.
 
-### 4.10 Campaign builder (`#builder`)
+### 4.10 Flow Survey (`#builder`)
+
+Flow Survey is the current campaign builder, moved. Every step stays: Setup guide, Goals, Flow, Survey logic, Schedule, Preview & test, Review, Versions. Those eight steps read one survey graph for that Flow Survey. Reports stay: Summary, People & progress, Results, View responses, Final report. The report top menu also includes Flow, which opens that Flow Survey on the Flow step.
+
+A new draft starts from the 2026 HE Version 3 survey (Appendix A). Main activity has 7 answers. Each answer leads to its pathway, then Reflection, then Closing. Reflection and Closing are stored once and used by all 7 pathways. Each Flow Survey id keeps its own graph (`draft-new`, `c25`, `c24`, `pgt`, `nur`). Editing one survey does not change another. Student Hub stays on the Version 2 demo until a later pass.
+
+**Goals.** Keep the audience, objectives and success cards. Next sits at the bottom. Next stays unavailable until an audience is chosen, at least one objective is linked, and Completion and Jisc ready are valid. Next opens Flow. Nothing is sent.
+
+The Flow Survey list keeps the current check-in navigator: List / Calendar, search, filters, columns Flow Survey · Channels · Status · Window · Complete · Jisc ready · Next, shortcuts, part-way banner, Export all. Create Flow Survey opens the Setup guide. Next still opens Setup, Review, People or Final report.
+
+**Shortcut strip** (collapsible for the session). Four ways in, using the Flow Surveys already on the list:
+- Finish the draft → builder, Setup guide.
+- Open the Flow Survey that is in review → builder, Review.
+- Open part-way graduates on the live Flow Survey → report, People, part-way stage.
+- Show the gap after the live window → month calendar.
+
+**Banner** (dismissible for the session): how many graduates on the live Flow Survey are part-way, with a link to those people.
+
+**Filters:** search matches Flow Survey name and cohort. Window, Cohort, Channel and Status stay. No tags, folders, archive toggle, A/B switch, or conversion-metric picker.
+
+**List columns:** Flow Survey · Channels · Status · Window · Complete · Jisc ready · Next. Complete shows the rate, the completed count, and the part-way count only once the Flow Survey has started. Jisc ready is a number only for live and completed Flow Surveys.
+
+Add, without removing those steps:
+- Min and max example cost, top right, for the selected audience.
+- Separate example rates for hosted page, WhatsApp, email and SMS. Exact pence stay example data, dated as planning figures. £0.65 stays a planning allowance, not a tariff.
+- Every survey message includes the survey link.
+- Resume copy: start on WhatsApp, continue on SMS or the branded page, next unanswered question.
+
+Answers write once on the Flow Survey. Home, Analytics, Traffic lights, Profiles, Careers and Goals read them. A Campaign click never creates an answer.
 
 **Header:**
-- eyebrow "INSTITUTION ADMIN · CAMPAIGNS"
-- H1 "Campaign builder"
-- subtitle "{campaign} — static design of the flow builder…"
+- eyebrow "INSTITUTION ADMIN · FLOW SURVEY"
+- H1 "Flow Survey"
+- subtitle "{flow survey} — static design of the check-in builder…"
 
 **Actions:**
 - **"Preview campaign"** → WhatsApp preview.
 - **"Send demo communication"** (ghost): sends a test to **allowlisted internal recipients only** (sandbox/simulation). It sits beside Preview [REQ-CALL 9 Nov, "Klaviyo-like"].
 - **"Save draft"** (primary).
 
-**Left palette** (campaign journey). Groups:
-- **Messages**: WhatsApp, Email, Hosted page
+**Left palette** (Messages journey). Groups:
+- **Messages**: WhatsApp, Email, Branded page
 - **Careers**: Phone-assist task, Assign adviser, Internal alert, Recalculate support light
 - **Logic**: Time delay, Split, End
 
-Drag a row onto a highlighted +, or click + and pick the same block. Dropping selects the step and opens its settings in the left column, in place of the palette. A click on the palette, then a click on +, does the same thing for a trackpad. Cards on the canvas are not free-dragged.
+Drag a row onto a highlighted +, or click + and pick the same block. Dropping selects the step and opens its settings on the right. A click on the palette, then a click on +, does the same thing for a trackpad. Cards on the canvas are not free-dragged. Actions stay on the left. Alerts, History and Preview open on the right.
 
-**Canvas** (campaign journey):
+**Canvas** (Messages journey):
 - An automatic vertical tree. A flow cannot be shoved into a messy layout.
 - Each card reads as a sentence ("Wait 3 days · quiet hours 21:00–08:00", "If the survey has been started", "Otherwise").
 - Every split has an Otherwise path that cannot be removed. Paths are ordered and first match wins.
@@ -1027,20 +1082,44 @@ Drag a row onto a highlighted +, or click + and pick the same block. Dropping se
 - An unfinished step is dashed and counted on Alerts. Alerts jump to that step.
 - History records who, when, what changed, and the old and new sentence.
 - Preview walks one named example graduate through the path they would take, and shows the phone. Nothing is sent.
-- Update status opens on **Draft**. It can submit for review. It cannot turn the campaign Live. Approve and go live stay on Review, each with an explicit confirm. A live version stays immutable. Demo send stays allowlisted.
+- Update status opens on **Draft**. It can submit for review. It cannot turn the Flow Survey Live. Approve and go live stay on Review, each with an explicit confirm. A live version stays immutable. Demo send stays allowlisted.
 
-**Question canvas** (the other Flow mode) stays free-positioned. A survey is a branch graph, not one spine. Each question states its WhatsApp format. See §11A.2.
+**Questions** (Flow, the default) is one column of question cards, laid out like a familiar form builder (Google Forms, Microsoft Forms). One switch above it reads **Questions · Logic map · Messages**. A summary card tops the column: how many questions and sections there are, the shortest and longest path a graduate can take, how many of the 8 TEF and league-table questions are on the flow (with "Add the missing ones"), and whether every answer leads somewhere. Problems open with "Show me", which opens and scrolls to the first question to fix.
+
+Each section is a header card: "Section n of 10", its name (edited in place), and a plain-English line saying who reaches it, for example "Asked if Main activity is “Looking for a job”." Its ⋯ menu moves, duplicates or deletes the section. Version 3 is seeded as ten sections: Main activity; Employed / self-employed / volunteering; In education; Professional portfolio; Looking for a job; Looking to start a business; Applying to study; Other; Reflection; Closing. A slim list of sections sits to the left with question counts and a dot where something needs fixing. Clicking one jumps there and opens its first question. Sections follow the Zoho Survey builder walk in `docs/refs/zoho-survey-builder-wagoll.md`. A section is how the analyst organises questions. The graduate still gets one question per branded-page screen and one question per WhatsApp message. Option order stays the same on every channel.
+
+A closed card shows the question as a graduate sees it: its number, the wording with tokens marked, the answers as radio options, and where it goes next ("Then → Job title", or "→ X" beside each answer when routes differ). A TEF / league tables tag marks a regulation question, which counts towards 100% complete. A question with an unconnected answer or no way in gets an amber edge and says why.
+
+Click a card (or press Enter on it) to edit it in place. One card is open at a time and it stays where it was on screen. The open card has: the question number and tag; who is asked, with links to the questions that lead there; the question text, with a type menu beside it (Multiple choice, Text answer, 0–10 scale, End message; locked for Main activity and TEF questions); Personalise tokens; and the answers, each edited in place with "Add answer". Routing is one switch: **Go to a question based on the answer**. Off, one "After any answer, go to" menu sets the next question. On, each answer gets its own "Go to" menu. Main activity always branches. Turning the switch off on a branching question asks first, because the other routes are removed. Every "Go to" menu lists questions by section, numbered as graduates see them. The card footer holds **Preview** (the question as an example graduate sees it on Hosted page, WhatsApp, email, or SMS; nothing is sent), **Settings** (short label, section, what it is used for, which indicator it feeds from Appendix A, the stored data key and the WhatsApp format), Duplicate and Delete. A WhatsApp format problem shows on the card. On narrow pages the section list hides and answer menus drop under each answer.
+
+Add question sits under the open card and at the end of its section (and in any empty section). It opens a small picker in place: Multiple choice, Text answer, 0–10 scale, End message, and any TEF and league-table questions not yet on the flow. The new question opens with its text selected, ready to type over. When the question above it has a single next step, the new question goes between them, so the flow stays connected. Duplicate does the same with a copy; a copy of a TEF question is tagged General. Deleting a question reconnects the answers that led to it to its next step, and says so. **Logic map** is the optional picture of the same questions and the same links. On the map, cards stay free-positioned: opening the map fits them in view, Tidy lays pathways in lanes, the analyst can drag a card, and an answer port can be dragged onto the next question. Selecting a card opens the same card editor beside the map. It closes when that card is left. The question list and the map stay in step.
+
+Display logic and piping sit in the question editor. Main activity branches: each of the 7 answers opens its pathway section, then Reflection, then Closing. Follow-ups use question display logic, for example Skills reason only when Using what I learned is 3–5. Piping reuses earlier answers and known profile fields. Insert variable uses `{first_name}`, `{course_name}`, `{university_short}`, `{activity}`. A skipped mandatory question is not required, matching current completion rules. Each question editor shows Hosted page, WhatsApp, email, and SMS. SMS stays off unless that university has switched it on. WhatsApp format follows §11A.2. Survey logic stays the readable list of the same graph. Unconnected answers, unreachable questions, and dead ends still fail Review.
+
+Leave out of RISE: public links, social, QR as the main send, randomising, JavaScript conditions, disqualification, quotas, CAPTCHA, IP restriction, file upload, signature, NPS, auto-translating locked HE wording, Zoho theme colours, publishing without Review.
+
+**Survey logic** shows the same Version 3 questions and the same links. The step count is the live node count, not a frozen 46. Editing wording here updates Flow. Branch rules are read from the graph.
+
+**Messages** is the send journey for this Flow Survey only: invite, wait, split, resume, email, phone. It uses the Klaviyo tree: left Actions, centre flow, right settings, Alerts, History, and one-graduate Preview. Drag an action onto a `+`, or click the action and then the `+`. A draft shows no live delivery counts. Every survey message includes the survey link.
+
+Each question states its WhatsApp format (see §11A.2) and one purpose: Regulation / reputation, Feedback, General, or Business intel. **Add a question** holds the **Regulation / reputation** bank, then a blank choice, a text reply, a 0–10 number, and an end message. The bank holds the TEF and league-table questions from Appendix A (Main activity, Employment type, Job title, Self-employed title, Salary band, Estimated income, Fits future plans, Using what I learned), with their catalogue wording. A question already on the flow reads "On the flow" and selects it. One that is missing is added, unconnected, already tagged. The tag shows on the row and in the question editor. Changing a regulation question to another tag uses the same confirmation as delete.
+
+Deleting a regulation question opens a modal. The copy says the question is for TEF or League Tables, and that removing it means those answers will not be collected. The checkbox "I understand this question is for TEF or League Tables" must be ticked before Delete enables. Cancel leaves the question. Other tags delete immediately. Removing a regulation question does not block publish. An indicator that needed it stays insufficient data (`MISSING_REQUIRED`, §5.2).
 
 **Node config** (left panel):
 - WhatsApp: the format sentence from §11A.2, template or session, body, reply labels, and the checks that are always on (consent, suppression, 48-hour cooldown, quiet hours).
 - Email: subject, body, the same send checks.
 - Delay: amount and unit, quiet hours 21:00–08:00 Europe/London, stop at the campaign end.
 - Split: ordered paths, plain English ("If survey state is Started"). Read unknown is not "opened".
-- Careers task: queue and assign rule. Hosted page: survey version.
+- Careers task: queue and assign rule. Branded page: survey version.
 
-**Guided mode is the default experience; the graph is optional** [SPEC-8NOV §3.2]. The setup guide is the front door. The journey and the question canvas live on Flow.
+**Guided mode is the default experience; the graph is optional** [SPEC-8NOV §3.2]. The setup guide is the front door. After Goals, Flow is the workspace. On Flow, Questions open as one column of question cards, edited in place. Logic map is the optional graph of the same questions. Messages is the send journey, shown as the Klaviyo tree.
+
+When a WhatsApp or email step is selected on Messages, a live preview sits with the editor. WhatsApp uses the phone mock. Email uses an inbox preview. Tokens fill for the chosen example graduate. The caption says it is an example graduate and that nothing is sent. Survey links stay opaque.
 
 SMS is not a block on this canvas unless that university has switched SMS on. Default off.
+
+**Schedule** is a builder step. It shows the planned or sent check-in messages by day, in lanes defined by survey state. Invite copy follows this survey’s Main activity message. Each send card opens a panel with Message, Checks and Preview. Checks are consent, suppression, 48-hour cooldown, quiet hours 21:00–08:00 Europe/London, and template approval. Sent cards on a live or completed version are read-only. Draft cards can be saved to the draft. A live version stays immutable; edits go to the draft. Phone-assist cards show the queue and assignment. They do not offer a graduate message. Draft, in review, and new campaigns show planned sends and "Nothing sent yet". They do not show another campaign's delivered or read figures. The panel is not a second composer. Ask RISE stays in the dock.
 
 **Validation panel:**
 - unreachable nodes, dead ends, missing destinations, loops, invalid choices
@@ -1048,18 +1127,46 @@ SMS is not a block on this canvas unless that university has switched SMS on. De
 - missing consent rule
 - Publish is blocked until the issues are resolved.
 
-**Test preview:** enter sample answers → branch trace + completion summary.
+**Review:**
+- Grouped checks, with Fix and View jumps to the step that needs work.
+- Fails block Submit for approval. Warnings do not.
+- Unconnected answers, unreachable questions, and dead ends fail and block submit.
+- The objectives line uses this campaign’s linked goals.
+- HE specialist review of the survey wording is required before go live (release gate 8). Submit for review can still happen while that warning is open. Approve and Go live stay blocked until that review is recorded. A demo record of that review is labelled as an example. It is not HE sign-off.
+- The summary uses this campaign's unique audience, unknown Jisc window count, and channels.
+- Draft: Submit for approval. In review: Approve. Approved: Go live, with confirm. Live: no submit. Each confirm says nothing is sent from that click, except the explicit go-live simulation.
+- Journey Update status still cannot set Live.
+
+**Test preview:** walk the graph for this Flow Survey. Example graduates include a business pathway. WhatsApp and the branded page use the edited wording. Preview walks one pathway on WhatsApp and the branded page, including a mid-survey channel switch onto the next unanswered question. Resume copy stays: start on one channel, continue on another. A path with an unconnected answer stops and says so. Nothing is sent.
 
 **Also:**
 - **Undo/redo** (Cmd+Z / Shift+Cmd+Z).
 - **Version history**: draft vs live, publish → new version, in-flight graduates stay on their version.
 
-**Survey question editor** (inside the Hosted page node or "Edit survey"): question text, type, options, reorder, branch rules; "who sees this question and why".
+**Survey question editor** (inside the Branded page node or "Edit survey"): question text, type, options, reorder, branch rules; "who sees this question and why".
+
+### 4.10A Flows
+
+Flows are triggered sequences. They sit above Campaigns, with children Flows and Flow Survey.
+
+**List:** search, status, trigger, channels, last updated, entered. Create from blank or the starter library. Starters: Jisc date approaching, and Campaign clicked, no reply.
+
+**Canvas** reuses the current journey pattern: left Actions, centre tree, `+` or drag, right settings, zoom, minimap, Alerts, History, Preview.
+
+**Triggers:** added to a list, Campaign clicked or not clicked, Jisc date approaching.
+
+**Filters** rechecked before each step: consent, opt-out, purpose, verified Jisc window.
+
+**Actions:** WhatsApp, Email, Branded page, SMS if enabled, Phone-assist, Assign adviser, Internal alert, Recalculate support light, Time delay, Split, Start Flow Survey, Chase Flow Survey, End.
+
+Start or Chase hands the graduate to the Flow Survey. The Flow Survey sends the survey link. The Flow never includes that link. Update status can submit for review. Live stays on Review.
+
+`/careers/flow` stays Call routing.
 
 ### 4.11 WhatsApp preview (`#wapreview`)
 
 **Header:**
-- "← Campaign builder"
+- "← Flow Survey"
 - eyebrow "INSTITUTION ADMIN · CAMPAIGN PREVIEW"
 - H1 "WhatsApp preview"
 - subtitle "How the WhatsApp reminder in {campaign} would appear to a graduate. Admin preview only — this is not a real chat and nothing is sent."
@@ -1083,7 +1190,7 @@ SMS is not a block on this canvas unless that university has switched SMS on. De
 - Consent ("Checked before sending")
 - caption "Ticks and replies are illustrative; read receipts are not always available."
 
-Production adds a **persona/record picker** to preview personalisation, plus email and hosted-page preview tabs [DESIGN-ADD].
+Production adds a **persona/record picker** to preview personalisation, plus email and branded page preview tabs [DESIGN-ADD].
 ### 4.12 Careers workspace (`#careers`, `#queue`, `#caseload`, `#alloc`)
 
 **Context.** Careers is a **separate CRM-style operational workspace for advisers** [REQ-MEM 8 Nov]. It has overview numbers, prioritised tasks, people to contact, CRM monitoring, logging of calls, emails and WhatsApp, and AI capture of contact info.
@@ -1110,7 +1217,7 @@ Production adds a **persona/record picker** to preview personalisation, plus ema
 
 **"Team workload"** bars: per adviser case counts (A. Khan 52, J. Brooks 47, M. Osei 44, Unassigned 41), with "Allocation flow →" link.
 
-**"Answers by channel"** card: Hosted page 986 · Automated WhatsApp 248 · Careers phone 58 · Careers email 27 · Careers WhatsApp 15, captioned "Each answer is attributed to one channel only — no double counting." This uses CurrentAnswer counts by `answer_origin` (§5.4).
+**"Answers by channel"** card: Branded page 986 · Automated WhatsApp 248 · Careers phone 58 · Careers email 27 · Careers WhatsApp 15, captioned "Each answer is attributed to one channel only — no double counting." This uses CurrentAnswer counts by `answer_origin` (§5.4).
 
 **AI context:** "Using this page · Careers team". Prompts: "Balance the workload", "Suggest questions for a call". Example: "Unassigned cases: 41. A. Khan has the heaviest load."
 
@@ -1308,7 +1415,7 @@ Add: intervention lead time **L** (days), campaign duration **C** (days), at-ris
 #### 4.13.4 Branding & domain (`#set-brand`)
 | Field | Mockup value | Rules |
 |---|---|---|
-| Logo | "northbridge-logo.svg" | Upload PNG/SVG. **SVG must be sanitised or rasterised**; validate type/size/dimensions. Used top-right in the portal and on hosted pages |
+| Logo | "northbridge-logo.svg" | Upload PNG/SVG. **SVG must be sanitised or rasterised**; validate type/size/dimensions. Used top-right in the portal and on branded pages |
 | Primary colour | #16264D | Colour picker + **contrast check** (WCAG AA) |
 | Survey domain | "survey.northbridge.example · CNAME verified" | Custom domain flow (§6.5): add hostname → show TXT + CNAME records → Verify → status chip |
 | SSL | "Active (example)" | Managed cert status + expiry |
@@ -1405,6 +1512,8 @@ Billing contacts, invoice email, PO required, VAT number, billing address [DESIG
 **AI context:** "Using this page · Billing". Prompts: "Forecast WhatsApp spend", "Explain cost per completion". Example: "Profiles at 73.6% of plan allowance."
 
 ### 4.15 Hosted student survey (`/r/[token]`, PROD; preview card in the mockup)
+
+University users see this as **Branded page**: the sidebar, filters, charts, messages and the editor at `/hosted-page`. The address stays `/hosted-page`. A web answer is still stored as `HOSTED_PAGE`, and `channel_strategy` still uses `hosted_page`.
 
 - White-label, **mobile-first**, served from the shared app on the tenant's survey host [SPEC-8NOV §3.3].
 - **Layout:** university logo and name, greeting with first name ("Hi Amara, how are things since graduating?"), progress "Question n of N · your answers are saved as you go", one question per screen, large option buttons, **Continue**, Back.
@@ -1650,9 +1759,9 @@ These rules are **requested** [REQ-MEM 8 Nov; REQ-CALL 8 Nov; SPEC-8NOV §6].
 - Totals by origin = the number of distinct CurrentAnswers. AnswerRevisions are never counted. This drives "Answers by channel — each answer attributed to one channel only".
 - **Staff credit** goes only to CAREERS_* answers with a verified `assisted_by`.
 
-### 5.5 Engagement states, funnel and campaign KPIs
+### 5.5 Engagement states, funnel and Flow Survey KPIs
 
-**Non-overlapping current state per CampaignMember.** Evaluate in this order; the first match wins (most advanced state first):
+**Non-overlapping current state per FlowSurveyMember.** Evaluate in this order; the first match wins (most advanced state first):
 1. `fully_completed`
 2. `partially_completed` (≥1 answer, not complete)
 3. `clicked_not_started`
@@ -1664,13 +1773,13 @@ The six states sum to 100% of the audience.
 
 **Cumulative funnel** (separate): sent ≥ delivered ≥ read ≥ clicked ≥ started ≥ completed. A missing WhatsApp read is `unknown`, never "unread".
 
-**Campaign KPIs** (Reports definitions panel, §4.3):
+**Flow Survey KPIs** (Reports definitions panel, §4.3). Campaign send reports use delivered, clicked, failed and opted out. They do not use completion or Jisc ready.
 
 | KPI | Formula |
 |---|---|
 | Click rate | unique clicked ÷ invited (n/a for phone campaigns) |
 | Start rate | unique started (≥1 answer) ÷ invited |
-| Completion rate | completed ÷ invited |
+| Completion rate | completed ÷ invited. A response is completed when every regulation question still on the flow and on that graduate's branch is answered (§3.4, Appendix A). Feedback, general and business intel questions do not hold it below 100%. The example cohort total (842 of 1,800, 46.8%) stays the labelled example figure |
 | Completion of starters | completed ÷ started |
 | Avg completion time | mean(last_answer_at − first_answer_at) over completed responses. Weighted across campaigns by completions. Exclude pauses longer than 24h? **[OPEN]**; the mockup shows simple first→final |
 | Target progress | completed ÷ completion_target (can exceed 100%; remaining = max(0, target − completed)) |
@@ -1683,7 +1792,7 @@ The six states sum to 100% of the audience.
 ### 5.6 Channel routing, reminders and resume [SPEC-8NOV §3.1.2, §3.5]
 
 **Pre-send checks (in order):**
-1. completed / opted out / cancelled → stop;
+1. completed / opted out / cancelled → stop. Completed means every regulation question on the flow and on that graduate's branch is answered. Reminders stop then, even if feedback, general or business intel questions are still open;
 2. consent valid for the channel;
 3. WhatsApp 24h window open? **Only an inbound student WhatsApp opens it.** Web clicks do not;
 4. approved template if needed;
@@ -1691,7 +1800,7 @@ The six states sum to 100% of the audience.
 6. student preference or accessibility needs override.
 
 **Default rules** (configurable per campaign; **[REC] proposed defaults**):
-- delivered with no engagement → send the hosted-page link;
+- delivered with no engagement → send the branded page link;
 - link opened, not started → reminder with link;
 - dropped after question N (proposed N=5) → offer to continue on WhatsApp. If the window is closed, use a template, and the chat continues only after the student replies;
 - has clicked before → prefer web.
@@ -1708,11 +1817,12 @@ The six states sum to 100% of the audience.
 
 **Channel switching** sends only the remaining applicable questions. Never replay answered ones.
 
-### 5.7 Campaign lifecycle rules
-- `draft → in_review → approved → live → (paused ↔ live) → closed → archived`.
-- **Approval** shows recipients, unknown-timing count, dates, routes, usage/budget and channel eligibility.
+### 5.7 Lifecycle rules
+- Flow Survey, Campaign and Flow each use `draft → in_review → approved → live → (paused ↔ live) → closed → archived`.
+- **Approval** shows recipients, unknown-timing count, dates, routes, usage/budget and channel eligibility. A Campaign approval also shows purpose.
 - **Go live** requires explicit confirmation.
 - A live version is immutable.
+- Admin and data team create and submit. Approve and go live stay role-gated.
 
 ### 5.8 Allocation (careers routing)
 - Sources: graduates with an open support need (Red, Amber; configurable).
@@ -1820,7 +1930,7 @@ All integrations sit behind adapter interfaces (`/lib/messaging`, `/lib/import`,
   - Twilio adds US$0.005 per message each way
   - images 5 MB; audio/video 16 MB; documents 20 MB outbound
   - voice notes are charged per message category, not per KB [SPEC-8NOV §3.1.1]
-- The **conversational WhatsApp survey** (fully in chat) is a supported alternative channel strategy. Message volumes are 12–20 out and 11–19 in per completed route. The WhatsApp-to-hosted-page link approach uses far fewer messages.
+- The **conversational WhatsApp survey** (fully in chat) is a supported alternative channel strategy. Message volumes are 12–20 out and 11–19 in per completed route. The WhatsApp-to-branded-page link approach uses far fewer messages.
 
 **Email:**
 - Transactional provider (TBD).
@@ -1971,7 +2081,7 @@ A dark theme exists in the kit (`.dark`). It is optional, not required.
 | `AuditList` | Icon + action + detail + actor (role) + time |
 | `FlowCanvas` | Nodes (TRIGGER/ACTION/DELAY/CONDITION, colour-coded type label), edges, handles, zoom +/−/fit, minimap, palette. Keyboard alternative. React Flow-style library [REC] |
 | `AllocationCanvas` | Three-column Source → Rule → Adviser node graph with curved connectors and counts |
-| `PhonePreview` | WhatsApp bubble mock (inbound/outbound, ticks, link card) and hosted-page phone frame |
+| `PhonePreview` | WhatsApp bubble mock (inbound/outbound, ticks, link card) and branded page phone frame |
 | `AssistantDock` | Composer chrome (§4.17) |
 | `EnvBanner` | Demo/Sandbox banner |
 | `MethodologySheet` | Side sheet with versioned definitions |
@@ -2066,7 +2176,7 @@ Unlock never restores revoked roles or a deactivated membership. A bounded post-
 ### 8.6 Application security
 - TLS everywhere; HSTS on active custom domains; encryption at rest; secrets in a manager.
 - **Uploads:** validate type and signature, size limits, AV scan, private storage, signed URLs. SVG sanitised or rasterised.
-- **Hosted pages:** no arbitrary script, safe HTML only, no open redirects, CSP.
+- **Branded pages:** no arbitrary script, safe HTML only, no open redirects, CSP.
 - **Tokens:** ≥128-bit random, stored hashed, expiring and revocable; no referrer leakage (`Referrer-Policy: no-referrer` on survey pages).
 - **Webhooks:** signature verification, replay protection, idempotency.
 - **Operations:** dependency scanning, patching, backups with an **observed restore test**, incident runbook, RPO/RTO agreed. Do not claim certifications that have not been earned.
@@ -2139,7 +2249,7 @@ Unlock never restores revoked roles or a deactivated membership. A bounded post-
 1. 2026 HE V2 · Main survey wave (Live)
 2. Non-completers · WhatsApp continuation (Live)
 3. Careers phone-assisted follow-up (Live)
-4. Postgraduate pilot · Hosted page (Closed)
+4. Postgraduate pilot · Branded page (Closed)
 5. 2027 cohort · Pre-survey warm-up (Draft, starts 1 Feb 2027)
 
 **Events:**
@@ -2151,7 +2261,7 @@ Unlock never restores revoked roles or a deactivated membership. A bounded post-
 
 **Billing:** plan "Graduate Outcomes · Standard (example)", cycle 1 Sep 2026–31 Aug 2027, PO-0000, usage counters and three example invoices.
 
-**Survey:** 2026 HE V2 (46 nodes; Appendix A), marked `he_specialist_reviewed=false`.
+**Survey:** 2026 HE V3 (Version 3 catalogue; Appendix A), marked `he_specialist_reviewed=false`. The live node count is shown from the graph.
 
 ### 9.3 Numbers must be *computed*, not hard-coded
 Seed raw events and let the metric layer compute every KPI. Acceptance: Dashboard, Reports, Profiles, Careers and Billing totals reconcile with one another and with the drill-downs.
@@ -2161,8 +2271,8 @@ Seed raw events and let the metric layer compute every KPI. Acceptance: Dashboar
 - Timing: W Dec 2026 − 4 months gives I ≈ Aug 2026, which contradicts "Campaign end 30 Nov 2026 · on track".
 - Dashboard "Invited 2,486" sums invitations across campaigns (some graduates invited twice). Label it clearly or add a unique-graduate count.
 - Survey link `survey.northbridge.example/r/G2026-0001` exposes the student ID. Use an opaque token instead.
-- Graduate records show "Progress 7 / 7 questions". The real survey has 46 nodes with branching, so progress is answered ÷ applicable questions.
-- Hosted page preview shows "Question 2 of 9" and the WhatsApp preview shows a 3-option activity question. The real survey has 6 activity options (Appendix A).
+- Graduate records show "Progress 7 / 7 questions". The real survey has branching, so progress is answered ÷ applicable questions.
+- Branded page preview shows "Question 2 of 9" and the WhatsApp preview shows a 3-option activity question. The real survey has 7 activity options (Appendix A).
 - Billing "£9,600 annual plan" conflicts with the working pricing (§5.12). It is example only.
 - The 90-day lock toggle appears switchable. In production it is mandatory.
 ---
@@ -2201,7 +2311,7 @@ Today is **Sun 15 Nov 2026**. The dates come from the confirmed launch milestone
 | **P1a Portal changes first** [Call with Mo, 15 Nov 2026 (recording)] | provisional, from 23 Nov; Mo to confirm after scaffolding | S1 | Tenancy + RLS, data model incl. client-file fields and CAH2 mapping, Overall bubbles, Subject master rows, red shares, traffic-light link, Objectives step (all on synthetic data) |
 | **P1b Foundations: users and roles** | provisional, after P1a | S1 / P02, P03 | Auth, RBAC, invitations, audit UI, 90-day lock |
 | **P2 Core data + survey** | 7 – 18 Dec | S2 / P04, P05 | Import, profiles, survey engine, hosted survey, metrics, RAG, timing |
-| **P3 Analyst + careers slice, demo-ready** | 4 – 15 Jan 2027 | S3 / P05, P06 | All 41 mockup screens working on synthetic data; AI v1; **demo-ready Fri 15 Jan** |
+| **P3 Analyst + careers slice, demo-ready** | 4 – 15 Jan 2027 | S3 / P05, P06 | All current screens working on synthetic data, including the Flow Survey / Campaigns / Flows split; AI v1; **demo-ready Fri 15 Jan** |
 | — **Outreach starts** | from **Tue 5 Jan 2027** | P07 | Euan's university outreach (not engineering) |
 | — **Demos open** | from **Mon 18 Jan 2027** | P07 | Demo tenant stable and frozen for demos |
 | — **Launch target (call with Mo)** ⚠ | **end of January 2027**; university conversations **in February 2027** | — | **Conflicts** with outreach from 5 Jan and two clients live by 28 Feb. Not reconciled; see the warning box above and OQ-MO-5. [Call with Mo, 15 Nov 2026 (recording)] |
@@ -2263,7 +2373,7 @@ Today is **Sun 15 Nov 2026**. The dates come from the confirmed launch milestone
 **Build:**
 - import wizard (upload/map/dry-run/commit/rollback/reconcile) + student linking
 - Profiles page (search, chips, filters, virtualised table, export)
-- survey model + 2026 HE V2 seed + `plan(ans)` branching engine
+- survey model + 2026 HE V3 seed + `plan(ans)` branching engine
 - hosted survey `/r/[token]` (mobile-first, autosave, resume, thank-you)
 - SurveyState / CurrentAnswer / AnswerRevision with five-origin provenance
 - metric layer (§5.1, §5.5)
@@ -2285,7 +2395,10 @@ Today is **Sun 15 Nov 2026**. The dates come from the confirmed launch milestone
 - Reports + campaign reports (definitions panel, engagement states 100%, funnel, target)
 - Traffic lights (lenses, Red & Amber filter, methodology sheet, buffer column, overall toggle honoured)
 - Graduate record (4 tabs, quick actions, log-contact dialog, assign, journey, audit, metadata strip, buffer card, phone-assisted entry)
-- Campaigns list + builder (palette, canvas, guided mode, validation, test preview, save draft, versioning) + WhatsApp preview + create wizard + review/approve (sending simulated only)
+- Flow Survey list + builder (Setup first, question cards edited in place with sections and per-card preview, Logic map, Klaviyo Messages tree, guided mode, validation, test preview, save draft, versioning, cost range, survey-link rule) + WhatsApp preview + create wizard + review/approve (sending simulated only)
+- Campaigns as omnichannel sends (purpose, paths, follow-ups, Review, send report)
+- Flows list and triggered canvas, including Start or Chase Flow Survey without sending the survey link
+- Old check-in URLs redirect to the matching Flow Survey screen
 - Careers Overview / Team queue / My caseload (ordering) / Allocation flow (rule editor, preview, publish)
 - Settings remaining panels (Branding UI, Security toggles, Data & GDPR)
 - Billing (3 tabs, from DB)
@@ -2294,7 +2407,7 @@ Today is **Sun 15 Nov 2026**. The dates come from the confirmed launch milestone
 - capability matrix ("demo vs production") for Euan
 
 **Acceptance (demo-ready gate, Fri 15 Jan):**
-- [ ] All 41 mockup screens exist with the same labels, controls and layout. A Playwright walkthrough clicks every sidebar item, sub-tab, chip, selector and row link.
+- [ ] All current screens exist. Flows, Campaigns and Flow Survey open from the menu. The current builder still works under Flow Survey. Omnichannel Campaigns and triggered Flows can be drafted, previewed and submitted. Survey answers appear on the Flow Survey report and on Analytics, Traffic lights, Profiles, Careers, Home and Goals. Old check-in URLs redirect. Careers Outreach still works. A Playwright walkthrough clicks every sidebar item, sub-tab, chip, selector and row link.
 - [ ] Every KPI is computed and reconciles (Dashboard ↔ Reports ↔ Profiles ↔ Careers ↔ campaign reports). Every rate shows numerator ÷ denominator.
 - [ ] Official vs proxy vs individual signal labels are present. The illustrative comparator caption is present. The Traffic lights footer caption is present.
 - [ ] The buffer badge appears beside RAG on Profiles, Traffic lights, Team queue and the graduate record.
@@ -2448,23 +2561,24 @@ Windows root: `C:\Users\euanm\CODING\RISE HE\`
 2. **Merge fields used in the pasted opener**: `{{1}}` (graduate first name), `{college name}`, `{course_title}`, `{support links}`, `[# careers contact info #]`, plus the sender persona name ("Jenni" in the example). Builder must offer these as insertable variables. Missing values must block send with a clear message (never send a raw `{course_title}`). The sender persona name is a per-tenant setting (Settings → Messaging), not hard-coded. [REQ-CHAT raw, 7 Nov; persona setting = DESIGN-ADD]
 3. **University name in free-text prompts** ("what can **BNU** do to help you get on the right track…") is a tenant variable (`{uni_short_name}`), not literal text. [REQ-CHAT raw]
 4. **Two survey templates in the library.** Seed both as read-only system templates the tenant can duplicate:
-   - **"2026 HE Version 2"**: the one Euan said "this is the one we are looking at". This is the default.
+   - **"2026 HE Version 3"**: the Flow Survey builder default from 20 Dec 2026. Main activity has 7 answers, including Looking to start a business. See Appendix A.
+   - **"2026 HE Version 2"**: the one Euan said "this is the one we are looking at" on 7 Nov. Kept as a library template. Student Hub still uses this Version 2 demo.
    - **"2026 HE" (earlier version)**: employment type options *My role required a degree / did not require a degree / self-employed, freelance or own business / volunteering or unpaid*; job title + company; employment start date ("a rough estimate is fine, like September 2023"); seeking a new job/promotion; education branch (*applying for* vs *partaking in* further study; course name, institution, course end date, looking for employment Y/N); opener options incl. *Taking a year out* and *Not planning to join the job market or do further study*; careers-support close with *I'll check it out now / Who can I contact for careers support? / Not right now…* and the Graduate Outcomes reminder close ("all UK university leavers will be contacted fifteen months after graduation…").
    Keep the earlier version's branching exactly as pasted. Where its routing digits are ambiguous, mark them **[OPEN]** rather than guess. [REQ-CHAT raw, 7 Nov pastes]
 5. **Careers support links per tenant.** Settings → Branding & messaging → **Careers support links**: an ordered list (label + URL, optional "linktree" style landing page on the hosted survey domain), used for `{support links}`. The pasted flow asked the university to "provide careers support options… links that we can format in a linktree, website pages, or any existing linktrees". Includes a **careers contact info** field (email/phone) for `[# careers contact info #]`. [REQ-CHAT raw]
-6. **"Just for now, reply back with a number from 1 to 6…" helper** and "If you are doing more than one of these things, select the option you consider as your main activity" are part of the opener and must render on WhatsApp and as helper text on the hosted page. [REQ-CHAT raw]
+6. **"Just for now, reply back with a number from 1 to 7…" helper** (Version 3) and "If you are doing more than one of these things, select the option you consider as your main activity" are part of the opener and must render on WhatsApp and as helper text on the branded page. Version 2 used 1 to 6. [REQ-CHAT raw; Version 3, 20 Dec 2026]
 
 ### 11A.2 WhatsApp channel configuration (feeds §5.6, §6.3, §4.13.4)
 
-1. **Interactive message options.** The builder's WhatsApp step supports numbered text, quick-reply buttons, a list, and one link button to the hosted page. The card states which format will be used. Checked against Twilio Content templates and Meta interactive messages on 16 Nov 2026 [REQ-CHAT raw; limits lookup closed by that check]:
+1. **Interactive message options.** The builder's WhatsApp step supports numbered text, quick-reply buttons, a list, and one link button to the branded page. The card states which format will be used. Checked against Twilio Content templates and Meta interactive messages on 16 Nov 2026 [REQ-CHAT raw; limits lookup closed by that check]:
    - **List picker** (`twilio/list-picker`): 1–10 items, item title 24 characters, description 72, body 1,024. Session only. It cannot be submitted for WhatsApp approval and cannot start the conversation.
    - **Quick reply inside the 24-hour window**, not approved: at most 3 buttons, title 20 characters.
    - **Quick reply as an approved template**: 1–10 buttons. This can open a business-initiated chat. A variable cannot sit at the very start or end of the body, and two variables cannot sit next to each other.
    - **11 or more choices** (life satisfaction 0–10 is 11): numbered text inside the session, or a number question. Never a list or buttons.
-   - **First message** of a journey is always an approved template: quick replies (main activity has 6 options, so a list is illegal as the opener) or one link to the hosted page. Later questions use buttons or a list only after the graduate has replied. If the window is shut, the step is a resume template, and the chat continues only after they reply.
+   - **First message** of a journey is always an approved template: quick replies (main activity has 6 options, so a list is illegal as the opener) or one link to the branded page. Later questions use buttons or a list only after the graduate has replied. If the window is shut, the step is a resume template, and the chat continues only after they reply.
    - Over a limit, the step is an alert and Review cannot be submitted. Template review times and utility-versus-marketing rates stay **[OPEN]**. Do not hard-code prices. [REQ-CHAT raw]
 2. **Adaptive per-student channel routing** (beyond the stage reminders already in §5.6). Store each student's **last position (question)** and **last channel**. Configurable rules, editable in the campaign's Channel strategy panel:
-   - not opened anything → send the hosted page link first;
+   - not opened anything → send the branded page link first;
    - opened but not started → reminder message;
    - clicked once → treat as likely to click again (prefer link);
    - dropped off **past a threshold question** (default "past question 5", configurable) → continue the remainder **in WhatsApp**, inside the customer-service window, because it is cheaper.
@@ -2502,7 +2616,7 @@ Windows root: `C:\Users\euanm\CODING\RISE HE\`
 2. **University first-run "Getting started" checklist** (Klaviyo-pattern, adapted, not copied): a checklist card on the Dashboard with progress indicator (e.g. Add users → Upload branding → Verify domain → Import graduates → Configure cohort timing → Review pre-drafted campaign → Send test → Add billing). It **disappears once complete** (with "show again" in Settings → Help). Empty states link to the relevant step. [REQ-CALL raw: Klaviyo onboarding/nav research request; exact steps = DESIGN-ADD]
 3. **Plesk subdomain API** as a host option: if hosting stays on Plesk, the provisioning job may add the subdomain through Plesk's API, with the `plesk bin subdomain` CLI as fallback. It is behind the same `DomainProvisioner` interface as Cloudflare, so the host can change. **[OPEN]** until the host is chosen. [REQ-CALL raw; REQ-CHAT raw "Plesk is sufficient right?… all under one project with subdomains like my Pulse project"]
 4. **`.ac.uk` domains**: RISE itself is unlikely to be eligible (Jisc eligibility policy); Euan asked for an eligibility-assessment email to be drafted later. Product impact: the platform must not assume a RISE `.ac.uk` domain. Universities use their own `.ac.uk` subdomain through custom domains (§6.5). [REQ-CHAT raw]
-5. **"Quickest way to integrate this webpage"**: offer the university (a) a plain link/QR to the hosted page and (b) an optional embeddable snippet (iframe) for their own site. The embed is **[OPEN]**, only if their CSP allows. [REQ-CHAT raw question; options = DESIGN-ADD]
+5. **"Quickest way to integrate this webpage"**: offer the university (a) a plain link/QR to the branded page and (b) an optional embeddable snippet (iframe) for their own site. The embed is **[OPEN]**, only if their CSP allows. [REQ-CHAT raw question; options = DESIGN-ADD]
 
 ### 11A.5 Users, personas and positioning
 
@@ -2547,20 +2661,21 @@ Source for every row: **[Call with Mo, 15 Nov 2026 (recording)]**. Each change w
 | M7 | Portal changes before users/roles; launch end of January 2027; Feb conversations; timeline after scaffolding; Twilio dependency | 10 (warning box, P1a/P1b), 6.3, 11.2 (OQ-MO-5) |
 | M8 | Action items for Mo and Euan; "Purlos" name unclear | 10 (action table), 6.3, 11.2 (OQ-MO-3, OQ-MO-4) |
 
-## Appendix A — 2026 HE Version 2 survey catalogue (seed data)
+## Appendix A — 2026 HE Version 3 survey catalogue (seed data)
 
-> See also §11A.1: the salary annualisation hint (hourly × 2000 FT / × 1000 PT), merge fields (`{{1}}`, `{college name}`, `{course_title}`, `{support links}`, careers contact), the per-tenant careers support links, and the earlier "2026 HE" template to seed alongside Version 2.
+> See also §11A.1: the salary annualisation hint (hourly × 2000 FT / × 1000 PT), merge fields (`{{1}}`, `{college name}`, `{course_title}`, `{support links}`, careers contact), the per-tenant careers support links, and the earlier "2026 HE" and Version 2 templates kept in the library.
 
-Source: Appendix S of the 9 Nov admin spec, extracted from `/workspace/risehe-whatsapp-demo.html` (46 question nodes plus start/end). **Status:** a demo reconstruction. **HE specialist review is required before live use** (release gate 8).
+Source: Euan's pasted 2026 HE Version 3 text (19/11/2026), as recorded in the 20 Dec Flow Survey remake spec. **Status:** a demo reconstruction. **HE specialist review is required before live use** (release gate 8). Salary does not gain "Prefer not to say". Self-employed income keeps the Version 3 wording.
 
 **Seed wording placeholders:**
-- "Alex" → `{first_name}`
+- "Alex" / `{{1}}` → `{first_name}`
 - "Jenni from University" → `{sender_name} from {university}`
-- "BA Example" → `{course_name}`
-- "University" / "Uni" → `{university_short}`
+- "BA Example" / `{course_title}` → `{course_name}`
+- "University" / "Uni" / "BNU" → `{university_short}`
 - the example careers URL → tenant `careers_url`
+- `careers@bnu.ac.uk` → tenant careers email
 
-`fitPlans` and `useSkills` use dynamic wording via `activityNoun(ans)`: "current work" / "current role" / "current study" / "current activity/activities". Their verbatim stems are blank in the source, so **the stem wording is [OPEN] for HE review**.
+`fitPlans` and `useSkills` use dynamic wording via `activityNoun(ans)`: "current work" / "current study" / "current activities". The noun per pathway stays **[OPEN]** for HE review. The Version 3 paste uses "my current work".
 
 ### A.1 Branching `plan(ans)`
 
@@ -2569,27 +2684,28 @@ Source: Appendix S of the 9 Nov admin spec, extracted from `/workspace/risehe-wh
    2. In education
    3. Working on a professional portfolio
    4. Looking for a job
-   5. Applying to study a course
-   6. Other
+   5. Looking to start a business
+   6. Applying to study a course
+   7. Other
 2. activity=1 → `empType`:
    - FT/PT → `jobTitle`, `jobStart`, `qualReq`, `salary`, `seeking`
-   - self-employed → `selfTitle`, `selfStart`, `selfIncome`, `seeking`
+   - self-employed → `selfTitle`, `selfIncome`, `selfStart`, `seeking`
    - volunteering → `volRole`, `volStart`, `seeking`
    - then `seeking`=Yes → `seekSupport`
 3. activity=2 → `eduLevel`, `eduCourse`, `eduInst`, `eduEnd`.
 4. activity=3 → `portDetails`, `returnIntent`; if returnIntent ∈ {year out, further in future} → `returnType`.
 5. activity=4 → `jobsWanted`, `hadInterviews`, `upcoming`; then:
    - upcoming=Yes → `interviewWhen`
-   - then `blocker`
-   - blocker=Other → `blockerOther`
+   - upcoming=No → `blocker`; blocker=Other → `blockerOther`
    - then `jobSupport`
-6. activity=5 → `appLevel`, `appInst`, `appStart`, `appOffers`, `appSupport`, `appBackup`.
-7. activity=6 → `otherWhat`, `otherDetails`, `returnIntent` (→ `returnType` as in step 4).
-8. Shared closing block for every route:
-   - `fitPlans`; if answer ≥3 → `plansWhy`
+6. activity=5 → `bizType`, `bizSupport`.
+7. activity=6 → `appLevel`, `appInst`, `appStart`, `appOffers`, `appSupport`, `appBackup`.
+8. activity=7 → `otherWhat`, `otherDetails`, `returnIntent` (→ `returnType` as in step 4).
+9. Shared Reflection block for every route, stored once:
    - `useSkills`; if answer ≥3 → `skillsWhy`; if skillsWhy=Other → `skillsOther`
-   - then `cfSubject`, `cfProvider`, `cfQual`, `cfDiff`, `life` (0–10), `helpful`
-9. Closing message: careers contact details + neutral GO information pointing to graduateoutcomes.ac.uk. No coaching.
+   - `fitPlans`; if answer ≥3 → `plansWhy`
+   - then `cfSubject`, `cfProvider`, `cfQual`, `cfDiff`, `life` (0–10)
+10. Shared Closing block, stored once: `helpful`, then the closing message with careers contact details and neutral GO information pointing to graduateoutcomes.ac.uk. No coaching.
 
 **Metric tags:**
 - `activity` + `empType` + SOC-coded `jobTitle` feed the progression proxy
@@ -2599,58 +2715,69 @@ Source: Appendix S of the 9 Nov admin spec, extracted from `/workspace/risehe-wh
 - `skillsWhy` → curriculum feedback
 - `life` → support context only
 
-**WhatsApp message count per completed route** (conversational mode): 12–20 outbound, 11–19 inbound. The demo estimate by activity is 1→16, 2→15, 3→14, 4→17, 5→16, 6→15.
+**Purpose** (one per question; drives the builder bank, the delete confirmation, and completion):
+- **Regulation / reputation** (`regulation`): `activity`, `empType`, `jobTitle`, `selfTitle`, `salary`, `selfIncome`, `fitPlans`, `useSkills`. These are the TEF or league-table inputs above. They are the bank in the question canvas. Deleting or retagging one requires the TEF or League Tables confirmation.
+- **Feedback** (`feedback`): `plansWhy`, `skillsWhy`, `skillsOther`, `seekSupport`, `jobSupport`, `bizSupport`, `appSupport`, `cfSubject`, `cfProvider`, `cfQual`, `cfDiff`, `life`, `helpful`. Life satisfaction stays support context, not a TEF measure. The four "choose again" questions stay here; they are not TEF or league-table inputs.
+- **Business intel** (`business_intel`): the rest of the catalogue (course and application details, dates, interviews, blockers, qualification required, business type, and so on).
+- **General** (`general`): the default for a blank question added in the builder.
+
+A graduate is 100% complete when every `regulation` question that is still on the flow and on their branch has an answer. An employed graduate is not waiting on course level. An in-education graduate is not waiting on salary. The percent is regulation questions answered divided by regulation questions on that path.
+
+**WhatsApp message count per completed route** (conversational mode): about 12–20 outbound. Typical totals by pathway are in the Version 3 remake spec §4.14.
 
 ### A.2 Question nodes
 
 | Key | Label | Type | Options | Wording (seed; HE review required) |
 |---|---|---|---|---|
-| `activity` | Main activity | choice | Employed/Self-employed; In education; Working on a professional portfolio; Looking for a job; Applying to study a course; Other (travel, caring for someone, retired etc) | Hi Alex, it's Jenni from University 👋 Since completing the BA Example course, we want to continue to support you with your career as a graduate. To help us provide tailored support, are you...? Just for now, reply back with a number from 1 to 6, and you'll get a chance to share your thoughts in a moment! ⚡ If you are doing more than one of these things, select the option you consider as your main activity. |
-| `empType` | Employment type | choice | Full-time employment; Part-time employment; I am self-employed, working freelance, or running my own business; I am volunteering/in an unpaid role | Thank you for answering some key questions to help see how you're doing. Which of these best describes your employment? |
-| `jobTitle` | Job title & company | text | free text | Well done for finding employment! To ensure we can find the best support for you, please confirm your job title and the company you work for. Just type below! |
-| `jobStart` | Employment start date | text | free text | Final couple of questions now. Please confirm the start date of your employment. A rough estimate is fine, like September 2025 or January 2026 📅 |
+| `activity` | Main activity | choice | Employed/Self-employed; In education; Working on a professional portfolio; Looking for a job; Looking to start a business; Applying to study a course; Other (travel, caring for someone, retired etc) | Hi {first_name} it's Jenni from {university} 👋 Since completing the {course_name} course, we want to continue to support you with your career as a graduate. To help us provide tailored support, are you...? You can just answer back by typing in either 1, 2, 3, 4, 5, 6 or 7. |
+| `empType` | Employment type | choice | Full-time employment; Part-time employment; I am self-employed, working freelance, or running my own business; I am volunteering/in an unpaid role | Thank you for answering some key questions to help see how you're doing, and well done for finding employment! Which of these best describes your employment? |
+| `jobTitle` | Job title | text | free text | Thanks for confirming. To ensure we can find the best support for you, please confirm your job title. Just type below! |
+| `jobStart` | Employment start date | text | free text | Final couple of questions now. Please confirm the start date of your employment. A rough estimate is fine, like, September 2025 or January 2026 📅 |
 | `qualReq` | Qualification required? | choice | Yes, both the level and subject of qualification was a formal requirement; Yes, the level of qualification was a formal requirement; Yes, the subject of the qualification was a formal requirement; Yes, while the qualification was not a formal requirement it did give me an advantage; No, the qualification was not required; Don't know | Did you need the qualification that you completed a year ago to get the job? |
-| `salary` | Salary band | choice | <£24k; £24k–27k; £27k–30k; £30k–33k; £33k–36k; £36k–39k; £39k–42k; £42k–45k; >£45k | What is your current salary range? (If you're paid hourly, an annual estimate is fine.) |
+| `salary` | Salary band | choice | <24k; 24-27k; 27-30k; 30-33k; 33-36k; 36-39k; 39-42k; 42-45k; >45k | What is your current salary range? (if paid hourly: rate x 2000 if full time, rate x 1000 if part time) |
 | `selfTitle` | Self-employed title & business | text | free text | Amazing! To ensure we can find the best support for you, please confirm your job title and the name of your company/service. |
-| `selfStart` | Self-employment start date | text | free text | Please confirm the start date of your self-employment. A rough estimate is fine, like September 2025 or January 2026 📅 |
-| `selfIncome` | Est. annual income | choice | <£24k; £24k–27k; £27k–30k; £30k–33k; £33k–36k; £36k–39k; £39k–42k; £42k–45k; >£45k | What is your estimated annual income from self-employment? |
-| `volRole` | Volunteering role & organisation | text | free text | Thanks for letting us know. What is your volunteering role and organisation? |
-| `volStart` | Volunteering start date | text | free text | When did you start volunteering? A rough estimate is fine, like September 2025 or January 2026 📅 |
+| `selfIncome` | Est. annual income | choice | <24k; 24-27k; 27-30k; 30-33k; 33-36k; 36-39k; 39-42k; 42-45k; >45k | What is your estimated annual income from employment? |
+| `selfStart` | Self-employment start date | text | free text | Last question about your employment! Please confirm the start date of your self-employment. A rough estimate is fine, like, September 2025 or January 2026 📅 |
+| `volRole` | Volunteering role & organisation | text | free text | What is your volunteering role and company? |
+| `volStart` | Volunteering start date | text | free text | When did you start volunteering? A rough estimate is fine, like, September 2025 or January 2026 📅 |
 | `seeking` | Seeking new job/promotion | choice | Yes; No | Last question about your employment! Are you currently seeking a new job or a promotion? |
 | `seekSupport` | Support wanted (job/promotion) | text | free text | How can we support you in this process? |
 | `eduLevel` | Course level | choice | Undergraduate; Postgraduate; PhD; Other | Thank you for answering some key questions to help see how you're doing, and well done for starting a new course! What type of course is it? |
 | `eduCourse` | Course name | text | free text | What course are you studying? Just type your full course name below! For example, MA Environmental Humanities... |
 | `eduInst` | Institution | text | free text | Where are you studying? Just type the institution below. |
-| `eduEnd` | Course end date | text | free text | When does the course end? A rough estimate is fine, like September 2026 or January 2027 📅 |
+| `eduEnd` | Course end date | text | free text | When does the course end? A rough estimate is fine, like, September 2026 or January 2027 📅 |
 | `portDetails` | Portfolio details | text | free text | Thank you for answering some key questions to help see how you're doing. With regards to your professional portfolio, could you please provide more details about your activities, if applicable? |
 | `jobsWanted` | Jobs sought | text | free text | Thank you for answering some key questions to help see how you're doing. With regards to your job search, what sort of jobs are you looking for? |
 | `hadInterviews` | Had interviews | choice | Yes; No | Have you had any interviews? |
 | `upcoming` | Upcoming interviews | choice | Yes; No | Do you have any upcoming interviews? |
-| `interviewWhen` | Interview date | text | free text | When is your interview scheduled? (Estimate if not confirmed) |
+| `interviewWhen` | Interview date | text | free text | When is your interview scheduled?(estimate if not confirmed) |
 | `blocker` | Blocker | choice | Rejection before interview; Rejection following interview; Other | What's been the blocker to getting a job offer in the past? |
-| `blockerOther` | Blocker (other) | text | free text | Please specify |
+| `blockerOther` | Blocker (other) | text | free text | Please Specify |
 | `jobSupport` | Support wanted (job search) | text | free text | How can we support you in this process? |
-| `appLevel` | Applying for level | choice | Undergraduate; Postgraduate; PhD; Other | Thank you for answering some key questions to help see how you're doing. With regards to your applications to pursue further study, what type of course are you applying to? |
+| `bizType` | Business type | text | free text | Thank you for answering some key questions to help see how you're doing. With regards to starting your business, what sort of business are you looking to start? |
+| `bizSupport` | Support wanted (business) | text | free text | How can we support you in this process? |
+| `appLevel` | Applying for level | choice | Undergraduate; Postgraduate; PhD; Other | Thank you for answering some key questions to help see how you're doing. With regards to your applications to pursue further study. What type of course are you applying to? |
 | `appInst` | Institutions applied to | text | free text | Which institutions have you applied to? |
-| `appStart` | Planned start | text | free text | When are you planning to begin your studies? (e.g. September 2026, January 2027, next semester) |
+| `appStart` | Planned start | text | free text | When are you planning to begin your studies? (e.g., September 2026, January 2027, next semester) |
 | `appOffers` | Offers | choice | Conditional; Unconditional; Not yet | Have you received offers yet? |
-| `appSupport` | Support wanted (applications) | text | free text | Is there any way we can support you in this application process? |
+| `appSupport` | Support wanted (applications) | text | free text | Is there anyway we can support you in this application process? |
 | `appBackup` | Backup plan | text | free text | What is your backup plan if your application is unsuccessful? |
-| `otherWhat` | Current activity | choice | Travel; Caring; Retired; Other | Thank you for answering some key questions to help see how you're doing. What are you up to? |
+| `otherWhat` | Current activity | choice | Travel; Caring; Retired; Other | What are you up to? |
 | `otherDetails` | Activity details | text | free text | Could you please provide more details about your activities, if applicable? |
 | `returnIntent` | Return intention | choice | Yes, just taking a year out; Yes, but further in the future; Not in the foreseeable future | Do you intend to return to studies or employment in the future? |
 | `returnType` | Plan to return to | choice | Studies; Employment; Self-employment | What would you plan to return to? |
-| `fitPlans` | Fits future plans | choice | Strongly agree; Agree; Neither agree nor disagree; Disagree; Strongly disagree |  |
-| `plansWhy` | Future plans & support | text | free text | Why is this, what are your future plans and what can Uni do to help you get on the right track with them? |
-| `useSkills` | Using what I learned | choice | Strongly agree; Agree; Neither agree nor disagree; Disagree; Strongly disagree |  |
+| `useSkills` | Using what I learned | choice | Strongly agree; Agree; Neither agree nor disagree; Disagree; Strongly disagree | To what extent do you agree or disagree with this statement: I am using what I learned during my studies in my current {activity}? |
 | `skillsWhy` | Skills reason | choice | I feel that my learnings did not benefit the path I ultimately chose; My learnings would benefit my preferred activity, but I am currently pursuing something else; Other | Why is this? |
-| `skillsOther` | Skills reason (other) | text | free text | Please specify |
+| `skillsOther` | Skills reason (other) | text | free text | Please Specify |
+| `fitPlans` | Fits future plans | choice | Strongly agree; Agree; Neither agree nor disagree; Disagree; Strongly disagree | To what extent do you agree or disagree with this statement: My current {activity} fits with my future plans? |
+| `plansWhy` | Future plans & support | text | free text | Why is this, what are your future plans and what can {university_short} do to help you get on the right track with them? |
 | `cfSubject` | Again: different subject | choice | Very likely; Likely; Neither likely nor unlikely; Unlikely; Very unlikely; Don't know | If you were to choose whether or not to do your course again, how likely or unlikely is it that you would: Do a different subject |
 | `cfProvider` | Again: different provider | choice | Very likely; Likely; Neither likely nor unlikely; Unlikely; Very unlikely; Don't know | If you were to choose whether or not to do your course again, how likely or unlikely is it that you would: Study at a different provider |
 | `cfQual` | Again: different qualification | choice | Very likely; Likely; Neither likely nor unlikely; Unlikely; Very unlikely; Don't know | If you were to choose whether or not to do your course again, how likely or unlikely is it that you would: Work towards a different type of qualification |
 | `cfDiff` | Again: something different | choice | Very likely; Likely; Neither likely nor unlikely; Unlikely; Very unlikely; Don't know | If you were to choose whether or not to do your course again, how likely or unlikely is it that you would: Decide to do something completely different |
 | `life` | Life satisfaction (0–10) | scale | 0–10 | On a scale of zero (extremely dissatisfied) to ten (extremely satisfied), how satisfied are you with your life nowadays? |
-| `helpful` | Careers info helpful | choice | Yes; No | As a graduate of University, you can continue to receive dedicated support from our Careers & Employability team. Check out all the support we provide here: https://example.edu/careers Has this been helpful? |
+| `helpful` | Careers info helpful | choice | Yes; No | As a graduate of {university}, you can continue to receive dedicated support from our Careers & Employability team. Check out all the support we provide here {careers_url} Has this been helpful? |
+| `end` | Closing | end | — | Please be assured that the Careers team are at hand to help you. If you have any questions, please get in touch at {careers_email} 🙂 Finally, all UK university leavers will be contacted fifteen months after graduation to complete the national Graduate Outcomes Survey. Taking part in the survey allows us to shape and improve our support services and courses, and helps students make decisions about their own career journey. Please complete the survey when contacted, and you can find out more at www.graduateoutcomes.ac.uk Have a great day! |
 
 ---
 
@@ -2710,7 +2837,7 @@ Source: Appendix S of the 9 Nov admin spec, extracted from `/workspace/risehe-wh
 | 48 | University "Getting started" checklist that disappears once complete (Klaviyo pattern adapted) | REQ-CALL raw (Klaviyo onboarding/nav research) | 11A.4.2 |
 | 49 | Plesk subdomain API / `plesk bin subdomain` as host option behind a provisioner interface | REQ-CALL raw; REQ-CHAT raw | 11A.4.3 |
 | 50 | No RISE `.ac.uk` assumption; eligibility email later | REQ-CHAT raw | 11A.4.4 |
-| 51 | Hosted page integration: link/QR + optional embed [OPEN] | REQ-CHAT raw | 11A.4.5 |
+| 51 | Branded page integration: link/QR + optional embed [OPEN] | REQ-CHAT raw | 11A.4.5 |
 | 52 | Marketing persona runs outreach (Data team role by default; "Marketing" label OPEN) | REQ-CALL raw 8 Nov stakeholder copy | 11A.5.1 |
 | 53 | Board-ready AI cohort analysis export for the research team | REQ-CALL raw 8 Nov | 11A.5.2 |
 | 54 | Product positioning copy ("built around TEF… one connected system") | REQ-CALL raw 8 Nov | 11A.5.3 |

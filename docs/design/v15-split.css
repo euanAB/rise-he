@@ -1,0 +1,24 @@
+/* V15 Flow Survey platform split */
+.costchip { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 2px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.costchip b { font: 600 13px/18px var(--font-mono); }
+.costchip span { font-size: 11px; line-height: 14px; color: var(--muted-foreground); }
+.omni { display: grid; gap: 16px; }
+.omni__paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+.omni__path { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); padding: 14px; display: grid; gap: 10px; }
+.omni__path h3 { margin: 0; font-size: 15px; }
+.omni__msg { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; background: var(--background); display: grid; gap: 4px; }
+.omni__msg b { font-weight: 600; }
+.omni__follow { border-style: dashed; }
+.flowlist, .sendlist { display: grid; gap: 12px; }
+.sendfilters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.canvas3 { display: grid; grid-template-columns: 240px minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
+.canvas3__col { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); padding: 12px; display: grid; gap: 8px; }
+.canvas3__tree { display: grid; gap: 8px; justify-items: center; }
+.canvas3__node { width: min(420px, 100%); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; background: var(--background); }
+.canvas3__node.is-on { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+.canvas3__kind { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); }
+.canvas3__mini { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.canvas3__mini span { font-size: 10px; padding: 2px 6px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--muted-foreground); }
+.canvas3__mini span.is-on { border-color: var(--primary); color: var(--foreground); }
+.ratebox { display: grid; gap: 6px; }
+@media (max-width: 1100px) { .canvas3 { grid-template-columns: 1fr; } }

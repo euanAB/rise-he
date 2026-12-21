@@ -5,13 +5,15 @@ export function RouteTabs({
   tabs,
   current,
   label = "Sections",
+  spread = false,
 }: {
   tabs: { href: string; label: string }[]
   current: string
   label?: string
+  spread?: boolean
 }) {
   return (
-    <nav className="flex gap-1 overflow-x-auto border-b" aria-label={label}>
+    <nav className={cn("flex overflow-x-auto border-b", spread ? "w-full justify-between gap-4" : "gap-1")} aria-label={label}>
       {tabs.map((tab) => {
         const active = current === tab.href.split("?")[0]
         return (

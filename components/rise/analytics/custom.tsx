@@ -12,7 +12,7 @@ export function CustomReportsScreen() {
   const rows = useMemo(() => {
     if (group === "Subject") return SUBJECTS.map((subject) => ({ label: subject.subject, value: subject.value }))
     return [
-      { label: "Hosted page", value: metric === "Response rate" ? 60.8 : 74 },
+      { label: "Branded page", value: metric === "Response rate" ? 60.8 : 74 },
       { label: "WhatsApp", value: metric === "Response rate" ? 31.8 : 69 },
       { label: "Careers-assisted", value: metric === "Response rate" ? 7.4 : 62 },
     ]

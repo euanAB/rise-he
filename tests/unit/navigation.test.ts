@@ -12,10 +12,11 @@ describe("portal navigation", () => {
       "Students",
       "Traffic lights",
       "Goals",
+      "Flows",
       "Campaigns",
       "Careers",
       "Inbox",
-      "Hosted page",
+      "Branded page",
       "Notifications",
       "Support",
       "Settings",
@@ -32,6 +33,12 @@ describe("portal navigation", () => {
 
   it("resolves a sub-page and rejects an unknown one", () => {
     expect(resolveSection("/analytics", ["metrics"])?.title).toBe("Metrics")
+    expect(resolveSection("/flows", ["surveys"])?.title).toBe("Flow Survey")
+    expect(decodePath("/flows/surveys/c25/builder/flow")).toMatchObject({ route: "builder", campaign: "c25", tabs: { builder: "flow" } })
+    expect(decodePath("/campaigns/dropin")).toMatchObject({ route: "send-campaign", campaign: "dropin" })
+    expect(decodePath("/campaigns/dropin/audience/nursing")).toMatchObject({ route: "send-campaign", campaign: "dropin", tabs: { send: "audience:nursing" } })
+    expect(decodePath("/flows/jisc-date")).toMatchObject({ route: "flow-canvas", campaign: "jisc-date" })
+    expect(decodePath("/campaigns/c25/builder")).toMatchObject({ route: "builder", campaign: "c25" })
     expect(resolveSection("/analytics", ["not-a-page"])).toBeNull()
     expect(resolveSection("/", undefined)?.title).toBe("Home")
   })
@@ -55,20 +62,27 @@ describe("portal navigation", () => {
       "/students/live",
       "/traffic-lights",
       "/goals",
+      "/flows",
+      "/flows/surveys",
       "/campaigns",
-      "/campaigns/c25/builder",
-      "/campaigns/c25/builder/goals",
-      "/campaigns/c25/builder/flow",
-      "/campaigns/c25/builder/logic",
-      "/campaigns/c25/builder/schedule",
-      "/campaigns/c25/builder/preview",
-      "/campaigns/c25/builder/review",
-      "/campaigns/c25/builder/versions",
-      "/campaigns/c25/report",
-      "/campaigns/c25/report/people",
-      "/campaigns/c25/report/results",
-      "/campaigns/c25/report/responses",
-      "/campaigns/c25/report/final",
+      "/campaigns/dropin",
+      "/campaigns/dropin/report",
+      "/campaigns/event-reminder",
+      "/flows/jisc-date",
+      "/flows/clicked-noreply",
+      "/flows/surveys/c25/builder",
+      "/flows/surveys/c25/builder/goals",
+      "/flows/surveys/c25/builder/flow",
+      "/flows/surveys/c25/builder/logic",
+      "/flows/surveys/c25/builder/schedule",
+      "/flows/surveys/c25/builder/preview",
+      "/flows/surveys/c25/builder/review",
+      "/flows/surveys/c25/builder/versions",
+      "/flows/surveys/c25/report",
+      "/flows/surveys/c25/report/people",
+      "/flows/surveys/c25/report/results",
+      "/flows/surveys/c25/report/responses",
+      "/flows/surveys/c25/report/final",
       "/graduates/amara",
       "/graduates/amara/responses",
       "/graduates/amara/progress",

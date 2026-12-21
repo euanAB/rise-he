@@ -8,7 +8,7 @@ export function BrandingScreen() {
   return (
     <ScreenFrame
       title="Branding and domain"
-      subtitle="Logo, survey domain and the hosted-page look."
+      subtitle="Logo, survey domain and the branded page look."
       primaryAction={<Button onClick={() => demoToast("Saved. A live workspace would write an audit row.")}>Save</Button>}
     >
       <Panel title="Domain" subtitle="survey.bucks.example">

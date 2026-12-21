@@ -38,9 +38,8 @@ const toneBar: Record<string, string> = {
 }
 
 const ASK = [
-  ["Plan a check-in", "Draft questions, audience and timing from the cohort dates.", "Draft plan saved for PGT 2025. Start 12 Jan 2027, WhatsApp first, then email, then phone. Nothing has been sent."],
+  ["Plan a campaign or follow up on an existing one", "Questions, audience and timing for a new check-in, or the next step on one already open.", "Class of 2025 is live: 156 clicked and have not started. PGT 2025 is in review. Nursing is still a draft. A new check-in stays a draft. Nothing has been sent."],
   ["Who needs support", "Red and amber graduates, and the reason on each record.", "23 example graduates are red and overdue or at risk. The most urgent in this sample are Sam Turner, Amara Okafor and Kofi Mensah."],
-  ["Draft a reminder", "A nudge for people who clicked and did not start.", "Hi {first_name}, you opened the check-in but have not started. It takes about five minutes: {survey_link}. This is a draft only."],
   ["Explain skills use", "Why the number is amber, and who to contact.", "Skills use is 64.2% against a 70% target. Hannah Kerr is employed and not using the skills from the course. Unknowns are excluded from the percentage."],
 ]
 
@@ -77,13 +76,13 @@ export function HomeScreen({ scope }: { scope: "c25" | "all" }) {
               className="h-9 rounded-md border border-input bg-card px-3 text-sm"
             >
               <option value="c25">Class of 2025 · latest</option>
-              <option value="all">All campaigns since Jan 2026</option>
+              <option value="all">All Flow Surveys since Jan 2026</option>
             </select>
           </label>
         }
         primaryAction={
           <Button asChild>
-            <Link href="/campaigns/c25/builder">Create campaign</Link>
+            <Link href="/flows/surveys/draft-new/builder">Create Flow Survey</Link>
           </Button>
         }
       />
@@ -118,7 +117,7 @@ export function HomeScreen({ scope }: { scope: "c25" | "all" }) {
               Ask
             </Button>
           </form>
-          <div className="mt-4 grid gap-3 text-left sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-4 grid gap-3 text-left sm:grid-cols-2 xl:grid-cols-3">
             {ASK.map(([title, detail, answer]) => (
               <button
                 key={title}
@@ -189,7 +188,7 @@ export function HomeScreen({ scope }: { scope: "c25" | "all" }) {
         <section className="grid gap-4 border-t pt-5 lg:grid-cols-2">
           <div>
             <h2 className="text-sm font-semibold">Graduate outcomes summary</h2>
-            <p className="text-xs text-muted-foreground">{all ? "All campaigns · example totals" : "Class of 2025 · 15-month check-in"}</p>
+            <p className="text-xs text-muted-foreground">{all ? "All Flow Surveys · example totals" : "Class of 2025 · 15-month check-in"}</p>
             <p className="mt-3 font-mono text-4xl font-semibold tracking-tight">{all ? "1,753" : "842"}</p>
             <p className="text-sm">Graduates fully completed</p>
             <p className="mt-1 text-xs text-success">+45.2% vs Class of 2024 on the same campaign day</p>
@@ -204,7 +203,7 @@ export function HomeScreen({ scope }: { scope: "c25" | "all" }) {
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           {[
             ["Per graduate invited", "0.47", "completions"],
-            ["Hosted page", "512", "60.8%"],
+            ["Branded page", "512", "60.8%"],
             ["WhatsApp automated", "268", "31.8%"],
             ["Careers-assisted", "62", "7.4%"],
             ["Not yet answered", "958", "excluded from %"],
