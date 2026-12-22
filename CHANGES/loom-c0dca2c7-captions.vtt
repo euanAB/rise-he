@@ -1,0 +1,289 @@
+WEBVTT
+
+1
+00:00:00.011 --> 00:00:02.688
+<v 0>Okay,</v>
+
+2
+00:00:03.089 --> 00:00:05.884
+so, I'm starting off with this view,
+
+3
+00:00:05.884 --> 00:00:09.233
+uh, because it's the most important one,
+
+4
+00:00:10.295 --> 00:00:13.047
+and even though it's sort of the most detailed one,
+
+5
+00:00:13.047 --> 00:00:15.163
+and, uhm, yeah,
+
+6
+00:00:15.163 --> 00:00:17.687
+anyway, so, what I would do,
+
+7
+00:00:18.012 --> 00:00:20.307
+the traffic light system would be the first column,
+
+8
+00:00:20.307 --> 00:00:22.353
+uhm,
+
+9
+00:00:22.364 --> 00:00:26.846
+and it'd be really bold, so the whole cell would be coloured red for
+
+10
+00:00:26.846 --> 00:00:29.900
+red, right? Uhm,
+
+11
+00:00:29.911 --> 00:00:32.096
+and, so that'd be the first one.
+
+12
+00:00:32.096 --> 00:00:35.409
+By default, it would only show TEF,
+
+13
+00:00:36.319 --> 00:00:40.379
+but then there'd be a filter to,
+
+14
+00:00:40.379 --> 00:00:43.438
+uhm, allow, to change to,
+
+15
+00:00:43.438 --> 00:00:46.335
+uhm, leak table,
+
+16
+00:00:47.107 --> 00:00:49.821
+or to have both. Okay?
+
+17
+00:00:51.606 --> 00:00:53.788
+Then, we have grad,
+
+18
+00:00:53.788 --> 00:00:57.176
+uh, student ID, then graduate name,
+
+19
+00:00:57.532 --> 00:01:01.261
+then course, uhm,
+
+20
+00:01:01.271 --> 00:01:04.181
+timing, I have, I don't know what, uhm.
+
+21
+00:01:04.181 --> 00:01:07.049
+What that's about, uhm,
+
+22
+00:01:07.059 --> 00:01:09.415
+like, what that column is for, but that's something I want to,
+
+23
+00:01:09.415 --> 00:01:12.133
+uhm, speak to you and further about.
+
+24
+00:01:12.133 --> 00:01:16.323
+Uhm,
+
+25
+00:01:16.333 --> 00:01:18.556
+reason, so now,
+
+26
+00:01:18.556 --> 00:01:21.663
+here's the thing. Uhm,
+
+27
+00:01:21.674 --> 00:01:23.716
+if it's filtered to TEF,
+
+28
+00:01:24.151 --> 00:01:26.573
+the reason would just be the reason for TEF,
+
+29
+00:01:26.646 --> 00:01:30.159
+right? Uhm,
+
+30
+00:01:30.169 --> 00:01:33.122
+I won't go into plans don't fit, uhm,
+
+31
+00:01:33.133 --> 00:01:36.267
+activity doesn't fit the future plans, because that's not part of TEF.
+
+32
+00:01:36.267 --> 00:01:39.806
+Uhm,
+
+33
+00:01:39.816 --> 00:01:42.407
+if both of them appear, so if, if we've,
+
+34
+00:01:42.407 --> 00:01:44.765
+uhm, if the person selected to see both,
+
+35
+00:01:45.250 --> 00:01:47.758
+then there'd be reason for TEF, uhm,
+
+36
+00:01:47.768 --> 00:01:50.284
+light, and separately reason for,
+
+37
+00:01:50.284 --> 00:01:52.309
+uhm, leak table light, yeah.
+
+38
+00:01:52.309 --> 00:01:54.580
+And the, the second light is not unilight,
+
+39
+00:01:54.580 --> 00:01:56.648
+it's leak table light, or,
+
+40
+00:01:56.648 --> 00:01:59.425
+uhm, leak table rag,
+
+41
+00:01:59.425 --> 00:02:01.653
+you can call it R-A-G, for red, umber,
+
+42
+00:02:01.653 --> 00:02:05.954
+green, right. Uhm,
+
+43
+00:02:05.964 --> 00:02:08.352
+and then suggested next action.
+
+44
+00:02:08.352 --> 00:02:12.136
+So, it,
+
+45
+00:02:12.136 --> 00:02:20.499
+we need to, uhm, evaluate how we're
+
+46
+00:02:20.499 --> 00:02:22.679
+going to show this because,
+
+47
+00:02:22.679 --> 00:02:27.023
+uh, the, there may be multiple next actions,
+
+48
+00:02:27.309 --> 00:02:30.019
+well, suggested next action,
+
+49
+00:02:30.209 --> 00:02:33.605
+and, uhm,
+
+50
+00:02:33.615 --> 00:02:36.414
+other actions to consider,
+
+51
+00:02:36.414 --> 00:02:40.438
+it should be another column, or other actions needed.
+
+52
+00:02:40.438 --> 00:02:45.197
+It will be another column for the other metrics that
+
+53
+00:02:45.197 --> 00:02:47.697
+have been answered negatively, right?
+
+54
+00:02:47.697 --> 00:02:50.948
+Uhm,
+
+55
+00:02:50.959 --> 00:02:53.296
+and, yeah,
+
+56
+00:02:53.386 --> 00:02:56.480
+we, yeah, okay, perfect. And then,
+
+57
+00:02:56.480 --> 00:02:59.071
+so,
+
+58
+00:02:59.071 --> 00:03:02.215
+if we were to do that and then see how that looks,
+
+59
+00:03:02.215 --> 00:03:05.584
+that would be great. I like the bit at the top.
+
+60
+00:03:05.584 --> 00:03:10.584
+Uhm.
+
+61
+00:03:12.523 --> 00:03:14.713
+I think, oh yeah,
+
+62
+00:03:14.713 --> 00:03:19.526
+and then, uhm,
+
+63
+00:03:19.537 --> 00:03:21.562
+Advisor, yeah, perfect.
+
+64
+00:03:21.690 --> 00:03:25.272
+And then you can have that button that you had before about each person
+
+65
+00:03:25.272 --> 00:03:27.676
+you can click into it. Oh, you've already got that,
+
+66
+00:03:27.676 --> 00:03:31.785
+perfect. And then. You can then, uhm,
+
+67
+00:03:31.795 --> 00:03:36.837
+basically log the communications with them.
+
+68
+00:03:37.392 --> 00:03:44.470
+Yeah. Uhm,
+
+69
+00:03:44.480 --> 00:03:46.966
+yeah. Okay,
+
+70
+00:03:47.634 --> 00:03:50.846
+so that's that. Now,
+
+71
+00:03:51.876 --> 00:03:56.477
+let's go to home. I'm going to stop this video and do
+
+72
+00:03:56.477 --> 00:03:58.529
+another one for our home.

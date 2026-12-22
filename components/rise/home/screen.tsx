@@ -38,9 +38,9 @@ const toneBar: Record<string, string> = {
 }
 
 const ASK = [
-  ["Plan a campaign or follow up on an existing one", "Questions, audience and timing for a new check-in, or the next step on one already open.", "Class of 2025 is live: 156 clicked and have not started. PGT 2025 is in review. Nursing is still a draft. A new check-in stays a draft. Nothing has been sent."],
+  ["Plan a campaign or follow up on an existing one", "Questions, audience and timing for a new check-in, or the next step on one already open.", "2025/26 is live: 156 clicked and have not started. PGT 2025/26 is in review. Nursing is still a draft. A new check-in stays a draft. Nothing has been sent."],
   ["Who needs support", "Red and amber graduates, and the reason on each record.", "23 example graduates are red and overdue or at risk. The most urgent in this sample are Sam Turner, Amara Okafor and Kofi Mensah."],
-  ["Explain skills use", "Why the number is amber, and who to contact.", "Skills use is 64.2% against a 70% target. Hannah Kerr is employed and not using the skills from the course. Unknowns are excluded from the percentage."],
+  ["Explain skills use", "Why the number is amber, and who to contact.", "Skills use is 64.4% against a 70% target. Hannah Kerr is employed and not using the skills from the course. Unknowns are excluded from the percentage."],
 ]
 
 const kpiHref: Record<string, string> = {
@@ -75,14 +75,14 @@ export function HomeScreen({ scope }: { scope: "c25" | "all" }) {
               }}
               className="h-9 rounded-md border border-input bg-card px-3 text-sm"
             >
-              <option value="c25">Class of 2025 · latest</option>
-              <option value="all">All Flow Surveys since Jan 2026</option>
+              <option value="c25">2025/26 · latest</option>
+              <option value="all">All surveys since Jan 2026</option>
             </select>
           </label>
         }
         primaryAction={
           <Button asChild>
-            <Link href="/flows/surveys/draft-new/builder">Create Flow Survey</Link>
+            <Link href="/flows/surveys/draft-new/builder">Create survey</Link>
           </Button>
         }
       />
@@ -188,15 +188,15 @@ export function HomeScreen({ scope }: { scope: "c25" | "all" }) {
         <section className="grid gap-4 border-t pt-5 lg:grid-cols-2">
           <div>
             <h2 className="text-sm font-semibold">Graduate outcomes summary</h2>
-            <p className="text-xs text-muted-foreground">{all ? "All Flow Surveys · example totals" : "Class of 2025 · 15-month check-in"}</p>
+            <p className="text-xs text-muted-foreground">{all ? "All surveys · example totals" : "2025/26 · early check-in"}</p>
             <p className="mt-3 font-mono text-4xl font-semibold tracking-tight">{all ? "1,753" : "842"}</p>
             <p className="text-sm">Graduates fully completed</p>
-            <p className="mt-1 text-xs text-success">+45.2% vs Class of 2024 on the same campaign day</p>
+            <p className="mt-1 text-xs text-success">+45.2% vs 2024/25 on the same campaign day</p>
           </div>
           <div>
-            <p className="mt-6 font-mono text-4xl font-semibold tracking-tight lg:mt-10">{all ? "70.1%" : "71.4%"}</p>
-            <p className="text-sm">Progression · early RISE proxy · n={all ? "1,753" : "842"}</p>
-            <p className="mt-1 text-xs text-success">+3.1 pts vs Class of 2024</p>
+            <p className="mt-6 font-mono text-4xl font-semibold tracking-tight lg:mt-10">{all ? "70.1%" : "71.3%"}</p>
+            <p className="text-sm">Progression · early RISE proxy · n={all ? "1,753" : "726"}</p>
+            <p className="mt-1 text-xs text-success">+3.0 pts vs 2024/25</p>
           </div>
         </section>
 
@@ -263,7 +263,7 @@ export function HomeScreen({ scope }: { scope: "c25" | "all" }) {
           <Panel className="xl:col-span-3" title="Completed surveys over time" subtitle="Cumulative completions, current campaign against the prior one">
             <CompletionsChart />
           </Panel>
-          <Panel className="xl:col-span-2" title="Support traffic lights" subtitle={`Of ${fmt(COHORT.red + COHORT.amber + COHORT.green)} completed responses · TEF lens`} action={<Link href="/traffic-lights" className="text-sm text-primary hover:underline">Open</Link>}>
+          <Panel className="xl:col-span-2" title="Support traffic lights" subtitle={`Of ${fmt(COHORT.red + COHORT.amber + COHORT.green)} completed responses · TEF lens`} action={<Link href="/analytics/students" className="text-sm text-primary hover:underline">Open</Link>}>
             <RagDonut redN={COHORT.red} amberN={COHORT.amber} greenN={COHORT.green} />
           </Panel>
         </div>
@@ -301,7 +301,7 @@ export function HomeScreen({ scope }: { scope: "c25" | "all" }) {
           <Panel className="lg:col-span-2" title="Year over year" subtitle="The same proxies across graduating cohorts">
             <YearChart />
           </Panel>
-          <Panel className="lg:col-span-3" title="Needs attention" subtitle="Red or overdue in the example sample · opening a row never sends" action={<Link href="/traffic-lights" className="text-sm text-primary hover:underline">View all</Link>} bodyClassName="p-0">
+          <Panel className="lg:col-span-3" title="Needs attention" subtitle="Red or overdue in the example sample · opening a row never sends" action={<Link href="/analytics/students" className="text-sm text-primary hover:underline">View all</Link>} bodyClassName="p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="text-left text-xs text-muted-foreground">

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { METRIC_IDS, itemHref, portalPaths, resolveSection, sidebarLabels } from "@/lib/navigation"
 import { PORTAL_NAV } from "@/lib/navigation"
-import { decodePath, preserveFeedbackRecord } from "@/lib/portal-v2/url"
+import { decodePath, preserveFeedbackRecord, urlFor } from "@/lib/portal-v2/url"
 import { demoTenant } from "@/lib/tenant"
 
 describe("portal navigation", () => {
@@ -9,14 +9,12 @@ describe("portal navigation", () => {
     expect(sidebarLabels()).toEqual([
       "Home",
       "Analytics",
-      "Students",
-      "Traffic lights",
+      "Profiles",
       "Goals",
-      "Flows",
-      "Campaigns",
+      "Outreach",
       "Careers",
       "Inbox",
-      "Branded page",
+      "Student portal",
       "Notifications",
       "Support",
       "Settings",
@@ -32,8 +30,20 @@ describe("portal navigation", () => {
   })
 
   it("resolves a sub-page and rejects an unknown one", () => {
-    expect(resolveSection("/analytics", ["metrics"])?.title).toBe("Metrics")
-    expect(resolveSection("/flows", ["surveys"])?.title).toBe("Flow Survey")
+    expect(resolveSection("/analytics", ["engagement"])?.title).toBe("Engagement")
+    expect(resolveSection("/outreach", ["surveys"])?.title).toBe("Send surveys")
+    expect(decodePath("/careers/advisers/jas-patel")).toMatchObject({ route: "careers", tabs: { careers: "advisers" }, adviser: "jas-patel" })
+    expect(urlFor({ route: "careers", tabs: { careers: "advisers" }, adviser: "jas-patel" })).toBe("/careers/advisers/jas-patel")
+    expect(decodePath("/graduates/joel/overview")).toMatchObject({ route: "graduate", grad: "joel", tabs: { grad: "everything" } })
+    expect(urlFor({ route: "survey-send", tabs: {} })).toBe("/outreach/send-survey")
+    expect(decodePath("/flows/library")).toMatchObject({ route: "survey-library" })
+    expect(decodePath("/flows/library/lib-he/uses")).toMatchObject({ route: "survey-edit", campaign: "lib-he", tabs: { lib: "uses" } })
+    expect(urlFor({ route: "survey-edit", campaign: "lib-event", tabs: { lib: "preview" } })).toBe("/flows/library/lib-event/preview")
+    expect(decodePath("/analytics/students")).toMatchObject({ route: "traffic-lights" })
+    expect(decodePath("/analytics/subjects")).toMatchObject({ route: "analytics", tabs: { analytics: "subject" } })
+    expect(decodePath("/outreach")).toMatchObject({ route: "outreach" })
+    expect(urlFor({ route: "traffic-lights", tabs: {} })).toBe("/analytics/students")
+    expect(urlFor({ route: "analytics", tabs: { analytics: "engagement" } })).toBe("/analytics/engagement")
     expect(decodePath("/flows/surveys/c25/builder/flow")).toMatchObject({ route: "builder", campaign: "c25", tabs: { builder: "flow" } })
     expect(decodePath("/campaigns/dropin")).toMatchObject({ route: "send-campaign", campaign: "dropin" })
     expect(decodePath("/campaigns/dropin/audience/nursing")).toMatchObject({ route: "send-campaign", campaign: "dropin", tabs: { send: "audience:nursing" } })
@@ -50,7 +60,10 @@ describe("portal navigation", () => {
       "/",
       "/analytics",
       "/analytics/metrics",
-      "/analytics/benchmarks",
+      "/analytics/engagement",
+      "/analytics/subjects",
+      "/analytics/students",
+      "/outreach",
       "/analytics/deliverability",
       "/analytics/custom",
       "/students",
@@ -60,9 +73,10 @@ describe("portal navigation", () => {
       "/students/upload",
       "/students/linking",
       "/students/live",
-      "/traffic-lights",
       "/goals",
       "/flows",
+      "/flows/library",
+      "/flows/library/lib-he",
       "/flows/surveys",
       "/campaigns",
       "/campaigns/dropin",
@@ -90,6 +104,13 @@ describe("portal navigation", () => {
       "/graduates/amara/audit",
       "/careers",
       "/careers/cases",
+      "/careers/advisers",
+      "/careers/advisers/jas-patel",
+      "/students/lists/new",
+      "/outreach/send-survey",
+      "/outreach/rewards",
+      "/settings/benchmarks",
+      "/settings/reminders",
       "/careers/schedule",
       "/careers/caseload",
       "/careers/phone",

@@ -11,34 +11,32 @@ async function openQuestion(page: Page, id: string) {
   await expect(page.locator(`.qd__q.is-open[data-qcard="${id}"]`)).toBeVisible()
 }
 
-test("Flow Survey builder keeps setup, unique counts, schedule panel, preview and review gates", async ({ page }) => {
+/* Choose a list in one of the "Send to" or "Leave out" boxes. */
+async function pickList(page: Page, label: string, name: string) {
+  await page.getByRole("combobox", { name: label }).click()
+  await page.getByRole("combobox", { name: label }).fill(name)
+  await page.locator(".lpick__menu").getByText(name, { exact: true }).first().click()
+}
+
+test("survey builder keeps setup, unique counts, schedule panel, preview and review gates", async ({ page }) => {
   test.setTimeout(90_000)
   await page.goto("/flows/surveys")
-  await page.getByRole("button", { name: "Create Flow Survey" }).click()
+  await page.getByRole("button", { name: "Send a survey" }).click()
+  await expect(page).toHaveURL("/outreach/send-survey")
+  await expect(page.getByRole("radio", { name: /^New/ })).toBeChecked()
+  await expect(page.getByRole("button", { name: "Create draft" })).toBeDisabled()
+  await pickList(page, "Send to", "2025/26 UG graduates")
+  await page.getByRole("button", { name: "Create draft" }).click()
   await expect(page).toHaveURL("/flows/surveys/draft-new/builder")
-  await expect(page.getByRole("heading", { name: "Build your Flow Survey in 6 steps" })).toBeVisible()
-  await expect(page.getByText("0/6")).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Get this survey ready" })).toBeVisible()
+  await expect(page.getByText(/^3 of 4 done/)).toBeVisible()
+  await page.getByLabel("Survey name").fill("Example nursing check-in")
 
-  await page.getByRole("button", { name: "Start" }).first().click()
-  await expect(page.getByText("A person on two lists counts once")).toBeVisible()
-  await expect(page.getByText("The example plan allows")).toBeVisible()
-  await page.getByLabel("Flow Survey name").fill("Example nursing check-in")
-  await page.getByRole("checkbox", { name: /2024\/25 UG graduates/ }).check()
-  await expect(page.getByText(/unique graduates/)).toBeVisible()
-  await page.getByRole("button", { name: "Save", exact: true }).click()
-  await expect(page.getByText("Draft saved. Nothing was sent.")).toBeVisible()
-
-  await page.getByRole("tab", { name: "Goals" }).click()
+  await page.getByRole("tab", { name: /^Who gets it/ }).click()
   await expect(page).toHaveURL("/flows/surveys/draft-new/builder/goals")
-  await expect(page.getByText("All graduates, or one list or cohort")).toBeVisible()
-  await expect(page.getByRole("button", { name: "Next", exact: true })).toBeDisabled()
-  await page.getByRole("radio", { name: /A list or cohort/ }).click()
-  await page.getByRole("radio", { name: /2024\/25 UG graduates/ }).click()
-  await expect(page.getByText(/unique graduates. The example plan allows/)).toBeVisible()
-  await expect(page.getByRole("button", { name: "Next", exact: true })).toBeDisabled()
-  await page.getByRole("checkbox").first().click()
-  await expect(page.getByRole("button", { name: "Next", exact: true })).toBeEnabled()
-  await page.getByRole("button", { name: "Next", exact: true }).click()
+  await expect(page.getByText("Someone on two lists is only contacted once.")).toBeVisible()
+  await expect(page.getByText("The example plan allows")).toBeVisible()
+  await page.getByRole("tab", { name: /^(2 )?Questions/ }).click()
   await expect(page).toHaveURL("/flows/surveys/draft-new/builder/flow")
   await expect(page.getByText("Every answer leads somewhere.")).toBeVisible()
   await expect(page.getByText("8 of 8")).toBeVisible()
@@ -88,15 +86,15 @@ test("Flow Survey builder keeps setup, unique counts, schedule panel, preview an
   await page.getByRole("button", { name: "Continue on the other channel" }).click()
   await expect(page.getByText("Start on one channel, continue on another.")).toBeVisible()
 
-  await page.getByRole("tab", { name: "Flow" }).click()
+  await page.getByRole("tab", { name: /^(2 )?Questions/ }).click()
   await openQuestion(page, "activity")
   await page.getByLabel("Next question after Looking to start a business").selectOption("")
   await expect(page.getByRole("button", { name: "Show me" })).toBeVisible()
-  await page.getByRole("tab", { name: /^Review/ }).click()
+  await page.getByRole("tab", { name: /Check and publish/ }).click()
   await expect(page.getByText(/answer options aren't connected/)).toBeVisible()
   await expect(page.getByRole("button", { name: "Submit for approval" })).toBeDisabled()
 
-  await page.getByRole("tab", { name: "Flow" }).click()
+  await page.getByRole("tab", { name: /^(2 )?Questions/ }).click()
   await page.getByRole("button", { name: "Messages" }).click()
   await expect(page.getByRole("heading", { name: "Actions" })).toBeVisible()
   await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible()
@@ -104,10 +102,10 @@ test("Flow Survey builder keeps setup, unique counts, schedule panel, preview an
   await expect(page.getByText("Every survey message includes the survey link.")).toBeVisible()
 
   await page.getByRole("button", { name: "Expand menu" }).click()
-  await page.getByRole("link", { name: "Flows", exact: true }).first().click()
-  await page.getByRole("link", { name: "Flow Survey", exact: true }).click()
-  await page.getByRole("button", { name: "Class of 2025 · 15-month check-in", exact: true }).click()
-  await page.getByRole("tab", { name: "Flow" }).click()
+  await page.getByRole("link", { name: "Outreach", exact: true }).first().click()
+  await page.getByRole("link", { name: "Send surveys", exact: true }).click()
+  await page.getByRole("button", { name: "2025/26 · early check-in", exact: true }).click()
+  await page.getByRole("tab", { name: /^(2 )?Questions/ }).click()
   await page.getByRole("button", { name: "Questions", exact: true }).click()
   await expect(page.getByRole("textbox", { name: "Section 6 name" })).toHaveValue("Looking to start a business")
   await openQuestion(page, "activity")
@@ -121,6 +119,8 @@ test("Flow Survey builder keeps setup, unique counts, schedule panel, preview an
   await expect(page.getByText("Preview as an example graduate")).toBeVisible()
   await expect(page.getByText("Example graduate. Nothing is sent.")).toBeVisible()
   await expect(page.getByText("Every survey message includes the survey link.")).toBeVisible()
+  // On a narrow window the top bar folds the cost into its More menu.
+  if (!(await page.getByText(/Example cost/).isVisible())) await page.locator("[aria-controls='topbarMore']").click()
   await expect(page.getByText(/Example cost/)).toBeVisible()
 
   await page.goto("/flows/surveys/c25/builder/schedule")
@@ -153,10 +153,10 @@ test("Flow Survey builder keeps setup, unique counts, schedule panel, preview an
 
   await page.goto("/flows/surveys/c25/report/results")
   await expect(page.getByRole("tab", { name: "Results" })).toBeVisible()
-  await expect(page.getByRole("tab", { name: "Flow" })).toBeVisible()
-  await page.getByRole("tab", { name: "Flow" }).click()
+  await expect(page.getByRole("tab", { name: /^(2 )?Questions/ })).toBeVisible()
+  await page.getByRole("tab", { name: /^(2 )?Questions/ }).click()
   await expect(page).toHaveURL("/flows/surveys/c25/builder/flow")
-  await expect(page.getByRole("tab", { name: "Flow", selected: true })).toBeVisible()
+  await expect(page.getByRole("tab", { name: /^(2 )?Questions/, selected: true })).toBeVisible()
   await expect(page.getByRole("button", { name: "Messages" })).toBeVisible()
 
   await page.goto("/flows/surveys/c25/builder/preview")

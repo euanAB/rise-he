@@ -34,7 +34,7 @@ export function GoalsScreen() {
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
               <div className="h-full bg-primary" style={{ width: `${(COHORT.jiscReady / COHORT.invited) * 100}%` }} />
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">Jisc window opens 1 Apr 2027 in this example. Dates are calculated, not typed in as a result.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Graduate Outcomes opens 1 Sep 2027 in this example. Dates are calculated, not typed in as a result.</p>
             <ol className="mt-4 space-y-2 text-sm">
               {[
                 ["Contacted", "1,764"],
@@ -79,7 +79,7 @@ export function GoalsScreen() {
           <span className="text-muted-foreground">The TEF light is the early RISE proxy for student outcomes. The League table light measures answers against the objectives above. They sit side by side and are never merged. Neither is an official TEF grade.</span>
         </Banner>
         <p className="text-sm">
-          <Link href="/traffic-lights" className="text-primary hover:underline">Open traffic lights</Link>
+          <Link href="/analytics/students" className="text-primary hover:underline">Open traffic lights</Link>
           <span className="text-muted-foreground"> to see the same signals on each person.</span>
         </p>
       </Workspace>

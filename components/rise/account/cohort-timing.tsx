@@ -14,7 +14,7 @@ export function CohortTimingScreen() {
     >
       <Banner>
         <strong>Start = window − buffer − lead − duration.</strong>{" "}
-        <span className="text-muted-foreground">For 2024/25 undergraduates, 1 Apr 2027 minus 3 months, 14 days and 59 days is 20 Oct 2026. Missing window dates stay “Needs verification”.</span>
+        <span className="text-muted-foreground">For 2025/26 undergraduates, 1 Sep 2027 minus 8 months, 14 days and 59 days is 20 Oct 2026. Missing window dates stay “Needs verification”.</span>
       </Banner>
       <Panel bodyClassName="overflow-x-auto p-0">
         <table className="w-full min-w-[860px] text-sm">

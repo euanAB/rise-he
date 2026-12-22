@@ -7,7 +7,7 @@
 <title>Student Hub · RISE HE preview</title>
 <!--
   Student Hub: the graduate-facing page, mobile first, with a desktop layout.
-  Graduates open it from their survey link and finish the Flow Surveys they are on.
+  Graduates open it from their survey link and finish the surveys they are on.
   Tokens, font and tenant brand follow docs/design/portal-v2.html (Branded page).
   Survey wording and branching follow the brief, Appendix A (2026 HE Version 2).
   Example data only. Alex Morgan is not a real graduate. Nothing is sent, recorded or uploaded.
@@ -102,6 +102,8 @@ body.embed:not(.desk) .island, body.embed:not(.desk) .homebar { display: block; 
 /* Brand settings sent from the portal's Branded page */
 body.square .btn, body.square .opt, body.square .inp, body.square .scale button { border-radius: 6px; }
 body.noprog .r-prog .segs { display: none; }
+.uni-notice { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--amber-soft); color: var(--fg); font-size: 15px; line-height: 21px; text-align: left; } .uni-notice p { margin: 0; color: inherit; font-size: inherit; line-height: inherit; } .uni-notice .ic { flex: none; width: 20px; height: 20px; }
+.no-msg [data-tab="messages"], .no-msg [data-act="goto-msg"], .no-msg .fine:has([data-act="msg-prefill"]), .no-msg .fine:has([data-tab="messages"]), .no-find [data-act="in-find"], .no-edit [data-act="contact-edit"] { display: none !important; }
 .uni-foot { margin: 36px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
 .uni-foot + .powered.in-page { margin-top: 10px; }
 
@@ -136,11 +138,12 @@ span.av, div.av { cursor: default; }
 .btn-lg { height: 56px; font-size: 16px; border-radius: 18px; }
 .btn-sm { height: 38px; padding: 0 14px; font-size: 14px; border-radius: 12px; }
 .btn-block { width: 100%; }
-.btn-primary { background: var(--btn, var(--navy)); color: var(--surface); }
+.btn-primary { background: var(--btn, var(--navy)); color: var(--btn-ink, var(--surface)); }
 .btn-primary:hover:not([disabled]) { background: color-mix(in oklch, var(--btn, var(--navy)) 88%, var(--surface)); }
 .btn-soft { background: var(--primary-soft); color: var(--navy); }
 .btn-ghost { background: transparent; color: var(--navy); }
 .btn-white { background: var(--surface); color: var(--navy); }
+.btn-hero { background: var(--hero-btn, var(--surface)); color: var(--hero-ink, var(--navy)); }
 .btn .ic { width: 18px; height: 18px; }
 .grow { flex: 1; }
 .sq { width: 56px; padding: 0; flex: none; }
@@ -250,7 +253,7 @@ span.av, div.av { cursor: default; }
 .empty .tile { margin: 0 auto 14px; width: 60px; height: 60px; border-radius: 20px; }
 
 /* ---------- Tab bar with the big task button (phone) ---------- */
-.tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--tabbar-h); padding: 0 4px var(--inset-b); display: grid; grid-template-columns: repeat(5, 1fr); background: color-mix(in oklch, var(--surface) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--border); z-index: 30; }
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--tabbar-h); padding: 0 4px var(--inset-b); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: color-mix(in oklch, var(--surface) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--border); z-index: 30; }
 .tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; background: none; color: var(--muted); font-size: 11px; font-weight: 500; cursor: pointer; padding: 6px 0 0; }
 .tab .ic { width: 24px; height: 24px; stroke-width: 1.8; }
 .tab[aria-current="page"] { color: var(--navy); font-weight: 650; }
@@ -622,6 +625,13 @@ button.item:hover { background: var(--surface-muted); }
 .sheet-wrap.modal .sheet { width: min(440px, 100%); border-radius: 28px; padding: 24px 22px 22px; opacity: 0; transform: scale(.94); transition: transform .3s var(--ease), opacity .2s; }
 .sheet-wrap.modal.open .sheet { opacity: 1; transform: none; }
 .sheet-wrap.modal .grab { display: none; }
+/* First visit: covers the hub, so nothing personal shows before the check */
+.sheet-wrap.join, .sheet-wrap.join.open { z-index: 95; background: var(--surface); align-items: stretch; justify-content: center; }
+.sheet-wrap.join .sheet { width: min(480px, 100%); max-height: none; border-radius: 0; padding: calc(64px + var(--inset-t, 0px)) 24px 32px; box-shadow: none; }
+.sheet-wrap.join .grab { display: none; }
+.join-top img { height: 40px; margin-bottom: 36px; }
+.join-step { margin: 0 0 6px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--teal-ink); }
+.join-btns { display: grid; gap: 8px; margin-top: 24px; }
 .sheet-h { margin: 0 0 6px; font-size: 22px; line-height: 28px; letter-spacing: -.02em; color: var(--navy); }
 .lbl { display: block; margin-top: 18px; font-size: 14px; font-weight: 600; border: 0; padding: 0; }
 .lbl .inp { margin-top: 6px; min-height: 52px; padding: 13px 15px; font-size: 16px; border-radius: 15px; font-weight: 400; }
@@ -724,12 +734,15 @@ button.item:hover { background: var(--surface-muted); }
 <div class="stage">
   <aside class="demo" aria-label="About this demo">
     <h1>Student Hub</h1>
-    <p>The page a graduate opens from the link in their WhatsApp, text or email. Every Flow Survey they're on in the RISE HE portal sits behind the big button in the middle.</p>
+    <p>The page a graduate opens from the link in their WhatsApp, text or email. Every survey they're on in the RISE HE portal sits behind the big button in the middle.</p>
     <p class="demo-strong">Example data. Alex Morgan is not a real graduate and nothing is sent. Answers stay in this browser.</p>
     <h2>View</h2>
     <div class="seg-ctl" role="group" aria-label="View"><button data-act="view" data-v="phone" aria-pressed="true">Phone</button><button data-act="view" data-v="desktop" aria-pressed="false">Desktop</button></div>
     <h2>Start the demo from</h2>
     <div class="dbtns">
+      <button class="dbtn" data-act="preset" data-p="invite"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>First visit, from an invite link</button>
+      <button class="dbtn" data-act="preset" data-p="link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Coming back, from a personal link</button>
+      <button class="dbtn" data-act="preset" data-p="signin"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Signing in without a link</button>
       <button class="dbtn" data-act="preset" data-p="partway"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg>Part-way through the check‑in</button>
       <button class="dbtn" data-act="preset" data-p="new"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>Nothing answered yet</button>
       <button class="dbtn" data-act="preset" data-p="done"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything finished</button>
@@ -766,7 +779,7 @@ button.item:hover { background: var(--surface-muted); }
   <div class="df-menu" id="dfMenu" role="group" aria-label="Demo controls" hidden>
     <p>Example data only. Answers stay in this browser.</p>
     <button data-act="view" data-v="phone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Show the phone view</button>
-    <select id="presetSel" aria-label="Reset the demo"><option value="">Start the demo again…</option><option value="partway">Part-way through</option><option value="new">Nothing answered</option><option value="done">Everything finished</option></select>
+    <select id="presetSel" aria-label="Reset the demo"><option value="">Start the demo again…</option><option value="invite">First visit, from an invite link</option><option value="link">Coming back, from a personal link</option><option value="signin">Signing in without a link</option><option value="partway">Part-way through</option><option value="new">Nothing answered</option><option value="done">Everything finished</option></select>
   </div>
 </div>
 
@@ -781,9 +794,21 @@ const TENANT = {
   email: "careers@bucks.example",
   logo: "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAzNzEuNDcgOTYuNyI+CiAgPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDMwLjEuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDIuMS4xIEJ1aWxkIDEzNikgIC0tPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuc3QwIHsKICAgICAgICBmaWxsOiAjMjMxZjIwOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTY0Ljk4LDIyLjk4YzMuMzUsMCw1LjIzLDEuNjYsNS4yMyw0LjA5LDAsMS42MS0uOSwyLjgzLTIuNCwzLjQ0LDIuNDIuNTksMy43MSwyLjIxLDMuNzEsNC4yLDAsMy4zNy0yLjk3LDQuNDctNi4yLDQuNDdoLTYuMDN2LTE2LjJoNS43Wk0xNjIuMzksMjkuODRoMS42OWMyLjExLDAsMy4wNC0uOTUsMy4wNC0yLjM3LDAtMS41NC0uODMtMi4yMy0yLjc2LTIuMjNoLTEuOTd2NC42MVpNMTY0LjcyLDM2LjkyYzIuNDIsMCwzLjYxLS43NiwzLjYxLTIuNDIsMC0xLjUyLTEuMDktMi40Mi0zLjY4LTIuNDJoLTIuMjZ2NC44NWgyLjMzWiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xNzYuODksMjIuOTh2OS4xYzAsMy4xOCwxLjQ3LDQuNjEsNC4zNSw0LjYxczQuMjgtMS4zOCw0LjI4LTQuNTh2LTkuMTJoMy4xNHY5LjE3YzAsNC42MS0yLjU3LDcuMjUtNy40MSw3LjI1cy03LjQ4LTIuNTItNy40OC03LjJ2LTkuMjJoMy4xNFoiLz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjA2LDI0LjA1djMuMDZjLTEuNzgtMS4wNy0zLjU5LTEuNjYtNS41MS0xLjY2LTMuODIsMC02LjAxLDIuNzMtNi4wMSw1LjY4czIuMTgsNS41OCw1Ljk2LDUuNThjMi4wNCwwLDMuOTItLjYyLDUuNjgtMS43OHYzLjA0Yy0xLjg1LDEtMy44NSwxLjQzLTYuMDMsMS40My01LjgyLDAtOC44NC00LjExLTguODQtOC4yOSwwLTQuOTQsMy45LTguMzQsOC44OC04LjM0LDEuODUsMCwzLjguNCw1Ljg3LDEuMjhaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTIxMi4xNiwyMi45OHY3LjQzbDYuNDgtNy40M2gzLjY2bC02LjcsNy42NSw4LjE5LDguNTVoLTQuMDZsLTcuNTgtNy45M3Y3LjkzaC0zLjE2di0xNi4yaDMuMTZaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTIzNC4zNiwyMy45N3YzLjAyYy0xLjI4LTEuMTItMi42Ni0xLjczLTQuMTEtMS43M3MtMi4xNi42OS0yLjE2LDEuNjZjMCwuODMuMzEsMS41LDIuNTcsMi43MywzLjA2LDEuNjksNC4zNywyLjg1LDQuMzcsNS4zLDAsMi41OS0yLjA5LDQuNDQtNS4xMyw0LjQ0LTEuNjksMC0zLjM1LS41Mi00LjgtMS40M3YtMy4yOGMxLjQyLDEuNDUsMi45NywyLjE4LDQuNTQsMi4xOCwxLjQsMCwyLjI2LS44MSwyLjI2LTEuODNzLS4zMS0xLjYxLTMuMjUtMy4yMWMtMi4wOS0xLjE5LTMuNjQtMi40NS0zLjY0LTQuODJzMS45Ny00LjI1LDUuMTEtNC4yNWMxLjU3LDAsMy4wNi40NSw0LjI1LDEuMjFaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTI0Ny4yNCwyMi45OGwxMC4wNSwxMS40MnYtMTEuNDJoMy4wNnYxNi4yaC0yLjc2bC05Ljk4LTExLjM1djExLjM1aC0zLjA2di0xNi4yaDIuNjhaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTI3My45MywyMi45OHYyLjQ1aC02Ljk0djQuM2g2LjY3djIuNDVoLTYuNjd2NC41NGg3LjE1djIuNDdoLTEwLjI5di0xNi4yaDEwLjA3WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yNzguNjksMjIuOThsNC4xMSwxMC40NSw0LjI4LTEwLjQ1aDIuNjFsNC4yOCwxMC40NSw0LjExLTEwLjQ1aDMuMTZsLTYuNjcsMTYuMzRoLTEuMjRsLTQuOTQtMTIuMDQtNS4wMSwxMi4wNGgtMS4yNGwtNi42My0xNi4zNGgzLjE4WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xNjIuNTEsNDYuODN2OS40OGMwLDMuMzIsMS41NCw0LjgsNC41Myw0LjhzNC40NS0xLjQ0LDQuNDUtNC43OHYtOS41aDMuMjd2OS41NWMwLDQuOC0yLjY3LDcuNTUtNy43Miw3LjU1cy03LjgtMi42Mi03LjgtNy41di05LjZoMy4yN1oiLz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTgxLjAyLDQ2LjgzbDEwLjQ3LDExLjkxdi0xMS45MWgzLjE5djE2Ljg4aC0yLjg3bC0xMC40LTExLjgzdjExLjgzaC0zLjE5di0xNi44OGgyLjhaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTIwMS42LDQ2LjgzdjE2Ljg4aC0zLjI3di0xNi44OGgzLjI3WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yMDYuNzcsNDYuODNsNC43LDExLjE5LDQuNjUtMTEuMTloMy4zMmwtNy4yNSwxNy4wM2gtMS40M2wtNy4zMy0xNy4wM2gzLjM0WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yMzEuNzYsNDYuODN2Mi41NWgtNy4yM3Y0LjQ4aDYuOTZ2Mi41NWgtNi45NnY0LjczaDcuNDV2Mi41N2gtMTAuNzJ2LTE2Ljg4aDEwLjQ5WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yNDAuNzksNDYuODNjMy42NiwwLDUuNTQsMi4xOCw1LjU0LDQuODgsMCwxLjkxLS45MiwzLjM5LTIuOCw0LjE4LDEuMDQuNjIsMS41OCwxLjE5LDIuOTQsMy40NGwyLjYsNC4zOGgtMy42OWwtMi4zMy00LjAxYy0xLjUxLTIuNjItMi41LTMuMDktMy44MS0zLjA5aC0uOTR2Ny4xaC0zLjI3di0xNi44OGg1Ljc0Wk0yMzguMzIsNTQuMjFoMS42NmMxLjcxLDAsMy4wNS0uNDcsMy4wNS0yLjQ4LDAtMS41MS0uOTItMi40My0yLjcyLTIuNDNoLTEuOTh2NC45WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yNjAuMjYsNDcuODd2My4xNGMtMS4zNC0xLjE2LTIuNzctMS44MS00LjI4LTEuODFzLTIuMjUuNzItMi4yNSwxLjczYzAsLjg3LjMyLDEuNTYsMi42NywyLjg1LDMuMTksMS43Niw0LjU1LDIuOTcsNC41NSw1LjUyLDAsMi43LTIuMTgsNC42My01LjM1LDQuNjMtMS43NiwwLTMuNDktLjU0LTUtMS40OHYtMy40MmMxLjQ4LDEuNTEsMy4wOSwyLjI4LDQuNzMsMi4yOCwxLjQ2LDAsMi4zNS0uODQsMi4zNS0xLjkxcy0uMzItMS42OC0zLjM5LTMuMzRjLTIuMTgtMS4yNC0zLjc5LTIuNTUtMy43OS01LjAyczIuMDUtNC40Myw1LjMyLTQuNDNjMS42MywwLDMuMTkuNDcsNC40MywxLjI2WiIvPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yNjcuMTQsNDYuODN2MTYuODhoLTMuMjd2LTE2Ljg4aDMuMjdaIi8+CiAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTI4NC41Myw0Ni44M3YyLjc3aC01Ljk2djE0LjExaC0zLjI3di0xNC4xMWgtNS45MnYtMi43N2gxNS4xNVoiLz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjg4LjczLDQ2LjgzbDQuMzEsNS42Nyw0LjM2LTUuNjdoMy42OWwtNi4zNCw4LjM0djguNTRoLTMuMjl2LTguNTFsLTYuMzktOC4zN2gzLjY2WiIvPgogIDxnPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTkzLjM2LDQxLjAycy02LjM1LTIuNi02LjA2LTEwLjM1Yy4wMy0uODkuMDgtMS45OS4zNy0yLjkxLDAsMCwuODEtMi41Ljc0LTIuOTEsMCwwLDEuMjIsNS42Miw0Ljk0LDYuNSwwLDAtMi40NC00Ljg3LjA3LTkuNTQsMi41LTQuNjcuOTUtNi4xNi45NS02LjE2LDAsMCwyLjI2LjgxLDIuNzEsNC40LjI4LDIuMjIuMDcsMy4zOC4zMiw0LjEzLjEyLjM2LjMzLjgzLjgzLDEuMDgsMCwwLC4xOC0yLjM3LDEuMjctNC42My42MS0xLjI2LDEuODEtMi4zNSwyLjczLTMuMjMsMy4xMi0yLjk3LTEuNS02LjM4LTEuNS02LjM4LDAsMCw5Ljk4LjczLDkuNzMsMTQuODYsMCwwLDEuNjgtMS4wOCwxLjYxLTMuNTMtLjA5LTMuMTQtLjA3LTUuNDQsMi45NC02LjcxLDAsMC0xLjQ3LDIuMDQsMCw0LjU2LDAsMCwxLjE4LDEuNzIsMS41NywzLjA0LjgyLDIuODEuNDYsNi4xOC0uNTUsOC4xMSwwLDAsMy4zNS0uMzEsNC45NC02LjUsMCwwLC43NCwyLjkxLDEuMTMsNS4wMS4xOSwxLjA2LjA3LDIuNDgtLjMsNC4wMi0uNTMsMi4yLTIsNS40NC01Ljc3LDcuMTQsMCwwLS42OC0xLjA4LTIuNTctMS45LDAsMCwzLjg3LTEuNCw0LjQtNS4xOSwwLDAtMS42MSwxLjM1LTQuMTYsMi4zNC0xLjI3LjQ5LTEuOTQuNjMtMi43OC42NiwwLDAsMy41NS0yLjY0LDIuNjEtOC4zNCwwLDAsLjA4LDEuNDItMS4wOCwyLjIxLS42OC40Ni0xLjYzLDEuMDMtMi40NSwxLjY4LDAsMC0uNC4yOC0xLjA0LDEuMjItLjIzLjM0LS40MS43Ni0uNzIsMS4yOS0uNTEuODktMS42OSwxLjIyLTEuNiwxLjE0LjI1LS4yNC45Ni0uNTEsMS4yNC0zLjA4LjE0LTEuMjQtLjI2LTIuNi0uOTktMy42Ny0yLjI5LTMuMzQtMS45NS00LjgtMS41NC01LjY4LDAsMC00LjQ5LDMuNS0zLjkyLDcuNDMsMCwwLC4wNywxLjYyLjk1LDIuNzEsMCwwLC40OC42Mi40NSwxLjQzLS4wMi40Mi0uMDQuNTItLjEzLjc4LDAsMC0uMDItLjcyLS43OC0xLjUyLS4zOC0uNC0xLjAzLS42NC0xLjc3LTEuMTcsMCwwLTEuMjQtLjg2LTIuMjktMi4wOC0uNzUtLjg3LTEuMzQtMS45OC0xLjU0LTIuOCwwLDAtMS4zLDQuNjEsMy4wMiw4LjQ2LDAsMC0xLjI5LS4xLTMuMjUtLjczLTEuMjgtLjQxLTIuODUtMS4wNS00LjUzLTIuMDQsMCwwLC4wMy43Mi40OCwxLjY0LjUyLDEuMDksMS42MiwyLjQ2LDMuOTIsMy4zLDAsMC0xLjI1LjY0LTIuNTcsMS45WiIvPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTExOS45NSw0Ni4zOWMtLjExLTIuOC0zLjYyLTIuNjktMy42Mi0yLjY5LTIuOTEtLjI2LTIuOC0xLjEyLTUuMTItMi41OC0yLjMtMS40NC02LjQxLTEuMzItNi40Ny0xLjMyaDBzLTQuMTctLjE0LTYuNDksMS4zMmMtMi4zMiwxLjQ2LTIuMiwyLjMyLTUuMTIsMi41OCwwLDAtMy41MS0uMTEtMy42MiwyLjY5LDAsMC0uNDksMi40NywyLjI0LDMuMDYsMi4yLjQ4LDUuMjMtLjY3LDUuMjMtLjY3LDAsMCwzLjY5LTEuMDIsNy43NC0uOTNoMGM0LjE1LS4xLDcuNzYuOTQsNy43Ni45NCwwLDAsMy4wMywxLjE1LDUuMjMuNjcsMi43My0uNiwyLjI0LTMuMDYsMi4yNC0zLjA2WiIvPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTEwNC43NCw1MC4wM2wtOS40NCwxLjUxdjEuMTljNS4zOCw3LDYuMTYsMjkuMzUsNi4xNywyOS40aDYuNTRjMC0uMTguOC0yMi40Miw2LjE2LTI5LjR2LTEuMTlzLTkuNDMtMS41Mi05LjQzLTEuNTJaTTEwMy40LDcyLjk1bC0xLjIyLS4wMmMtLjk1LTEyLjE4LTIuOTgtMTguNDgtMi45OC0xOC40OCwwLDAsLjY3LS4xMiwxLjc3LS4wMy44MS4wNiwxLjI0LjY0LDEuNCwxLDEuNSwzLjQ0LDEuMDMsMTcuNTIsMS4wMywxNy41MlpNMTA3LjMsNzIuOTdsLTEuMjIuMDJzLS40Ny0xNC4wOCwxLjAzLTE3LjUyYy4xNi0uMzYuNTgtLjk0LDEuNC0xLDEuMS0uMDksMS43Ny4wMywxLjc3LjAzLDAsMC0yLjAzLDYuMy0yLjk4LDE4LjQ4WiIvPgogIDwvZz4KICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTQzLjI0LDUxLjIyVjBoLTc3djUxLjE2YzAsLjI1LS4xOSw2LjI4LDIuNiwxMy40MiwyLjcsNi45MSwxMS41NCwyMy44NSwzNS4zMywzMS45MmwuNTcuMi41Ny0uMmMyMy44LTguMDcsMzIuNjMtMjUuMDEsMzUuMzMtMzEuOTIsMi44LTcuMTgsMi42MS0xMy4xOCwyLjYtMTMuMzZaTTEzNy4zNSw2My4zYy0yLjQ4LDYuMzYtMTAuNjMsMjEuOTgtMzIuNjEsMjkuNjUtMjEuOTgtNy42Ny0zMC4xMy0yMy4yOS0zMi42MS0yOS42NS0yLjQ3LTYuMzQtMi4zNi0xMS44NC0yLjM2LTEyLjA3VjMuNTNoNjkuOTN2NDcuNzVjMCwuMDUuMTcsNS41My0yLjM2LDEyLjAxWiIvPgo8L3N2Zz4=",
 };
+/* What the university has set in the portal editor: page names, what is on, the notice and how students sign in. */
+const CFG = { open: true, closed: "The student portal is closed for now. Please check back soon.", names: { home: "Home", tasks: "My tasks", messages: "Messages", hub: "Careers Hub", account: "Account" }, messages: true, hub: true, adviser: true, edit: true, find: true, whatsapp: true, email: true, sms: true, hello: "Hi {first name}", reply: "Usually replies within a working day", hours: "Monday to Friday, 9am to 5pm", hubText: "", noticeOn: false, notice: "" };
+const CFG_KEY = "risehe-hub-config-v1";
+let PREVIEW_AS = false;       // the portal is showing one student's view: nothing is saved
 const RISE_LOGO = "data:image/png;base64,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";
-const STUDENT = { first: "Alex", last: "Morgan", initials: "AM", course: "BA (Hons) Business and Marketing", school: "School of Business", finished: "July 2025", cohort: "Class of 2025",
+const STUDENT = { first: "Alex", last: "Morgan", initials: "AM", cohort: "July 2026 graduate",
+  /* go: what we know about the national Graduate Outcomes survey for each course */
+  courses: [
+    { name: "FdA Business", school: "School of Business", finished: "July 2023", go: "done" },
+    { name: "BA (Hons) Business and Marketing", school: "School of Business", finished: "July 2026", go: "due", from: "September 2027" },
+  ],
   uniEmail: "alex.morgan@students.bucks.example", uniEmailCloses: "31 January 2027" };
+/* Show the course whose Graduate Outcomes survey is still to come. After that, the latest course. */
+const goCourse = () => STUDENT.courses.find(c => c.go === "due") || STUDENT.courses[STUDENT.courses.length - 1];
+const goStatus = c => c.go === "due" ? `Still to come, from ${c.from}` : "Finished";
 const ADVISER = { name: "Jas Patel", first: "Jas", initials: "JP" };
 
 /* =====================================================================
@@ -843,7 +868,7 @@ const OPT = {
   LEVELS: ["Undergraduate", "Postgraduate", "PhD", "Other"],
   SAL: ["Under £24k", "£24k–27k", "£27k–30k", "£30k–33k", "£33k–36k", "£36k–39k", "£39k–42k", "£42k–45k", "Over £45k"],
 };
-const MONTHS_PAST = ["Jul 2025", "Sep 2025", "Jan 2026", "Jun 2026"];
+const MONTHS_PAST = ["Jun 2026", "Jul 2026", "Sep 2026", "Oct 2026"];
 const MONTHS_NEXT = ["Jun 2027", "Sep 2027", "Jun 2028"];
 const CF_LEAD = "If you were choosing again, how likely is it that you would…";
 
@@ -945,7 +970,7 @@ const LOOK = new Set(["fitPlans", "plansWhy", "useSkills", "skillsWhy", "skillsO
 const COURSE = new Set(["cfSubject", "cfProvider", "cfQual", "cfDiff"]);
 const YOU = new Set(["life", "helpful"]);
 
-/* A second, short Flow Survey (example) */
+/* A second, short survey (example) */
 const PULSE_Q = {
   supportNeed: { label: "What would help most", type: "choice", purpose: "general", text: "What would help you most right now?",
     opts: ["Help with my CV or applications", "Interview practice", "Finding jobs that suit me", "Thinking about further study", "Starting my own business", "Nothing right now, thanks"] },
@@ -957,7 +982,7 @@ const PULSE_Q = {
 
 const SURVEYS = {
   c25: {
-    id: "c25", icon: "cap", typical: { n: 15, mins: 4 }, title: "Class of 2025 check‑in", closes: "Closes in 12 days",
+    id: "c25", icon: "cap", typical: { n: 15, mins: 4 }, title: "Graduate check‑in", closes: "Closes in 12 days",
     blurb: "A few questions about what you're doing now, so the careers team can offer you the right support.",
     Q, plan, branching: ["activity", "empType", "seeking", "returnIntent", "upcoming", "blocker", "fitPlans", "useSkills", "skillsWhy"],
     sections: a => [nowSection(a), "Looking ahead", "Your course", "You and us"],
@@ -971,7 +996,7 @@ const SURVEYS = {
     sections: () => ["Your support"], sectionOf: () => 0,
   },
 };
-const LEAVERS = { title: "Leavers' check‑in", completedOn: "18 Jul 2025",
+const LEAVERS = { title: "Leavers' check‑in", completedOn: "18 Jul 2026",
   answers: [["Plans after graduating", "Looking for work"], ["Help from the careers team", "Yes, please"], ["Best way to reach you", "WhatsApp"]] };
 
 /* =====================================================================
@@ -1029,7 +1054,7 @@ function fresh(preset = "partway") {
   };
   if (preset === "new") s.surveys.c25 = { answers: {}, skipped: [], status: "not_started", via: null, startedOn: null, completedOn: null };
   if (preset === "done") {
-    s.surveys.c25 = { answers: { activity: 1, empType: 1, jobTitle: "Marketing Assistant, Brightside Media", jobStart: "Sep 2025", qualReq: 4, salary: 3, seeking: 2, fitPlans: 2, useSkills: 2, cfSubject: 4, cfProvider: 5, cfQual: 4, cfDiff: 5, life: 7, helpful: 1 }, skipped: [], status: "done", via: "WhatsApp", startedOn: "14 Nov", completedOn: "19 Dec" };
+    s.surveys.c25 = { answers: { activity: 1, empType: 1, jobTitle: "Marketing Assistant, Brightside Media", jobStart: "Sep 2026", qualReq: 4, salary: 3, seeking: 2, fitPlans: 2, useSkills: 2, cfSubject: 4, cfProvider: 5, cfQual: 4, cfDiff: 5, life: 7, helpful: 1 }, skipped: [], status: "done", via: "WhatsApp", startedOn: "14 Nov", completedOn: "19 Dec" };
     s.surveys.pulse = { answers: { supportNeed: 2, contactWay: 1, bestTime: 2 }, skipped: ["anythingElse"], status: "done", via: "Student Hub", startedOn: "19 Dec", completedOn: "19 Dec" };
     s.contact.personal = "alex.morgan@example.com";
     s.contactChecked = true; s.unread = 0; s.taskView = "done";
@@ -1043,7 +1068,7 @@ function load() {
   } catch (e) {}
   return fresh();
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { if (PREVIEW_AS) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = load();
 let R = null;                 // the open survey runner
 const CHAT = { typing: false, online: false, replying: false, panel: null, panelTab: "emoji", attach: false, reply: null, rec: null, menu: null, menuAt: 0, unreadFrom: null, play: null, paused: null, speed: 1, drag: 0, timers: [] };
@@ -1132,35 +1157,39 @@ function nudgeLock(scope) { const b = scope && scope.querySelector(".lockbar"); 
    Navigation: phone tab bar, or the desktop sidebar
    ===================================================================== */
 function tabBtn(id, icon, label, extra = "") {
+  if (CFG[id] === false) return "";
   return `<button class="tab" data-act="tab" data-tab="${id}" ${S.tab === id ? 'aria-current="page"' : ""}>${ic(icon)}<span>${label}</span>${extra}</button>`;
 }
 function renderTabbar() {
   const open = openTasks().length, pct = overallPct(), nav = $("#tabbar");
   if (WIDE) {
-    const item = (id, icon, label, extra = "") => `<button class="side-item" data-act="tab" data-tab="${id}" ${S.tab === id ? 'aria-current="page"' : ""}>${ic(icon)}<span>${label}</span>${extra}</button>`;
+    const item = (id, icon, label, extra = "") => CFG[id] === false ? "" : `<button class="side-item" data-act="tab" data-tab="${id}" ${S.tab === id ? 'aria-current="page"' : ""}>${ic(icon)}<span>${label}</span>${extra}</button>`;
     nav.innerHTML = `<div class="side-brand"><img src="${TENANT.logo}" alt="${esc(TENANT.team)}"></div>
-      <button class="side-tasks" data-act="tab" data-tab="tasks" ${S.tab === "tasks" ? 'aria-current="page"' : ""} aria-label="My tasks, ${open} to do, ${pct}% done">
+      <button class="side-tasks" data-act="tab" data-tab="tasks" ${S.tab === "tasks" ? 'aria-current="page"' : ""} aria-label="${esc(CFG.names.tasks)}, ${open} to do, ${pct}% done">
         <span class="st-orb">${ringSvg(pct, 56, 4, "color-mix(in oklch, white 16%, transparent)", "var(--teal-light)")}${ic("tasks")}${open ? `<span class="count">${open}</span>` : ""}</span>
-        <span class="st-text"><b>My tasks</b><span>${open ? `${plural(open, "thing")} to do` : "All done"}, ${pct}% complete</span></span></button>
-      <div class="side-nav">${item("home", "home", "Home")}${item("messages", "message", "Messages", S.unread ? `<span class="s-badge" aria-label="${plural(S.unread, "unread message")}">${S.unread}</span>` : "")}${item("hub", "compass", "Careers Hub", `<span class="s-soon">Soon</span>`)}${item("account", "user", "Account")}</div>
+        <span class="st-text"><b>${esc(CFG.names.tasks)}</b><span>${open ? `${plural(open, "thing")} to do` : "All done"}, ${pct}% complete</span></span></button>
+      <div class="side-nav">${item("home", "home", esc(CFG.names.home))}${item("messages", "message", esc(CFG.names.messages), S.unread ? `<span class="s-badge" aria-label="${plural(S.unread, "unread message")}">${S.unread}</span>` : "")}${item("hub", "compass", esc(CFG.names.hub), `<span class="s-soon">Soon</span>`)}${item("account", "user", esc(CFG.names.account))}</div>
       <div class="side-foot"><button class="side-me" data-act="tab" data-tab="account"><span class="av">${STUDENT.initials}</span><span class="row-main"><span class="row-title">${STUDENT.first} ${STUDENT.last}</span><span class="row-sub">${STUDENT.cohort}</span></span></button>${poweredBy("side")}</div>`;
     return;
   }
   nav.innerHTML =
-    tabBtn("home", "home", "Home") +
-    tabBtn("messages", "message", "Messages", S.unread ? `<span class="badge" aria-label="${plural(S.unread, "unread message")}">${S.unread}</span>` : "") +
-    `<button class="tab tab-main" data-act="tab" data-tab="tasks" ${S.tab === "tasks" ? 'aria-current="page"' : ""} aria-label="My tasks, ${open} to do, ${pct}% done">
+    tabBtn("home", "home", esc(CFG.names.home)) +
+    tabBtn("messages", "message", esc(CFG.names.messages), S.unread ? `<span class="badge" aria-label="${plural(S.unread, "unread message")}">${S.unread}</span>` : "") +
+    `<button class="tab tab-main" data-act="tab" data-tab="tasks" ${S.tab === "tasks" ? 'aria-current="page"' : ""} aria-label="${esc(CFG.names.tasks)}, ${open} to do, ${pct}% done">
        <span class="orb">${ringSvg(pct, 64, 3.5, "color-mix(in oklch, white 16%, transparent)", "var(--teal-light)")}${ic("tasks")}${open ? `<span class="count">${open}</span>` : ""}</span>
-       <span class="lbl">My tasks</span></button>` +
-    tabBtn("hub", "compass", "Careers Hub", `<span class="soon">Soon</span>`) +
-    tabBtn("account", "user", "Account");
+       <span class="lbl">${esc(CFG.names.tasks)}</span></button>` +
+    tabBtn("hub", "compass", esc(CFG.names.hub), `<span class="soon">Soon</span>`) +
+    tabBtn("account", "user", esc(CFG.names.account));
 }
 
 /* =====================================================================
    Screens
    ===================================================================== */
 function render(resetScroll) {
-  const scr = $("#screen");
+  const scr = $("#screen"), C = document.body.classList;
+  if (CFG[S.tab] === false) S.tab = "home";
+  C.toggle("no-msg", !CFG.messages); C.toggle("no-find", !CFG.find); C.toggle("no-edit", !CFG.edit); C.toggle("is-shut", !CFG.open);
+  if (!CFG.open) { scr.classList.remove("no-scroll"); scr.innerHTML = `<div class="home"><div class="top"><img src="${TENANT.logo}" alt="${esc(TENANT.team)}"></div><div class="empty" style="padding-top:90px"><div class="tile">${ic("lock")}</div><h1 class="page-h">Closed for now</h1><p class="row-sub">${esc(CFG.closed)}</p></div>${poweredBy()}</div>`; $("#tabbar").innerHTML = ""; return; }
   scr.classList.toggle("no-scroll", S.tab === "messages");
   if (S.tab === "messages") { S.unread = 0; save(); }
   scr.innerHTML = ({ home: viewHome, tasks: viewTasks, messages: viewMessages, hub: viewHub, account: viewAccount })[S.tab]();
@@ -1179,6 +1208,7 @@ function go(tab) {
 }
 
 /* ----- Home ----- */
+const noticeHtml = () => CFG.noticeOn && CFG.notice ? `<div class="uni-notice" role="note">${ic("spark")}<p>${esc(CFG.notice)}</p></div>` : "";
 function viewHome() {
   const id = heroSurvey();
   let sub;
@@ -1188,13 +1218,13 @@ function viewHome() {
   const others = openTasks().filter(t => t !== id);
   return `<div class="home">
     <div class="top"><img src="${TENANT.logo}" alt="${esc(TENANT.team)}"><button class="av" data-act="tab" data-tab="account" aria-label="Your account">${STUDENT.initials}</button></div>
-    <div class="hello"><h1>Hi ${STUDENT.first}</h1><p>${esc(sub)}</p></div>
+    <div class="hello"><h1>${esc(CFG.hello.replace(/\{first name\}/g, STUDENT.first))}</h1><p>${esc(sub)}</p>${noticeHtml()}</div>
     <div class="home-grid">
       <div class="home-main">${id ? heroHtml(id) : heroDoneHtml()}</div>
       <div class="home-side pad">
         ${others.length ? `<section class="hs"><h2 class="sec-h">Also on your list</h2><div class="rows">${others.map(taskRow).join("")}</div></section>` : ""}
-        <section class="hs"><h2 class="sec-h">Your careers adviser</h2>
-          <div class="adviser"><div class="av teal">${ADVISER.initials}</div><div class="row-main"><p class="row-title">${ADVISER.name}</p><p class="row-sub">Usually replies within a working day</p></div><button class="btn btn-soft btn-sm" data-act="tab" data-tab="messages">Message</button></div></section>
+        ${!CFG.adviser ? "" : `<section class="hs"><h2 class="sec-h">Your careers adviser</h2>
+          <div class="adviser"><div class="av teal">${ADVISER.initials}</div><div class="row-main"><p class="row-title">${ADVISER.name}</p><p class="row-sub">${esc(CFG.reply)}</p></div><button class="btn btn-soft btn-sm" data-act="tab" data-tab="messages">Message</button></div></section>`}
         ${poweredBy()}
       </div>
     </div>
@@ -1221,13 +1251,13 @@ function heroHtml(id) {
     </div></div>`;
   } else {
     const left = p.total - p.done;
-    qbox = `<div class="hero-q"><p class="hero-q-label">Quick questions done</p><p class="hero-q-text">${cap(plural(left, "question"))} left. They need a little more thought, so they're inside the ${esc(sv.title.replace(/^Class of 2025 /, ""))}.</p></div>`;
+    qbox = `<div class="hero-q"><p class="hero-q-label">Quick questions done</p><p class="hero-q-text">${cap(plural(left, "question"))} left. They need a little more thought, so they're inside the ${esc(sv.title.replace(/^Graduate /, ""))}.</p></div>`;
   }
   return `<section class="hero" aria-labelledby="heroT">
     <div class="hero-top"><div><p class="hero-kicker">${started ? "Pick up where you left off" : `New from ${TENANT.teamShort}`}</p><h2 id="heroT">${esc(sv.title)}</h2></div>
       <div class="ring-lg" role="img" aria-label="${p.pct}% done">${ringSvg(p.pct, 66, 5, "color-mix(in oklch, white 16%, transparent)", "var(--teal-light)")}<b>${p.pct}%</b></div></div>
     ${qbox}
-    <button class="btn btn-white btn-lg btn-block" data-act="open" data-id="${id}">${started ? "Continue where I left off" : "Start"}</button>
+    <button class="btn btn-white btn-hero btn-lg btn-block" data-act="open" data-id="${id}">${started ? "Continue where I left off" : "Start"}</button>
     <p class="hero-foot">${started ? `Started on ${esc(s.via)}. ` : ""}Every answer saves straight away.</p>
   </section>`;
 }
@@ -1242,7 +1272,7 @@ function heroAnswer(id, k) {
     : `<div class="hopts" role="group" aria-labelledby="heroQT">${o.map((x, i) => `<button class="hopt" ${base} data-v="${i + 1}">${esc(x)}</button>`).join("")}</div>`;
 }
 function heroDoneHtml() {
-  return `<section class="hero done"><div class="tickc">${ic("check")}</div><h2>Nothing to do right now</h2><p class="lead">Your surveys are finished. When ${TENANT.teamShort} adds you to a new one, it will appear here.</p><button class="btn btn-white btn-lg btn-block" data-act="tab" data-tab="messages">Message the careers team</button></section>`;
+  return `<section class="hero done"><div class="tickc">${ic("check")}</div><h2>Nothing to do right now</h2><p class="lead">Your surveys are finished. When ${TENANT.teamShort} adds you to a new one, it will appear here.</p><button class="btn btn-white btn-hero btn-lg btn-block" data-act="tab" data-tab="messages">Message the careers team</button></section>`;
 }
 function taskRow(id) {
   if (id === "contact") return `<button class="row" data-act="contact-check"><span class="tile amber">${ic("phone")}</span><span class="row-main"><span class="row-title">Check your contact details</span><span class="row-sub">So we reach you on the right number</span></span>${ic("chevR")}</button>`;
@@ -1267,7 +1297,7 @@ function viewTasks() {
     }
   } else list = `<div class="rows tasks-rest">${done.map(doneRow).join("")}</div>`;
   return `<div class="pad page">
-    <h1 class="page-h">My tasks</h1>
+    <h1 class="page-h">${esc(CFG.names.tasks)}</h1>${noticeHtml()}
     <p class="page-sub">${todo.length ? `Surveys and to-dos from ${TENANT.teamShort}. ${plural(todo.length, "thing")} left to do.` : "Everything's done. Thank you."}</p>
     <div class="overall tasks-rest"><div class="bar" role="progressbar" aria-valuenow="${done.length}" aria-valuemin="0" aria-valuemax="${all.length}" aria-label="Tasks done"><i style="width:${overallPct()}%"></i></div><span>${done.length} of ${all.length} done</span></div>
     <div class="seg-ctl task-seg" role="group" aria-label="Show tasks"><button data-act="taskview" data-v="todo" aria-pressed="${view === "todo"}">To do (${todo.length})</button><button data-act="taskview" data-v="done" aria-pressed="${view === "done"}">Done (${done.length})</button></div>
@@ -1387,7 +1417,7 @@ function threadHtml(freshId) {
   if (CHAT.typing) out += `<div class="msg them"><div class="bub typing" aria-label="${ADVISER.first} is typing"><span></span><span></span><span></span></div></div>`;
   return out;
 }
-function headStatus() { return CHAT.typing ? [`${ADVISER.first} is typing…`, true] : CHAT.online ? [`${ADVISER.first} is online`, true] : [`${ADVISER.name} and the team. Usually reply within a working day.`, false]; }
+function headStatus() { return CHAT.typing ? [`${ADVISER.first} is typing…`, true] : CHAT.online ? [`${ADVISER.first} is online`, true] : [`${ADVISER.name} and the team. ${CFG.reply}.`, false]; }
 function viewMessages() {
   const [status, live] = headStatus();
   return `<div class="chat">
@@ -1404,7 +1434,7 @@ function chatInfoHtml() {
   const shared = S.messages.filter(m => m.kind === "file" || m.kind === "image").slice(-6).reverse();
   return `<aside class="chat-info" id="chatInfo" aria-label="About this chat">
     <div class="ci-top"><div class="av-lg">${ADVISER.initials}</div><h2>${esc(TENANT.team)}</h2><p class="row-sub">${ADVISER.name} and the careers team</p></div>
-    <div class="ci-sec"><h3>When the team replies</h3><p>Usually within one working day. Monday to Friday, 9am to 5pm.</p></div>
+    <div class="ci-sec"><h3>When the team replies</h3><p>${esc(CFG.reply)}. ${esc(CFG.hours)}.</p></div>
     <div class="ci-sec"><h3>Files and photos</h3>${shared.length ? `<div class="ci-files">${shared.map(m => `<div class="ci-file">${m.kind === "image" ? `<img src="${m.img}" alt="">` : fileIc(m.file.name)}<span class="bf-main"><span class="bf-name">${esc(m.file ? m.file.name : "Photo")}</span><span class="bf-sub">${m.from === "me" ? "You" : esc(m.who || "")}, ${esc(dayLabel(m.day))}</span></span></div>`).join("")}</div>` : `<p class="muted">Files and photos you share appear here.</p>`}</div>
     <div class="ci-sec"><h3>Prefer email?</h3><p>${esc(TENANT.email)}</p></div>
     <p class="ci-note">${ic("shield")}<span>Only the careers team at ${esc(TENANT.short)} sees this chat.</span></p>
@@ -1650,7 +1680,6 @@ function closeMenu() { const id = CHAT.menu; if (!id) return; CHAT.menu = null; 
 /* ----- Careers Hub ----- */
 function viewHub() {
   const coming = [
-    ["briefcase", "Jobs picked for your course", "Graduate roles and placements that match what you studied"],
     ["calendar", "Book a careers appointment", "Choose a time with an adviser, in person or on video"],
     ["spark", "Events and fairs", "Employer talks, workshops and recruitment fairs"],
     ["file", "CV and application feedback", "Upload your CV and get comments from the team"],
@@ -1665,8 +1694,8 @@ function viewHub() {
         <circle cx="51" cy="38" r="9" fill="var(--amber)"/><circle cx="182" cy="60" r="7" fill="var(--teal)"/><circle cx="160" cy="146" r="10" fill="var(--link)"/><circle cx="44" cy="128" r="5" fill="var(--navy)"/>
       </svg></div>
       <span class="pill pill-amber">Coming soon</span>
-      <h1 class="page-h">Careers Hub</h1>
-      <p class="page-sub">Jobs, events and appointments from ${esc(TENANT.team)}, all in one place.</p>
+      <h1 class="page-h">${esc(CFG.names.hub)}</h1>
+      <p class="page-sub">${esc(CFG.hubText || `Events, appointments and CV help from ${TENANT.team}, all in one place.`)}</p>
       <div class="notify"><div class="row-main"><p class="row-title">Tell me when it opens</p><p class="row-sub">We'll let you know ${esc(WAY_PHRASE[S.contact.preferred] || "")}.</p></div><button class="sw" role="switch" aria-checked="${S.notifyHub}" aria-label="Tell me when Careers Hub opens" data-act="notify"></button></div>
     </div>
     <div>
@@ -1679,9 +1708,10 @@ function viewHub() {
 
 /* ----- Account ----- */
 function viewAccount() {
+  const course = goCourse();
   const c = S.contact, p = S.prefs, allOff = !p.whatsapp && !p.email && !p.sms;
   const item = (k, v, note) => `<div class="item"><div class="row-main"><p class="item-k">${esc(k)}</p><p class="item-v">${esc(v)}</p>${note ? `<p class="item-k">${esc(note)}</p>` : ""}</div></div>`;
-  const swItem = (key, title, sub) => `<div class="item"><div class="row-main"><p class="item-v">${title}</p><p class="item-k">${sub}</p></div><button class="sw" role="switch" aria-checked="${p[key]}" aria-label="${title}" data-act="pref" data-k="${key}"></button></div>`;
+  const swItem = (key, title, sub) => CFG[key] === false ? "" : `<div class="item"><div class="row-main"><p class="item-v">${title}</p><p class="item-k">${sub}</p></div><button class="sw" role="switch" aria-checked="${p[key]}" aria-label="${title}" data-act="pref" data-k="${key}"></button></div>`;
   const linkItem = (act, title) => `<button class="item" data-act="${act}" data-v="${esc(title)}"><span class="row-main item-v">${title}</span>${ic("chevR")}</button>`;
   const banner = c.personal ? "" : `<div class="banner" role="region" aria-label="Add a personal email">
       <span class="tile">${ic("mail")}</span>
@@ -1695,9 +1725,9 @@ function viewAccount() {
     ${banner}
     <div class="acct-grid">
       <div class="acct-l">
-        <div class="prof"><div class="av-lg">${STUDENT.initials}</div><h1>${STUDENT.first} ${STUDENT.last}</h1><p class="page-sub">${STUDENT.cohort} graduate</p></div>
+        <div class="prof"><div class="av-lg">${STUDENT.initials}</div><h1>${STUDENT.first} ${STUDENT.last}</h1><p class="page-sub">${STUDENT.cohort}</p></div>
         <h2 class="group-h">Your course</h2>
-        <div class="group">${item("Course", STUDENT.course)}${item("School", STUDENT.school)}${item("Finished", STUDENT.finished)}</div>
+        <div class="group">${item("Course", course.name)}${item("School", course.school)}${item("Finished", course.finished)}${item("Graduate Outcomes survey", goStatus(course), "The national survey about this course, run by Jisc")}</div>
         <p class="fine">From your university record. Spotted a mistake? <button class="link" data-act="msg-prefill" data-v="Hi, my course details look wrong: ">Tell the careers team</button>.</p>
       </div>
       <div class="acct-r">
@@ -1710,7 +1740,7 @@ function viewAccount() {
         <p class="fine ${allOff ? "warn" : ""}">${allOff ? "You won't get survey reminders or messages from the careers team. You can still use this hub." : "Turning a channel off also stops survey reminders on it."}</p>
         <h2 class="group-h">Privacy and help</h2>
         <div class="group">${linkItem("how", "How we use your answers")}${linkItem("link-demo", "Privacy notice")}${linkItem("link-demo", "Accessibility statement")}</div>
-        <button class="btn btn-ghost btn-block signout" data-act="link-demo" data-v="Sign out">Sign out</button>
+        <button class="btn btn-ghost btn-block signout" data-act="sign-out">Sign out</button>
       </div>
     </div>
     ${poweredBy()}
@@ -1894,7 +1924,7 @@ function doneView() {
         <p class="dc-note">Usually replies within a working day</p>
       </div>
       <p class="fine">We've stopped reminders for this survey.</p>
-      ${id === "c25" ? `<p class="fine">The national Graduate Outcomes survey is due soon. Approx 15 months after you finish your course Jisc may contact you. Find out more at <a class="link" href="https://www.graduateoutcomes.ac.uk/" target="_blank" rel="noopener">graduateoutcomes.ac.uk</a>.</p>` : ""}</div>`,
+      ${id === "c25" ? `<p class="fine">The national Graduate Outcomes survey comes next. Approx 15 months after you finish your course Jisc may contact you. Find out more at <a class="link" href="https://www.graduateoutcomes.ac.uk/" target="_blank" rel="noopener">graduateoutcomes.ac.uk</a>.</p>` : ""}</div>`,
     foot: `<button class="btn btn-primary btn-lg grow" data-act="r-finish">Back to my tasks</button>`,
   };
 }
@@ -2027,7 +2057,7 @@ function heroType(input) {
 let SHEET = {};
 function openSheet(html, opts = {}) {
   const w = $("#sheet");
-  w.classList.toggle("modal", !!opts.modal);
+  w.classList.toggle("modal", !!opts.modal); w.classList.toggle("join", !!opts.join);
   w.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH"><div class="grab" aria-hidden="true"></div>${html}</div>`;
   w.hidden = false;
   requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add("open")));
@@ -2102,7 +2132,7 @@ function submitPersonal(form) {
   else if (v.toLowerCase() === (S.contact.personal || "").toLowerCase()) err = "That's already your personal email. Enter a different one to change it.";
   if (err) { $("#e-pemail").textContent = err; i.setAttribute("aria-invalid", "true"); i.focus(); return; }
   SHEET.email = v;
-  setSheet(personalStep2());
+  setSheet(SHEET.kind === "join" ? joinCode("email") : personalStep2());
 }
 function personalStep2() {
   return `<div class="m-ic">${ic("mail")}</div><h2 class="sheet-h" id="sheetH">Check your inbox</h2>
@@ -2119,21 +2149,111 @@ function otpErr(m) { const f = $("#sheet .otp"); if (f) f.setAttribute("aria-inv
 function submitOtp() {
   if (SHEET.checking) return;
   const boxes = $$("#sheet .otp-d"), code = boxes.map(b => b.value).join("");
-  if (code.length < 6) { otpErr("Enter the 6-digit code from the email"); const e = boxes.find(b => !b.value); if (e) e.focus(); return; }
-  const go = $("#otpGo"); SHEET.checking = true; if (go) { go.disabled = true; go.textContent = "Checking…"; }
+  if (code.length < 6) { otpErr("Enter the 6-digit code"); const e = boxes.find(b => !b.value); if (e) e.focus(); return; }
+  const go = $("#otpGo"), goText = go ? go.textContent : ""; SHEET.checking = true; if (go) { go.disabled = true; go.textContent = "Checking…"; }
   setTimeout(() => {
     SHEET.checking = false;
     if (!$("#otpform")) return;
     if (code === "000000") {
-      if (go) { go.disabled = false; go.textContent = "Confirm email"; }
+      if (go) { go.disabled = false; go.textContent = goText; }
       boxes.forEach(b => b.value = ""); boxes[0].focus();
-      return otpErr("That code doesn't match. Check the newest email from us, or send a new code.");
+      if (SHEET.kind === "signin" && ++SHEET.tries >= 5) { boxes.forEach(b => b.disabled = true); if (go) go.disabled = true; return otpErr("Too many tries. Send a new code to carry on."); }
+      return otpErr("That code doesn't match. Check the newest message from us, or send a new code.");
     }
-    S.contact.personal = SHEET.email; save();
+    if (SHEET.kind === "join" && SHEET.step === "mobile") { SHEET.email = ""; setSheet(joinEmail()); return; }
+    if (SHEET.kind === "signin") { setSheet(signinDone()); return; }
+    S.contact.personal = SHEET.email;
+    if (SHEET.kind === "join") { S.contactChecked = true; save(); render(); setSheet(joinDone()); return; }
+    save();
     setSheet(`<div class="m-done"><div class="badge-tick">${ic("check")}</div><h2 class="sheet-h" id="sheetH">Personal email added</h2><p class="page-sub">We'll use <b>${esc(SHEET.email)}</b> to keep in touch after you graduate.</p><button class="btn btn-primary btn-lg btn-block" data-act="p-done">Done</button></div>`);
     buzz([10, 40, 10]); render();
   }, 700);
 }
+/* First visit from a personal invite link: prove the mobile, then add a personal email.
+   Demo only. The real flow needs a security review: one-use links that expire, limits on tries, codes made and checked on the server. */
+const joinSteps = n => `<p class="join-step">Step ${n} of 3</p>`;
+const mobileEnd = () => S.contact.mobile.replace(/\D/g, "").slice(-3);
+function joinSheet() {
+  SHEET = { kind: "join", step: "mobile", email: "" };
+  openSheet(`<div class="join-top"><img src="${TENANT.logo}" alt="${esc(TENANT.team)}"></div>${joinSteps(1)}<h2 class="sheet-h" id="sheetH">Set up your Student Hub</h2>
+    <p class="page-sub">First, let's check this invite is yours. We'll text a 6-digit code to the mobile number ending <b>${mobileEnd()}</b>.</p>
+    <div class="join-btns"><button class="btn btn-primary btn-lg btn-block" data-act="join-text">Text me a code</button><button class="btn btn-ghost btn-block" data-act="join-wrong">That's not my number</button></div>
+    <p class="fine">Demo: nothing is sent.</p>`, { join: true });
+}
+function joinCode(step) {
+  SHEET.step = step;
+  const email = step === "email", to = email ? esc(SHEET.email) : `the number ending ${mobileEnd()}`;
+  return `${joinSteps(email ? 3 : 1)}<h2 class="sheet-h" id="sheetH">Enter your code</h2><p class="page-sub">We've sent a 6-digit code to <b>${to}</b>.</p>
+    <form id="otpform" novalidate>
+      <fieldset class="otp" aria-describedby="e-otp"><legend class="sr">6-digit code</legend>${Array.from({ length: 6 }, (_, i) => `<input class="otp-d" inputmode="numeric" autocomplete="${i ? "off" : "one-time-code"}" aria-label="Digit ${i + 1} of 6" data-i="${i}">`).join("")}</fieldset>
+      <span class="err" id="e-otp"></span>
+      <p class="fine">Demo: nothing is sent. Any 6 digits work, apart from 000000, which shows the error.</p>
+      <div class="otp-links"><button type="button" class="link" data-act="p-resend">Send a new code</button>${email ? `<button type="button" class="link" data-act="join-email">Use a different email</button>` : ""}</div>
+      <button class="btn btn-primary btn-lg btn-block" type="submit" id="otpGo">Continue</button>
+    </form>`;
+}
+function joinEmail() {
+  return `${joinSteps(2)}<h2 class="sheet-h" id="sheetH">Add your personal email</h2><p class="page-sub">You'll use this to come back. Your university email closes on ${esc(STUDENT.uniEmailCloses)}.</p>
+    <form id="pform" novalidate>
+      <label class="lbl">Personal email<input class="inp" name="pemail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" value="${esc(SHEET.email)}" aria-describedby="e-pemail"><span class="err" id="e-pemail"></span></label>
+      <div class="join-btns"><button type="submit" class="btn btn-primary btn-lg btn-block">Send code</button></div>
+    </form>`;
+}
+function joinDone() {
+  return `<div class="m-done"><div class="badge-tick">${ic("check")}</div><h2 class="sheet-h" id="sheetH">You're in, ${STUDENT.first}</h2><p class="page-sub">Next time, sign in with <b>${esc(SHEET.email)}</b> and we'll send you a code. No password to remember.</p><button class="btn btn-primary btn-lg btn-block" data-act="sheet-close">Go to my hub</button></div>`;
+}
+/* Coming back. A personal link finds the account, and self sign-in finds it from a student ID, email or mobile.
+   Either way a one-time code to a contact point already on the record opens it. Demo only: the real codes, limits and lookups run on the server. */
+const mask = e => e.replace(/^(.)[^@]*@(.).*?(\.[a-z]+)$/i, "$1•••@$2•••$3");
+const inTop = () => `<div class="join-top"><img src="${TENANT.logo}" alt="${esc(TENANT.team)}"></div>`;
+const inHelp = `<button type="button" class="link" data-act="in-stuck">I can't use any of these</button>`;
+function signinSheet(mode) {
+  SHEET = { kind: "signin", mode, step: "start", tries: 0, to: "", email: "" };
+  openSheet(mode === "link" ? signinLink() : mode === "expired" ? signinOld() : signinFind(), { join: true });
+}
+function signinLink() {
+  const c = S.contact, way = (v, i, t, s) => `<button class="row" data-act="in-send" data-v="${v}"><span class="tile teal">${ic(i)}</span><span class="row-main"><span class="row-title">${t}</span><span class="row-sub">${s}</span></span></button>`;
+  return `${inTop()}<h2 class="sheet-h" id="sheetH">Welcome back</h2><p class="page-sub">Where should we send your 6-digit code?</p>
+    <div class="rows" style="margin-top:20px">${way("mobile", "phone", "Text me", `Mobile ending ${mobileEnd()}`)}${c.personal ? way("personal", "mail", "Personal email", esc(mask(c.personal))) : ""}${way("uni", "mail", "University email", `${esc(mask(STUDENT.uniEmail))}, until ${esc(STUDENT.uniEmailCloses)}`)}</div>
+    <div class="otp-links">${inHelp}<button type="button" class="link" data-act="in-find">Not you?</button></div><p class="fine">Demo: nothing is sent.</p>`;
+}
+function signinFind() {
+  return `${inTop()}<h2 class="sheet-h" id="sheetH">Sign in to your Student Hub</h2><p class="page-sub">For students and graduates of ${esc(TENANT.short)}. There is no password.</p>
+    <form id="inform" novalidate><label class="lbl">Student ID, email or mobile<input class="inp" name="who" autocomplete="username" autocapitalize="off" spellcheck="false" aria-describedby="e-who"><span class="err" id="e-who"></span></label>
+    <div class="join-btns"><button type="submit" class="btn btn-primary btn-lg btn-block">Send me a code</button><button type="button" class="btn btn-ghost btn-block" data-act="in-stuck">My details have changed</button></div></form><p class="fine">Demo: nothing is sent. Try 22005417.</p>`;
+}
+function signinOld() {
+  return `${inTop()}<h2 class="sheet-h" id="sheetH">This link has been replaced</h2><p class="page-sub">Use the newest link we sent you, or sign in with your details.</p><div class="join-btns"><button class="btn btn-primary btn-lg btn-block" data-act="in-find">Sign in with my details</button></div>`;
+}
+function signinCode() {
+  SHEET.step = "code"; SHEET.tries = 0;
+  return `<h2 class="sheet-h" id="sheetH">Enter your code</h2><p class="page-sub">${SHEET.to ? `We've sent a 6-digit code to your <b>${SHEET.to}</b>.` : "If those details match a record, we've sent a 6-digit code to the mobile or email we hold."} It works for 10 minutes.</p>
+    <form id="otpform" novalidate><fieldset class="otp" aria-describedby="e-otp"><legend class="sr">6-digit code</legend>${Array.from({ length: 6 }, (_, i) => `<input class="otp-d" inputmode="numeric" autocomplete="${i ? "off" : "one-time-code"}" aria-label="Digit ${i + 1} of 6" data-i="${i}">`).join("")}</fieldset><span class="err" id="e-otp"></span>
+      <p class="fine">Demo: nothing is sent. Any 6 digits work, apart from 000000, which shows the error.</p>
+      <div class="otp-links"><button type="button" class="link" data-act="p-resend">Send a new code</button><button type="button" class="link" data-act="in-stuck">No code arrived</button></div>
+      <button class="btn btn-primary btn-lg btn-block" type="submit" id="otpGo">Sign in</button></form>`;
+}
+function signinDone() {
+  const add = !S.contact.personal;
+  return `<div class="m-done"><div class="badge-tick">${ic("check")}</div><h2 class="sheet-h" id="sheetH">Welcome back, ${STUDENT.first}</h2><p class="page-sub">${add ? `Your university email closes on ${esc(STUDENT.uniEmailCloses)}. Add a personal email now so you can always get back in.` : "Your place is saved, so you can carry on where you left off."}</p>${add ? `<button class="btn btn-primary btn-lg btn-block" data-act="personal-add">Add personal email</button><button class="btn btn-ghost btn-block" data-act="sheet-close">Not now</button>` : `<button class="btn btn-primary btn-lg btn-block" data-act="sheet-close">Go to my hub</button>`}</div>`;
+}
+function signinStuck() {
+  SHEET.step = "stuck";
+  return `<h2 class="sheet-h" id="sheetH">Get back into your account</h2><p class="page-sub">Tell us how to reach you. ${esc(TENANT.teamShort)} will check it's you before anything changes.</p>
+    <form id="stuckform" novalidate><label class="lbl">Full name<input class="inp" name="nm" autocomplete="name"></label><label class="lbl">Student ID, if you know it<input class="inp" name="sid" inputmode="numeric"></label><label class="lbl">Course and year you finished<input class="inp" name="course"></label><label class="lbl">New mobile or email<input class="inp" name="reach" autocomplete="off" autocapitalize="off" spellcheck="false"></label><span class="err" id="e-stuck" role="alert"></span>
+    <div class="join-btns"><button type="submit" class="btn btn-primary btn-lg btn-block">Ask for help</button><button type="button" class="btn btn-ghost btn-block" data-act="in-find">Back to sign in</button></div></form>`;
+}
+function submitFind(f) {
+  const v = f.elements.who.value.trim(), ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || /^\d{8}$/.test(v) || /^(\+44|0)7\d{9}$/.test(v.replace(/[\s()-]/g, ""));
+  if (!ok) { $("#e-who").textContent = "Enter an 8-digit student ID, an email address or a UK mobile"; f.elements.who.setAttribute("aria-invalid", "true"); f.elements.who.focus(); return; }
+  SHEET.to = ""; setSheet(signinCode());   /* the same answer whether or not there is a match, so nobody can test who is on record */
+}
+function submitStuck(f) {
+  const v = n => f.elements[n].value.trim();
+  if (!v("nm") || !v("course") || !v("reach")) { $("#e-stuck").textContent = "Enter your name, course and a way to reach you"; return; }
+  setSheet(`<div class="m-done"><div class="badge-tick">${ic("check")}</div><h2 class="sheet-h" id="sheetH">Thanks, we'll be in touch</h2><p class="page-sub">${esc(TENANT.team)} will ask you a few questions to check it's you, then send a new link.</p><p class="fine">Demo: nothing is sent.</p><button class="btn btn-soft btn-lg btn-block" data-act="in-find">Back to sign in</button></div>`);
+}
+const joining = () => (SHEET.kind === "signin" && sheetOpen() && !$("#sheet .m-done [data-act=sheet-close]")) || SHEET.kind === "join" && sheetOpen() && !$("#sheet .m-done");
 function leaversSheet() {
   openSheet(`<h2 class="sheet-h" id="sheetH">${LEAVERS.title}</h2><p class="page-sub">You finished this on ${LEAVERS.completedOn}.</p>
     <dl class="kv">${LEAVERS.answers.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -2211,9 +2331,10 @@ function setView(v) {
 function applyPreset(p) {
   leaveChat(); CHAT.timers.forEach(clearTimeout); CHAT.timers = [];
   Object.assign(CHAT, { typing: false, online: false, replying: false });
+  const invite = p === "invite", back = p === "link" || p === "signin" || p === "expired" ? p : ""; if (invite) p = "new"; if (back) p = "partway";
   S = fresh(p); save(); SEEN.clear(); Object.keys(LOCKS).forEach(k => delete LOCKS[k]);
   closeSheet(); if (R) closeRunner(false);
-  S.tab = p === "done" ? "tasks" : "home"; render(true); toast("Demo reset");
+  S.tab = p === "done" ? "tasks" : "home"; render(true); if (invite) setTimeout(joinSheet, 380); else if (back) setTimeout(() => signinSheet(back === "signin" ? "find" : back), 380); else toast("Demo reset");
 }
 /* Fit the phone frame to short desktop windows */
 function fit() {
@@ -2227,7 +2348,7 @@ function fit() {
    Events
    ===================================================================== */
 document.addEventListener("click", e => {
-  if (e.target.id === "sheet") return closeSheet();
+  if (e.target.id === "sheet") return joining() ? undefined : closeSheet();
   if (e.target.id === "scrim") return closeRunner(true);
   if (!e.target.closest("#demoFab")) demoMenu(false);
   if (CHAT.menu && !e.target.closest(".msg-menu") && !e.target.closest('[data-act="msg-menu"]') && Date.now() - CHAT.menuAt > 350) closeMenu();
@@ -2245,7 +2366,14 @@ document.addEventListener("click", e => {
     case "contact-edit": { const was = sheetOpen(); closeSheet(); setTimeout(contactEditSheet, was ? 360 : 0); break; }
     case "personal-add": { const was = sheetOpen(); closeSheet(); setTimeout(personalSheet, was ? 360 : 0); break; }
     case "p-change": setSheet(personalStep1()); break;
-    case "p-resend": $$("#sheet .otp-d").forEach(x => x.value = ""); $("#sheet .otp-d")?.focus(); toast(`New code sent to ${SHEET.email}`); break;
+    case "sign-out": signinSheet("find"); break;
+    case "in-find": SHEET = { kind: "signin", mode: "find", step: "start", tries: 0 }; setSheet(signinFind()); break;
+    case "in-stuck": setSheet(signinStuck()); break;
+    case "in-send": { const w = d.v; SHEET.to = w === "mobile" ? `mobile ending ${mobileEnd()}` : w === "uni" ? "university email" : "personal email"; setSheet(signinCode()); break; }
+    case "p-resend": if (SHEET.kind === "signin") { setSheet(signinCode()); toast("New code sent"); break; } $$("#sheet .otp-d").forEach(x => x.value = ""); $("#sheet .otp-d")?.focus(); toast(SHEET.kind === "join" && SHEET.step === "mobile" ? `New code sent to the number ending ${mobileEnd()}` : `New code sent to ${SHEET.email}`); break;
+    case "join-text": setSheet(joinCode("mobile")); break;
+    case "join-email": setSheet(joinEmail()); break;
+    case "join-wrong": toast(`Ask ${TENANT.teamShort} to update your number: ${TENANT.email}`); break;
     case "p-done": closeSheet(); toast("Personal email added"); break;
     case "wa-same": { SHEET.waSame = b.getAttribute("aria-checked") !== "true"; b.setAttribute("aria-checked", SHEET.waSame); $("#waField").hidden = SHEET.waSame; break; }
     case "pref-way": SHEET.preferred = d.v; $$('#sheet [data-act="pref-way"]').forEach(c => c.setAttribute("aria-pressed", c.dataset.v === d.v)); break;
@@ -2333,6 +2461,8 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("submit", e => {
   const f = e.target;
+  if (f.id === "inform") { e.preventDefault(); submitFind(f); return; }
+  if (f.id === "stuckform") { e.preventDefault(); submitStuck(f); return; }
   if (["cform", "pform", "otpform"].includes(f.id)) e.preventDefault();
   if (f.id === "cform") saveContact(f);
   if (f.id === "pform") submitPersonal(f);
@@ -2345,6 +2475,7 @@ document.addEventListener("keydown", e => {
     if (CHAT.menu) return closeMenu();
     if (S.tab === "messages" && (CHAT.panel || CHAT.attach)) { CHAT.panel = null; CHAT.attach = false; return renderComposer(true); }
     if (CHAT.rec) return recCancel();
+    if (joining()) return;
     if (sheetOpen()) return closeSheet();
     if (R) return closeRunner(true);
   }
@@ -2391,7 +2522,7 @@ document.addEventListener("drop", e => {
 });
 
 addEventListener("resize", () => { if (applyView()) { render(); if (R) renderRunner(); } });
-/* Brand and wording set on the portal's Branded page. The defaults match the published page. */
+/* Brand and wording set in the portal editor. The defaults match the published page. */
 const BRAND = {
   headline: "How are things going since graduation?",
   intro: "This 5-minute check-in helps our Careers & Employability team support you. Your answers are only seen by Bucks Careers.",
@@ -2404,10 +2535,22 @@ const BRAND_FONTS = {
   "Lato": ['"Lato", system-ui, sans-serif', "400;700"],
   "Merriweather": ['"Merriweather", Georgia, serif', "400;700"],
 };
+function contrast(a, b) {
+  const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+  const x = lum(a), y = lum(b);
+  return (Math.max(x, y) + .05) / (Math.min(x, y) + .05);
+}
 function applyBrand(b) {
   const root = document.documentElement.style, hex = /^#[0-9a-f]{6}$/i;
   if (hex.test(b.primary)) root.setProperty("--navy", b.primary);
-  if (hex.test(b.button)) root.setProperty("--btn", b.button);
+  if (hex.test(b.button)) {
+    const ink = contrast(b.button, "#ffffff") >= 4.5 ? "var(--surface)" : "var(--fg)";
+    root.setProperty("--btn", b.button); root.setProperty("--btn-ink", ink);
+    /* The main button uses the chosen colour, unless it would disappear into the panel behind it. */
+    const clear = contrast(b.button, hex.test(b.primary) ? b.primary : "#0a2246") >= 1.5;
+    if (clear) { root.setProperty("--hero-btn", b.button); root.setProperty("--hero-ink", ink); }
+    else { root.removeProperty("--hero-btn"); root.removeProperty("--hero-ink"); }
+  }
   const font = BRAND_FONTS[b.font];
   if (font) {
     root.setProperty("--font", font[0]);
@@ -2420,6 +2563,29 @@ function applyBrand(b) {
   for (const k of Object.keys(BRAND)) if (typeof b[k] === "string" && b[k].slice(0, 400) !== BRAND[k]) { BRAND[k] = b[k].slice(0, 400); copy = true; }
   if (copy) { render(); if (R) renderRunner(); }
 }
+/* Page settings from the portal editor. Only known settings are read, and only as plain text or on/off. */
+function applyConfig(c) {
+  for (const k of Object.keys(CFG)) { if (k === "names") { for (const n of Object.keys(CFG.names)) if (c.names && typeof c.names[n] === "string" && c.names[n].trim()) CFG.names[n] = c.names[n].slice(0, 24); } else if (typeof c[k] === typeof CFG[k]) CFG[k] = typeof c[k] === "string" ? c[k].slice(0, 400) : c[k]; }
+  render();
+}
+/* Show the portal as one student sees it. It lives in memory only, so the demo and the record stay as they are. */
+const EXAMPLE = { student: JSON.parse(JSON.stringify(STUDENT)), adviser: { ...ADVISER } };
+function applyStudent(d) {
+  const t = v => String(v || "").replace(/[<>&"]/g, "").slice(0, 120), ini = n => n.split(" ").filter(Boolean).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  leaveChat(); CHAT.timers.forEach(clearTimeout); CHAT.timers = []; CHAT.unreadFrom = null; closeSheet(); if (R) closeRunner(false); SEEN.clear();
+  if (!d) { PREVIEW_AS = false; Object.assign(STUDENT, JSON.parse(JSON.stringify(EXAMPLE.student))); Object.assign(ADVISER, EXAMPLE.adviser); S = load(); render(true); return; }
+  PREVIEW_AS = true;
+  const name = t(d.name), adv = t(d.adviser) || TENANT.teamShort;
+  Object.assign(STUDENT, { first: name.split(" ")[0], last: name.split(" ").slice(1).join(" "), initials: ini(name), cohort: t(d.cohort), uniEmail: t(d.uniEmail), courses: [{ name: t(d.course), school: t(d.school), finished: t(d.finished), go: "due", from: t(d.goFrom) }] });
+  Object.assign(ADVISER, { name: adv, first: d.adviser ? adv.split(" ")[0] : "the team", initials: ini(adv) });
+  const tab = S.tab; S = fresh("new"); S.tab = tab; S.unread = 0; const c = S.surveys.c25, known = SURVEYS.c25.Q;
+  for (const [k, v] of Object.entries(d.answers || {})) if (known[k] && (typeof v === "number" || typeof v === "string")) c.answers[k] = typeof v === "string" ? v.slice(0, 400) : v;
+  const n = Object.keys(c.answers).length; Object.assign(c, { status: d.done ? "done" : n ? "in_progress" : "not_started", via: n ? t(d.via) : null, startedOn: n ? t(d.started) || "an earlier date" : null, completedOn: d.done ? t(d.started) || "an earlier date" : null });
+  if (d.done) c.skipped = pathOf("c25").filter(k => !(k in c.answers));
+  Object.assign(S.contact, { personal: t(d.personal), mobile: t(d.mobile), whatsapp: t(d.mobile), preferred: d.whatsapp ? "WhatsApp" : "Email" }); S.prefs = { whatsapp: !!d.whatsapp, email: !!d.email, sms: !!d.sms };
+  S.messages = (Array.isArray(d.messages) ? d.messages : []).slice(-20).map((m, i) => ({ id: "p" + i, from: m.me ? "me" : "them", who: t(m.who) || TENANT.teamShort, day: /^\d{4}-\d\d-\d\d$/.test(m.day) ? m.day : todayISO(), time: t(m.time), kind: "text", text: String(m.text || "").slice(0, 1000), status: "read" }));
+  render(true);
+}
 /* Jump the preview to a screen of the check-in */
 function showScreen(name) {
   const id = "c25";
@@ -2428,6 +2594,7 @@ function showScreen(name) {
   else if (name === "welcome") openSurvey(id, { mode: "intro" });
   else if (name === "question") openSurvey(id, { key: nextKey(id) || pathOf(id)[0] });
   else if (name === "thanks") openSurvey(id, { mode: "done" });
+  else { if (R) closeRunner(false); if (name === "signin") signinSheet("find"); else go(name); }
 }
 /* The RISE HE portal shows this page in a preview frame (?embed) and can restart the demo, switch view, brand it or jump to a screen. Same site only. */
 if (new URLSearchParams(location.search).has("embed")) document.body.classList.add("embed");
@@ -2435,13 +2602,19 @@ addEventListener("message", e => {
   const d = e.data;
   if (e.origin !== location.origin || !d || d.type !== "rise-hub") return;
   if ((d.view === "phone" || d.view === "desktop") && d.view !== VIEW) setView(d.view);
-  if (["partway", "new", "done"].includes(d.preset)) applyPreset(d.preset);
+  if (["invite", "partway", "new", "done"].includes(d.preset)) applyPreset(d.preset);
   if (d.brand && typeof d.brand === "object") applyBrand(d.brand);
-  if (["home", "welcome", "question", "thanks"].includes(d.screen)) showScreen(d.screen);
+  if (d.config && typeof d.config === "object") applyConfig(d.config);
+  if ("student" in d) applyStudent(d.student);
+  if (["home", "welcome", "question", "thanks", "tasks", "messages", "hub", "account", "signin"].includes(d.screen)) showScreen(d.screen);
 });
 addEventListener("hashchange", () => { const h = location.hash.slice(1); if ((h === "desktop" || h === "phone") && h !== VIEW) setView(h); });
 applyView();
+/* Opened on its own, the portal shows what was last published. */
+if (!document.body.classList.contains("embed")) try { const p = JSON.parse(localStorage.getItem(CFG_KEY)); if (p) { applyConfig(p.config || {}); applyBrand(p.brand || {}); } } catch (e) {}
 render(true);
+if (new URLSearchParams(location.search).get("invite") === "demo") applyPreset("invite");
+{ const q = new URLSearchParams(location.search).get("signin"); if (q) applyPreset(q === "link" || q === "expired" ? q : "signin"); }
 </script>
 </body>
 </html>

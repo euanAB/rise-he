@@ -66,12 +66,12 @@ Seeded from brief section 11. Add new ones as they come up. Decisions from the 1
 Source for each item: Call with Mo, 15 Nov 2026 (recording).
 
 - [ ] **OQ-MO-1 (Euan):** the colour and rating rules (red, bronze, silver, etc.) for each indicator, the subject master rows and subsets, and how "students for next benchmark" maps to the next rating. The brief invents none; the UI shows "Rating rules pending" until they are supplied.
-- [ ] **OQ-MO-2 (Euan):** share the Loom "Designing Traffic Light Views for Student Reviews" (link or notes) and the text feedback. The Loom has not been reviewed.
+- [x] **OQ-MO-2 (Euan):** share the Loom "Designing Traffic Light Views for Student Reviews" (link or notes) and the text feedback. The Loom has not been reviewed. Loom captions read 22 Dec 2026. The video picture itself has not been seen.
 - [ ] **OQ-MO-3 (Mo, review with Euan):** mock-ups of the Overall bubbles, the Subject master rows and the Objectives step, for review later in the week of 16 Nov 2026.
 - [ ] **OQ-MO-4 (Euan):** the platform heard as "Purlos" on the recording, probably Euan's Pulse project. Euan to show Mo how it uses Twilio. Don't confuse it with the purlos.com vendor or the "Perlos/Purlos" import source.
 - [ ] **OQ-MO-5 (Euan with Mo): timeline conflict.** The call targets launch at the end of January 2027 with university conversations in February. The existing plan has outreach from early January, demos from 18 Jan and two clients live by end of February. Decide which wins. Mo confirms the timeline after scaffolding. The Twilio WhatsApp integration complexity is the main risk.
 - [ ] **OQ-MO-6:** Domicile code list (HESA codes or UK/EU/international); the detailed course-level list; whether HESA SID/HUSID is mandatory for every client.
-- [ ] **OQ-MO-7:** route for the Overall and Subject tabs (Analytics → Benchmarks recommended), and whether Home shows compact bubbles.
+- [x] **OQ-MO-7:** route for the Overall and Subject tabs (Analytics → Benchmarks recommended), and whether Home shows compact bubbles. Resolved 22 Dec 2026: Analytics has Overview and Subject and demographic tabs. Home has no bubbles.
 
 ## From the 20 Dec campaign builder review
 
@@ -145,3 +145,47 @@ Recorded in `docs/DECISIONS.md`. Left here so they are not asked again.
 - [ ] Should the preview link carry unpublished brand changes (draft v4)? Today the link shows the published brand, and drafts show only inside the portal.
 - [ ] Will the real hosted survey link (`/r/[token]`) open the Student Hub, or keep a plain survey page with the hub one tap away?
 - [ ] Logo upload and the tenant's name, team and email in the hub still come from example data, not from the Branded page.
+
+## From the 22 Dec 2026 meeting
+
+- [ ] TEF cut-offs for Requires improvement, Bronze, Silver and Gold, per indicator and overall (OQ-MO-1). Ratings and "students needed to reach silver" stay blank until then.
+- [ ] Which CAH2 sector benchmarks to use, for TEF and for league tables, and whether we may display them. No league-table benchmark is shown yet.
+- [ ] Mohammed: is the TEF / league-table question split right?
+- [ ] Should earnings count in the TEF light? It is shown by default and can be switched off. The overall light does not change when it is off.
+- [ ] Is "Outreach" the right name? Careers also has a page called Outreach.
+- [ ] Hub sign-up: is a code to the mobile on record enough to prove identity? Needs a security review of link expiry, attempt limits and what happens when the number is wrong.
+- [ ] Which universities will send gender, age, ethnicity and IMD, and what lawful basis covers using them?
+- [ ] The Teams images for the Overview and subject table were not in the folder. Those two screens follow the written notes, so compare them when the images are found.
+- [ ] The rest of item C30 in the meeting notes was not supplied.
+- [ ] Is a 95% likely range (Wilson interval) the right way to flag results that could be chance? HE lead to confirm.
+- [ ] Who may see comparisons by gender, age and ethnicity, and who may export student records?
+- [ ] How long should a personal link stay valid, and how many wrong codes before it locks? The prototype never expires the link and stops after 5 wrong tries.
+- [ ] How long after graduation may a student keep signing in, and what happens to the account after that?
+- [ ] What must staff check before changing a student's mobile or email, or making a new link? The prototype asks for three matching details. Needs a security review.
+- [ ] What is the most reminders a university may send, and does the lawful basis cover High push (6 reminders and a call)? DPO to confirm.
+- [ ] Are the example reminder gaps right? Light, Standard and High push were set without data on what works.
+- [x] Should part-finished example students follow the light rule? Yes (Euan, 22 Dec 2026). They count in lists of people to help, not in percentages.
+- [ ] Who may change reminder settings, publish the student portal and move another adviser's work? The prototype lets everyone. The live system must check roles on the server and log each change.
+- [ ] Where do lists, reminder settings, drafts, adviser hours and portal versions live? In the prototype they are saved in one browser only. The live system needs tenant-scoped tables with RLS.
+- [ ] Who may use "Preview as" and download a full record? It shows one student's personal data, so it needs a role check and an audit entry. DPO to confirm.
+- [ ] Can the live system tell that someone opened a message but did not start? Email opens are unreliable and some WhatsApp users hide read receipts, so rules based on opens need testing.
+- [ ] Heat map with age, gender or ethnicity: hiding counts under 10 still leaves row and column totals, so a hidden number could sometimes be worked out. DPO to agree the rule (round totals, or hide a second cell) before live data.
+
+### From the commercial review, 22 Dec 2026
+
+- [ ] OQ-MO-1: Euan decided on 22 Dec 2026 to keep the single estimated rating off. Look again when OfS publishes its final rules (expected spring 2027). The proposal gives no exact share for "consistent across subjects". The code uses 20% of students as a guess.
+- [ ] What is the current HESA contact details file layout, its deadline, and any response targets? HESA pages could not be read.
+- [ ] What is the support date for each student, and who sets it (for example, days after a red light)?
+- [ ] Which system holds the "living in the UK" field, disability and deprivation data, and is there a lawful basis to use them here?
+- [ ] Should check-ins stop by themselves once a person's official survey opens?
+- [ ] How does the team record that someone does not want the official survey, and who tells HESA?
+
+### From reminder rules, rewards, benchmarks and referrals, 22 Dec 2026
+
+- [ ] Who may change benchmarks: university admins only, or analysts too?
+- [ ] Does HESA or the OfS allow rewards near the official Graduate Outcomes survey? The portal says a reward is for the university's own check-in only. This was not checked with HESA.
+- [ ] Who buys and sends rewards, and should a voucher supplier be connected? Is there a tax or student finance effect?
+- [ ] Who approves prize draw rules, and how long are winner records kept?
+- [ ] What are the real message prices for each channel? The cost range uses example prices from 9 Nov 2026.
+- [ ] How should a referral reach the service: a shared inbox, a form, or a login for that team?
+- [ ] Can each channel report "opened" reliably? Email opens are often blocked or counted by mistake, so rules based on opening need a fallback.

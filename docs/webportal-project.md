@@ -4,7 +4,7 @@
 >
 > **Prepared:** Sunday 15 November 2026 (Europe/London) for Euan McGinness.
 > **Repo path:** `docs/webportal-project.md` (Windows: `C:\Users\euanm\CODING\RISE HE\docs\webportal-project.md`).
-> **Last updated:** Monday 21 December 2026 (Europe/London). Flow Survey is the check-in product. The builder uses 2026 HE Version 3. Flow opens on Questions: one column of question cards, edited in place like a familiar form builder, with Logic map and Messages one click away. Campaigns and Flows are included outreach tools. Earlier call items stay tagged [Call with Mo, 15 Nov 2026 (recording)] and indexed in §11B.
+> **Last updated:** Tuesday 22 December 2026 (Europe/London). The changes agreed in the 22 December meeting are in §4.0A, which wins over older wording in §4 where they differ. "Survey" on screen is the Flow Survey of this brief. Flow Survey is the check-in product. The builder uses 2026 HE Version 3. Flow opens on Questions: one column of question cards, edited in place like a familiar form builder, with Logic map and Messages one click away. Campaigns and Flows are included outreach tools. Earlier call items stay tagged [Call with Mo, 15 Nov 2026 (recording)] and indexed in §11B.
 > **Status:** requirements to build. Nothing here is live software, a signed price, a selected vendor, or permission to send messages, import real graduate data, buy services or deploy.
 
 ---
@@ -16,7 +16,7 @@
 1. **This brief** (it reconciles everything below and flags conflicts).
 2. `docs/source/RISE-HE-University-Admin-FINAL-Specification.md`: the 9 Nov 2026 university-admin spec (copy from REFS, see §11.4). Its **Appendix S** holds the verbatim survey wording.
 3. `docs/source/rise-he-cursor-build-spec.md`: the 8 Nov 2026 production build spec. Sections 1–12 are normative; its Appendix A gives the detailed acceptance tests.
-4. `docs/design/portal-v2.html` is the **visual source of truth** (decision of 15 Nov 2026, `docs/DECISIONS.md`). Navigation follows portal-v2 (Home, Analytics, Students, Traffic lights, Goals, Flows, Campaigns, Careers, …), and the brief's older page names are route aliases. Flows has children Flows and Flow Survey. The older `docs/design/rise-he-portal-upgraded.html` is **archive only**. It was the earlier visual source (41-screen static click-through, SHA256 `7d203048dbd088989ba2933a79302cb934239824eae8db8b04ebe845b4951f46`). Copy its **look, layout, labels and screen structure**. Do **not** copy its numbers, which are synthetic and in places internally inconsistent (see §9.4).
+4. `docs/design/portal-v2.html` is the **visual source of truth** (decision of 15 Nov 2026, `docs/DECISIONS.md`). Navigation follows portal-v2 (Home, Analytics, Students, Goals, Outreach, Careers, …), and the brief's older page names are route aliases. Outreach holds Surveys, One-off messages and Automated flows. Individual students (was Traffic lights) sits in Analytics. The older `docs/design/rise-he-portal-upgraded.html` is **archive only**. It was the earlier visual source (41-screen static click-through, SHA256 `7d203048dbd088989ba2933a79302cb934239824eae8db8b04ebe845b4951f46`). Copy its **look, layout, labels and screen structure**. Do **not** copy its numbers, which are synthetic and in places internally inconsistent (see §9.4).
 5. The Pulse UI kit (`REFS\02-pulse-ui-kit\pulse-ui-kit\`), for styling tokens and components only.
 
 ### 0.2 Source tags used throughout
@@ -413,7 +413,7 @@ The mockup has **41 screens** (48 anchor sections; the 7 Settings sub-panels sit
 | 2 | Reports (overview) | `#reports` | `/reports` |
 | 3–6 | Flow Survey report × 4 | `#rep-c1` … `#rep-c4` | `/flows/surveys/[id]/report` |
 | 7 | Profiles | `#profiles` | `/profiles` |
-| 8 | Traffic lights | `#lights` | `/traffic-lights` |
+| 8 | Individual students (was Traffic lights) | `#lights` | `/analytics/students` (`/traffic-lights` redirects) |
 | 9–32 | Graduate record × 24 (G2026-0001…0024) | `#r-G2026-00NN` | `/profiles/[graduateId]` (tabs: overview, responses, journey, audit) |
 | 33 | Campaigns (omnichannel sends) | `#campaigns` | `/campaigns` |
 | 34 | Flow Survey builder | `#builder` | `/flows/surveys/[id]/builder` |
@@ -425,7 +425,7 @@ The mockup has **41 screens** (48 anchor sections; the 7 Settings sub-panels sit
 | 40 | Settings (Institution · Users & roles · Cohorts & timing · Branding & domain · Security & SSO · Data & GDPR · Audit log) | `#settings` + `#set-*` | `/settings/{institution,users,cohorts,branding,security,data,audit}` |
 | 41 | Billing (Overview · Payments & invoices · Preferences) | `#billing` | `/billing/{overview,invoices,preferences}` |
 
-**Sidebar order (portal-v2, 20 Dec 2026):** Home · Analytics · Students · Traffic lights · Goals · Flows (Flows, Flow Survey) · Campaigns · Careers · Inbox · Branded page · Settings · Billing.
+**Sidebar order (portal-v2, 22 Dec 2026):** Home · Analytics (Overview, Engagement, Subject and demographic, Individual students) · Profiles · Goals · Outreach (Start, Surveys, One-off messages, Automated flows) · Careers · Inbox · Student portal · Settings · Billing.
 - The **six main tabs confirmed by Euan on 8 Nov** were Dashboard, Profiles, Campaigns, Careers, Settings and Billing [REQ-MEM 8 Nov].
 - **Reports** and **Traffic lights** were added on the 9 Nov call [REQ-CALL 9 Nov].
 - The permanent order is [OPEN] (ADMIN-9NOV §10.1). Build the sidebar from a config array so the order can change without code changes.
@@ -450,6 +450,65 @@ The mockup has **41 screens** (48 anchor sections; the 7 Settings sub-panels sit
 - **Analytics → "1. Overall performance against benchmark" (bubbles) and "Subject" (master-row table), with population red shares:** Analytics → Benchmarks (§4.2A) [Call with Mo, 15 Nov 2026 (recording)].
 - **Course → CAH2 mapping:** import step 3a + Students → Cohorts & lists (§4.6.1) [Call with Mo, 15 Nov 2026 (recording)].
 - **Objectives step (first in campaign setup):** builder Setup guide → Goals / Goals page (§4.9.1 step 0) [Call with Mo, 15 Nov 2026 (recording)].
+
+### 4.0A Changes agreed on 22 December 2026 (wins over older wording in §4)
+
+Source: meeting of 22 Dec 2026 (`CHANGES/`), with defaults approved by Euan in chat the same day.
+
+**Outreach (`/outreach`).** One menu area. The start page asks "What do you want to do?": send a survey, or send a one-off message. Next comes New or Follow-up. A follow-up starts with the same people. Surveys, one-off messages and automated flows keep their addresses. Completed surveys and sent messages carry a Create follow-up button. Every route makes a draft; nothing is sent.
+
+**Home.** Three direct links: Plan a check-in campaign, View results of a completed campaign, Find students who need support. The ask field stays. The only suggestion chip is "I'm struggling to understand something".
+
+**Audience (surveys and one-off messages).** Support lights are tick boxes, shown only when the people have been surveyed before. Subjects can be left out. A CSV of student IDs can be uploaded to leave people out. Channels are tick boxes for WhatsApp, Email and SMS (where switched on) with a short good-for and watch-for line. Hosted page is always ticked and cannot be changed.
+
+**Survey purpose and targets.** "What are you wanting to use this for?" with TEF and League tables, one or both. Every question is asked either way. There is no completion target. Progression and use-of-skills targets are optional, show the existing benchmark, and carry a note that subject mix affects the score. This replaces §4.9.1 step 0.
+
+**Questions.** The question list opens full screen, with each path as a large button. TEF and league-table questions have different colours; the split is a draft for Mohammed to check. Logic map is optional and never the default. Section names and short labels are limited to 40 characters.
+
+**Analytics.** Replaces the tabs in §4.2A.
+- Overview: response rate, progression, use of skills and earnings, one bubble each. No table and no subject detail. Each score shows its benchmark mark and the change on last year. Below them, "What needs attention" links to the students or subjects behind each point.
+- Engagement: response rate, partly completed, fully completed. **A response is anyone who started.** The completion rate in §5.5 is unchanged. It also shows where students stop, a comparison of groups, how they answered, completions by day, and progress for every survey. Clicking a group filters the page, and students who have not started can be saved as a list.
+- Subject and demographic: the table of §4.2A.2, with "Students needed to reach silver", the red shares of §5.1.8, and filters for gender, age, ethnicity and IMD only where the university supplies them.
+- Subject and demographic also opens with a chart of points above or below benchmark for one indicator at a time, the red indicator shares, and a demographic comparison. All follow the filters, and the CSV holds group totals only.
+- Individual students: replaces §4.7. Large percentages. The TEF light is the first column, with the whole cell coloured and split into progression, use of skills and earnings. Then student ID, name, course, timing, reason, suggested next action, other actions, adviser. A filter shows one indicator and only its actions. Earnings can be switched off. A second view lists students red for both TEF and league tables. One filter bar drives the whole page: support lights, red by indicator (§5.1.8), compare groups (subject, course, adviser or supplied demographics), who to contact first (light by timing, with students who have no adviser), main reasons, and the table. The filtered group can be exported, saved as a list, or turned into a draft message. Groups under 10 show no percentages. Every live export is audited.
+- Ratings use Requires improvement, Bronze, Silver and Gold. Until OQ-MO-1 is answered no overall rating is shown. Each measure shows above, in line with or below benchmark (2.5 points either side, the published OfS line).
+
+**Reasons.** "Looking for work" is split into "struggling to get interviews" and "struggling to get offers following an interview".
+
+**Student Hub.** Students see "July 2025 graduate"; staff see the academic year, such as 2024/25. The account shows the course whose Graduate Outcomes survey is still to come. Jobs are not in Careers Hub. The main button uses the chosen button colour. The first visit is demonstrated from an invite link: code to the mobile on record, then a personal email confirmed by code. It is a demo and needs a security review before it is built.
+
+**Graduate record for advisers.** Adds to §4.8. Notes and activity sits beside the page and never covers it. The record opens with contact buttons, then "Do this next" with one-click outcomes (No answer, Voicemail, Connected, Wrong number), "Before you call", how to contact them with consent for each channel, and "Help them sign in". A banner shows when a colleague is on the same case. A case can be handed over with a note, and the colleague must accept.
+
+**Pinned summary and filling in the survey.** The lights, timing, course, last contact and last login stay in view while the record scrolls. "Fill in survey" opens the check-in as its own page beside Notes and activity. The adviser fills it in one question at a time, with number keys and moving on after each answer, or all on one page. Each answer saves at once and records who entered it and how. At the end they read the answers back, tick that the graduate confirmed them, and submit. Questions are read as written and no answer is suggested.
+
+**Personal link and sign-in.** Every uploaded student gets a permanent link. It finds the account; a one-time code to a mobile or email on record opens it. A student without the link can sign in with a student ID, email or mobile. The reply never says whether a record exists. If their details have changed, staff check identity first. Settings, Single sign-on holds the choices. No codes are really sent yet.
+
+**Build surveys and Send surveys.** Building (`/flows/library`) is separate from sending (`/flows/surveys`). A saved survey has questions, a preview, versions and a list of its sends. A send picks a saved survey and keeps that version. Edits made inside a send affect that send only. The builder is one page of question cards with sections on the left and no coloured side stripes.
+
+**Reminder plans.** Each survey and flow asks "How hard should we push?": Light, Standard, High push or Custom. It shows the dates, the number of messages and the example cost. Always on: 48 hours between messages, consent checked before each one, and no reminders after someone finishes or opts out. The usual limit is set in Settings, Cohorts. Going over it is shown to the approver. A live send changes only after approval.
+
+### 4.0B Changes asked for in chat on 22 December 2026 (wins over older wording in §4)
+
+Source: chat with Euan, 22 Dec 2026. "Branded page" below means Student portal, and the sidebar item "Students" is now Profiles.
+
+| Area | Where | What it does |
+|---|---|---|
+| Send a survey | `/outreach/send-survey` | Choose who gets it, who is left out, the survey (with preview) and the reminder plan. Creates a draft only. |
+| Reminder settings | `/settings/reminders` | Plans, rules for opens, replies and silence, pauses, quiet times, limits, a plan per list, and a try-it-out panel. The 90-day lock, opt-outs, 48-hour gap and approval are always on. |
+| Graduate Outcomes | `/students/graduate-outcomes` | When the official survey contacts each group, whether it can reach them, what to fix, and what staff can say. Readiness is about contact details only, never answers. The export is not the HESA return file. |
+| Own reminder plan and rules | `/outreach/send-survey`, survey Reminders step, `/settings/reminders` | Day, time, channel and message for each reminder. Rules: if they do not open, open but do not answer, or start but do not finish within N days, then send a message, ask an adviser to call, or stop. The 48-hour gap, quiet times and opt-outs always apply. |
+| Rewards | `/outreach/rewards` | Set up rewards, offer one on a survey, add {reward} to a message, and record who has been given theirs. For the university's own check-in only. |
+| Cost range | top right of a survey or campaign | Lowest and highest cost for each person and in total, with a breakdown. |
+| Benchmarks | `/settings/benchmarks` | Published benchmarks by subject and measure, typed in or from a CSV, with source and year. |
+| Tasks and referrals | `/graduates/[id]` | Outstanding and completed tasks. Each has an input, an expected output and a recorded result. |
+| Survey setup | `/flows/surveys/[id]/builder` | Four steps: Who gets it, Questions, Reminders, Check and publish. |
+| Lists | `/students`, `/students/lists/new`, `/students/lists/[id]/edit` | Made from typed or picked conditions. Up to date or fixed. Used to send to or to leave out. |
+| List report | `/students/lists/[id]/report` | Everything sent to the list, with results. Percentages hidden under 10 people. |
+| My work | `/careers` | To do, call-back list, follow up, team workload. Whole team shows a row of faces: press one to see that person's work and call-backs. |
+| Advisers | `/careers/advisers`, `/careers/advisers/[id]` | Tasks, cases, calendar, history, hours and cover. Move or take over work. |
+| Student portal | `/hosted-page` | Edit with a live preview, Preview as a student, publish and go back to a version. |
+| Overview tab | `/graduates/[id]/overview` | All data held about one person, every survey they were sent, and a download. |
+| Individual students table | each row shows the TEF light, progression, use of skills and earnings as their own labelled columns, with time left drawn on one shared scale. Every heading sorts, filters (with counts), groups, moves and hides. Filters in headings also drive the charts, export, lists and drafts. Groups, a heat map of any two fields, saved views, full screen, and detail under a row. Ticked students can be drafted to, saved as a list or given to an adviser. Views and columns are saved in the browser in the prototype; the live system stores them per user and tenant. |
 
 ### 4.1 Global shell (every portal page)
 
@@ -517,7 +576,7 @@ Purpose: the analyst's summary first, then a route into individuals (the "indivi
 | Card | Mockup value / sub-label | Production definition (§5) |
 |---|---|---|
 | Survey completions | 1,334 · "all campaigns · 53.7%" | unique completed ÷ unique invited |
-| Progression | 71.4% · "highly skilled / further study" | Early RISE proxy (§5.1.1), labelled *proxy* |
+| Progression | 71.3% · "highly skilled / further study" | Early RISE proxy (§5.1.1), labelled *proxy* |
 | Skills use | 66.2% · "agree or strongly agree" | Likert 1–2 ÷ valid answers |
 | Median earnings | £29,500 · "paid work, demo" | Band-based **estimate** labelled as such, or a numeric field if collected [OPEN] |
 | Amber signals | 131 · "overall lens" | count of graduates with overall = amber (or the selected lens) |
@@ -611,7 +670,7 @@ This is the Head of Graduate Outcomes overview: where the university stands now.
 
 **Performance.** A control labelled Goals: **TEF**, **League table**, **Both**. Both is the default when `?lens=` is absent. The address stores `?lens=tef` or `?lens=uni`. The control changes only the support standing:
 
-- TEF: 127 red, 238 amber, 477 green of 842 answered. Need support is 365 / 842, **43.3%**.
+- TEF: 127 red, 238 amber, 477 green of 842 answered. Need support is 365 / 842, **43.3%**. This uses finished surveys only. Another 94 part-finished students already show red or amber, so 459 people are listed as needing support.
 - League table: 98 red, 271 amber, 473 green of the same 842. Need support is 369 / 842, **43.8%**.
 - Both: the two standings, kept apart.
 

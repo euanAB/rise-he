@@ -19,9 +19,9 @@ import { PageHeader } from "@/components/admin/page-header"
 import { COHORT, COURSES, GRADUATES, LISTS, fmt, sampleLine, type Graduate } from "@/lib/demo/data"
 
 const CAMPAIGNS = [
-  { id: "c25", label: "Class of 2025 · 15-month check-in · latest" },
-  { id: "c24", label: "Class of 2024 · follow-up" },
-  { id: "pgt", label: "PGT 2025 · pilot" },
+  { id: "c25", label: "2025/26 · early check-in · latest" },
+  { id: "c24", label: "2024/25 · follow-up" },
+  { id: "pgt", label: "PGT 2025/26 · pilot" },
 ] as const
 
 const filters = {

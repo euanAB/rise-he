@@ -26,7 +26,7 @@ const green = "var(--success)"
 
 export function CompletionsChart() {
   return (
-    <div className="h-56" role="img" aria-label="Line chart. Class of 2025 reaches 842 completions by day 30. The prior campaign reached 580.">
+    <div className="h-56" role="img" aria-label="Line chart. 2025/26 reaches 842 completions by day 30. The prior campaign reached 580.">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={DAILY} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <CartesianGrid stroke="var(--border)" vertical={false} />
@@ -34,8 +34,8 @@ export function CompletionsChart() {
           <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} width={36} />
           <Tooltip />
           <Legend wrapperStyle={{ fontSize: 12 }} />
-          <Line type="monotone" dataKey="current" name="Class of 2025" stroke={navy} strokeWidth={2} dot={false} />
-          <Line type="monotone" dataKey="prior" name="Class of 2024" stroke={teal} strokeWidth={2} strokeDasharray="5 4" dot={false} />
+          <Line type="monotone" dataKey="current" name="2025/26" stroke={navy} strokeWidth={2} dot={false} />
+          <Line type="monotone" dataKey="prior" name="2024/25" stroke={teal} strokeWidth={2} strokeDasharray="5 4" dot={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>

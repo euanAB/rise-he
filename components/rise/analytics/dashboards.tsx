@@ -48,11 +48,11 @@ export function DashboardsScreen({ campaign, state }: { campaign: string; state:
     <div>
       <PageHeader
         title="Dashboards"
-        subtitle={`Engagement and completion across Flow Surveys · as of ${AS_OF}`}
+        subtitle={`Engagement and completion across surveys · as of ${AS_OF}`}
         secondaryActions={
           <>
             <label className="flex items-center gap-2 text-sm">
-              <span className="sr-only">Flow Survey</span>
+              <span className="sr-only">Survey</span>
               <select
                 value={CAMPAIGNS.some((item) => item.id === campaign) ? campaign : "all"}
                 onChange={(event) => {
@@ -60,7 +60,7 @@ export function DashboardsScreen({ campaign, state }: { campaign: string; state:
                 }}
                 className="h-9 rounded-md border border-input bg-card px-3 text-sm"
               >
-                <option value="all">All Flow Surveys</option>
+                <option value="all">All surveys</option>
                 {CAMPAIGNS.map((item) => (
                   <option key={item.id} value={item.id}>{item.name}</option>
                 ))}

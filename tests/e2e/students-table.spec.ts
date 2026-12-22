@@ -1,0 +1,121 @@
+import { expect, test, type Page } from "@playwright/test"
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("risehe-tour", "seen"))
+})
+
+const open = async (page: Page) => {
+  await page.goto("/analytics/students")
+  await expect(page.getByText("Showing 50 of 459")).toBeVisible()
+}
+const table = (page: Page) => page.getByRole("region", { name: "Students", exact: true })
+
+test("students table: header filters drive the charts, counts and draft", async ({ page }) => {
+  await open(page)
+  await page.getByRole("button", { name: "Course: filter and more" }).click()
+  const menu = page.getByRole("dialog", { name: "Course" })
+  await menu.getByRole("button", { name: "Only LLB Law" }).click()
+  await expect(page.getByText("Showing 31 of 31")).toBeVisible()
+  await expect(page.getByLabel("Course", { exact: true }).first()).toHaveValue("LLB Law")
+  await menu.getByRole("checkbox", { name: /^BSc Nursing/ }).check()
+  await expect(page.getByText("Course: LLB Law or BSc Nursing")).toBeVisible()
+  await expect(page.getByRole("button", { name: "Draft message to 84" })).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(menu).toHaveCount(0)
+  await page.getByRole("button", { name: "Remove Course: LLB Law or BSc Nursing" }).click()
+  await expect(page.getByText("Showing 50 of 459")).toBeVisible()
+
+  await page.getByRole("button", { name: "Earnings: filter and more" }).click()
+  await page.getByRole("dialog", { name: "Earnings" }).getByRole("button", { name: "Only Red" }).click()
+  await expect(page.getByText("Showing 50 of 84")).toBeVisible()
+  await page.keyboard.press("Escape")
+  await page.getByRole("button", { name: "Clear all" }).click()
+  await expect(page.getByText("Showing 50 of 459")).toBeVisible()
+})
+
+test("students table: sort, group, detail and choose", async ({ page }) => {
+  await open(page)
+  const t = table(page)
+  await t.getByRole("button", { name: "Course", exact: true }).click()
+  await expect(t.getByRole("columnheader", { name: /^Course/ })).toHaveAttribute("aria-sort", "ascending")
+  await t.getByRole("button", { name: "Timing", exact: true }).click({ modifiers: ["Shift"] })
+  await expect(t.getByRole("columnheader", { name: /^Course/ })).toHaveAttribute("aria-sort", "ascending")
+  await expect(t.getByRole("columnheader", { name: /^Timing/ })).toHaveAttribute("aria-sort", "ascending")
+
+  await page.getByRole("button", { name: /^Group/ }).click()
+  await page.getByRole("dialog", { name: "Group" }).getByRole("button", { name: "Subject", exact: true }).click()
+  await expect(page.getByText("11 groups · 459 students")).toBeVisible()
+  await t.getByRole("button", { name: "Law", exact: true }).click()
+  await expect(t.locator("[data-grrow]")).toHaveCount(31)
+  await t.getByRole("checkbox", { name: "Choose everyone in Law" }).check()
+  await expect(page.getByText("31 students chosen")).toBeVisible()
+  await t.locator("[data-grrow] [data-grpick]").first().uncheck()
+  await expect(page.getByText("30 students chosen")).toBeVisible()
+
+  await t.locator("[data-grrow] td[data-c=timing]").first().click()
+  await expect(page.getByText("Why this light")).toBeVisible()
+  await expect(page).toHaveURL("/analytics/students")
+
+  await t.getByRole("region", { name: "Chosen students" }).getByRole("button", { name: "Save as list" }).click()
+  await page.getByRole("button", { name: "Save list" }).click()
+  await expect(page.getByText("List saved with 30 students. Find it in Lists.")).toBeVisible()
+  await t.getByLabel("Give to adviser").selectOption("Sinead Byrne")
+  await expect(page.getByText(/given to Sinead Byrne. No student was messaged/)).toBeVisible()
+  await t.getByRole("button", { name: "Open profile" }).click()
+  await expect(page).toHaveURL(/\/graduates\//)
+})
+
+test("students table: heat map opens the students behind a number", async ({ page }) => {
+  await open(page)
+  await page.getByRole("button", { name: "Heat map" }).click()
+  await page.getByRole("button", { name: "Business, Overdue: 20" }).click()
+  await expect(page.getByText("Showing 20 of 20")).toBeVisible()
+  await page.getByRole("button", { name: "Clear all" }).click()
+  await page.getByRole("button", { name: "Heat map" }).click()
+  await page.getByLabel("Show", { exact: true }).selectOption("share")
+  await expect(table(page).getByRole("row", { name: /^Law/ })).toContainText("22.2%")
+  // Small groups of protected characteristics are never shown.
+  await page.getByLabel("Show", { exact: true }).selectOption("n")
+  await page.getByLabel("Columns", { exact: true }).selectOption("ethnicity")
+  const small = await table(page).locator("tbody td:not(.gpv__t)").allTextContents()
+  expect(small.filter((x) => /^[1-9]$/.test(x))).toEqual([])
+})
+
+test("students table: columns and saved views are kept", async ({ page }) => {
+  await open(page)
+  const t = table(page)
+  await page.getByRole("button", { name: "Columns" }).click()
+  await page.getByRole("dialog", { name: "Columns" }).getByRole("checkbox", { name: "Subject" }).check()
+  await page.getByRole("dialog", { name: "Columns" }).getByRole("checkbox", { name: "Earnings" }).uncheck()
+  await page.keyboard.press("Escape")
+  await expect(t.getByRole("columnheader", { name: /^Subject/ })).toBeVisible()
+  await t.getByRole("button", { name: /^Red 180/ }).click()
+  await page.getByRole("button", { name: /^View/ }).click()
+  await page.getByPlaceholder("Name this view").fill("My reds")
+  await page.getByRole("dialog", { name: "Views" }).getByRole("button", { name: "Save" }).click()
+  await page.reload()
+  await expect(t.getByRole("columnheader", { name: /^Subject/ })).toBeVisible()
+  await expect(t.getByRole("columnheader", { name: /^Earnings/ })).toHaveCount(0)
+  await page.getByRole("button", { name: /^View/ }).click()
+  await page.getByRole("button", { name: "My reds", exact: true }).click()
+  await expect(page.getByText("Showing 50 of 180")).toBeVisible()
+  await page.setViewportSize({ width: 1600, height: 900 })
+  await page.getByRole("button", { name: "Full screen" }).click()
+  const gap = await page.evaluate(() => {
+    const last = [...document.querySelectorAll(".gtab thead th")].at(-1)!.getBoundingClientRect()
+    return document.querySelector(".gwrap")!.getBoundingClientRect().right - last.right
+  })
+  expect(gap).toBeLessThan(20)
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("button", { name: "Full screen" })).toBeVisible()
+})
+
+test("students table fits a phone without moving the page sideways", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open(page)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.getByRole("button", { name: "Course: filter and more" }).click()
+  const box = await page.getByRole("dialog", { name: "Course" }).boundingBox()
+  expect(box!.x).toBeGreaterThanOrEqual(0)
+  expect(box!.x + box!.width).toBeLessThanOrEqual(390)
+})

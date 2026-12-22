@@ -1,0 +1,692 @@
+03:29 He's Cheryl, he's Cheryl, he's a good guy.
+03:32 At least he's not like, you know
+03:35 like rustle.
+03:40 I'd just do it, no, I, I'd prefer it to be rustle than r,
+03:43 I'd.
+03:44 Hmm, I'd.
+03:49 I'm gonna share my screen, yeah.
+03:51 I've got mine shared,
+03:52 or you wanna share yours, I'd too.
+03:54 I wanna share mine, I think it'd be better,
+03:55 because then I can suggest things and.
+03:58 Cool.
+03:59 Okay, so shall I just suggest changes?
+04:09 Or should we do the whole thing
+04:14 and then suggest changes?
+04:16 Good, let's start with couriers.
+04:18 No, sorry
+04:19 press Brenda Pidge.
+04:37 Okay, and does it work with it?
+04:45 Yeah, should do, yeah.
+05:20 So
+05:26 So, I just, when it shows a question,
+05:28 it gives a delay there.
+05:29 So you have to properly re-propatition before you can answer.
+05:31 But it shows up with the answer,
+05:33 it's a bit away, though.
+05:51 Okay.mer a.
+06:07 Okay.
+06:08 So this structure that you've done the structure that you. I was saying,
+06:12 so you you've done the structure of
+06:16 this is the structure of the flow you've built, right?
+06:18 This is how the survey will present to the user.,
+06:23 so the interface is a lot nicer than what's up.
+06:26 So this is a this is a host of page.
+06:30 is that.
+06:40 the. Yeah, so what's happening is that what's for convenience,
+06:42 but this is nicer.
+06:45 Yeah, but ultimately, we need to think of okay,
+06:49 look at the engagement of my being future.
+06:53 How do we get them on the whole page?
+06:55 I know we give them a message through what's up,
+06:57 but that's expensive, isn't it?
+07:00 It is, but then what's more expensive, not getting the data that the
+07:03 business needs or spending on what's up to get a few people to click a
+07:15 a link. Yeah, I'll say that there.
+07:17 there's a funnel that I
+07:18 I'll show you how you could configure that would automatically push
+07:23 them into a callback request.
+07:25 Yeah.
+07:43 So ideally, once you have the careers platform,
+08:36 in terms of the.
+08:43 What was I going to say?
+08:45 Oh you know the colors.
+08:48 The university to them.
+08:50 So if you go back to that other portal, go back to the other tab.
+08:53 Now you've got a heading color.
+08:58 And then button color.
+09:00 Is it?
+09:02 Yeah, on the brand.
+09:05 Okay if that works on our 900% sure.
+09:09 We were heading.
+09:13 Oh, I didn't color button color.
+09:16 Okay, I will be honest.
+09:19 I feel like this is to corporate and.
+09:23 Is not our brand.
+09:26 For the university.
+09:29 No, I'm talking about.
+09:31 Oh yeah.
+09:32 No, so this will be the university.
+09:34 So the university will be able to choose the color right.
+09:37 Yes, I think the new be a purple color. the..
+09:52 Yeah, it changes it.
+09:54 So they just change the color.
+09:56 Yeah, so that would be more of the universities color.
+10:00 But in color.
+10:02 What's the button color.
+10:04 I can, I look at the my task.
+10:06 I think it would change that color.
+10:08 Sunshine.
+10:10 No, maybe the buttons for our.
+10:15 Okay, let's do it right and see.
+10:19 Yeah.
+10:28 So there's no button like.
+10:31 Yeah, it'll be somewhere, but yeah, it's
+10:35 just a preview like a preview visual in it.
+10:37 So if you go back to the student preview.
+10:42 Okay.
+10:44 Sorry, no, but to the student hub.
+10:47 The second tab that you've got open.
+10:52 Sorry, the second tab at the top of the page.
+10:57 Where your.
+10:59 Tab is off it's off, yes it
+11:03 Yeah, that's it
+11:04 Then if you press home
+11:07 , press home on the mobile.
+11:12 layout.
+11:13 Yeah, so that how the home looks so straight away
+11:15 to get the web is a media attention.
+11:17 you can have a score down there.
+11:21 Just scroll your two fingers.
+11:26 Yeah, there you go.
+11:30 And then messages you've been to already.
+11:34 Click again.
+11:37 They scroll up, it's native to WhatsApp,
+11:40 so it's familiar to the users, familiar interface.
+11:45 And then my tasks, there you go.
+11:51 So you've got anything that we push through
+11:53 to the students device.
+11:55 Okay, nice. I like this.
+11:58 Then you, yeah,
+12:00 that's the one you want.
+12:01 Mm-hmm.
+12:04 So jobs, I don't think we should have that immediately.
+12:10 It's ultimately everyone on this and those jobs,
+12:13 but like how do I don't think that really helps
+12:16 because the people going to indeed and they have jobs.
+12:18 Yeah, yeah, yeah.
+12:20 It's not worth the integration.
+12:22 No, and it's not.
+12:24 It's not useful for graduates, frankly speaking,
+12:27 they can find a job on Google.
+12:29 The public of merchants find a job on Google
+12:31 than they have on this.
+12:32 Yeah, like I feel like having jobs
+12:35 and they would be very performative.
+12:37 Mm-
+12:39 I don't know why people do that.
+12:42 And they have like 50 jobs on there.
+12:44 Indeed has 50,000.
+12:47 Yeah, one central database, is it better to?
+12:49 Yeah.
+12:51 Yeah.
+12:53 And then you've got the last my account,
+12:59 then if you press add personally now,
+13:01 you're going to pop up.
+13:06 I didn't know personally now
+13:11 Okay, let's just accept.
+13:13 Just, okay.
+13:15 But I wouldn't put class of 2025.
+13:21 Would you not...
+13:23 Well,
+13:25 Well...
+13:30 And you can say that.
+13:32 96 on it?
+13:32 When people graduate, I can't like, it's a bit of a big thing.
+13:34 Yeah.
+13:36 I'm saying,
+13:38 no, it's graduation,
+13:40 do they say class of 2025
+13:42 or do they say
+13:44 25, 26 graduation?
+13:46 five, 26th
+13:47 graduation.
+13:51 Both really just kind of university.
+13:54 Yeah, could I make sure because
+13:58 from a data perspective and from a
+14:02 internal perspective among staff, we don't use the language of 2025.
+14:09 We use the language of the academic year, not the calendar year.
+14:42 Yeah, something like that. Either that or class of 24, 25 or 24, 25. I don't know. Either
+14:59 that or you can either put a month and year or you put the academic year.
+15:03 Okay.
+15:04 But if we want to appeal to the student, we could do 20, 25 but that's not language.
+15:12 What is that language that you see and secondary schools. Is not that
+15:15 I really see in the higher education is in. Okay. And they're regards to.
+15:21 Is it. How many percentage of students have done, like multiple courses with you a the new
+15:28 late. So the of what undergrad it a new masters of the master's.
+15:31 All I just call.
+15:42 Ultimately it'd be the last course that would be appeared here.
+15:48 Right, okay.
+15:50 Yeah, because ultimately the last, that matters.
+15:55 That's the one that's going to be the graduate outcome survey will be regarding.
+16:01 That's the one that will be the 15 month clock starts from, but ultimately actually
+16:09 I think if the first course, if they haven't received the graduate outcome survey
+16:14 about the first course, that first course should be
+16:32 the graduate course. But like, even once you complete the masters, if it's like they
+16:43 completed masters and in one month I would still put the undergraduate course there.
+16:48 So how about then we display the course and then the current status of course
+16:54 because we want people to be engaged in with this careers hope for the university
+16:59 journey. So like we can have expected graduation day and we can
+17:04 have like completed or graduated day and we can have like, yeah.
+17:09 Yeah, but for some reason, so IBM in the future has got quite a decent engagement from
+17:15 students, right, but not graduates. So I feel like students, it'll be very easy to engage them.
+17:23 It's because graduates can, can't get onto the platform easily.
+17:27 Yeah, because graduates need to use a personal, email.
+17:30 Yeah, but if graduates don't go on to the student, onto the platform and add in a personal email,
+17:35 whether do you want to use it, they have to go for the friction of requesting email,
+17:39 and the careers team to create an account.
+17:42 So what we need to do is, is make it easier easier.ed-.
+17:45 So the idea would be, they go to it, they type in information.
+17:49 We've already got the information anyway', and because universities a and,-
+17:53 .- in.
+18:25 When they're student, they put both the student email and the personal email and then once they
+18:34 stop being a student, the personal email is automatically searched.
+18:38 What do you mean?
+18:41 It would also, yeah it would, but then the student might remember that.
+18:45 But then if they go to press or create an account, I forgot details.
+18:49 If they enter details that are already known to the system, then it will
+18:54 will say, oh you've already got an account.
+18:56 But when they're Dutton, we have the personal email as well, so they put the personal
+19:02 in.
+19:03 And I don't. You should provide that to us rather than the university.
+19:08 They should provide that.
+19:11 . Yeah,. That's okay. When they say, we ask them student email and the personal email,
+19:16 for the first time. Yeah, yeah.
+19:19 But if they already graduated, which a lot of.
+19:23 You just be personal email.
+19:27 What would you do?
+19:28 An invite link and the?
+19:30 , Is unique when the press that
+19:33 link, open, and open a plane web page and that plane web page would say, Oh, thanks for
+19:39 clicking invite link please confirm your contact number.
+19:44 We already know the four contact number.
+19:46 They're just going to validate it to me.
+19:47 Sit down and start spoofing these links and they find a way to,
+19:51 you know, get a hold, get hold of all these links.
+19:54 They then,  use a press,, they're individual link.
+19:56 That's links of their profile, prematurely.
+19:59 They enter in their mobile all by and then they go through
+20:03 and create a create their account with the first in email address
+20:05 and they'll automatically sign them in.
+20:08 Okay, so validating mobile number right?
+20:11 Yeah, yeah.
+20:13 So validate the mobile and then create them an account.
+20:15 And if it can't validate mobile number
+20:19 and it can't validate it through anywhere else,
+20:21 the last result will be to send a photo ID of their student ID
+20:28 and another piece of it.
+20:30 If there's no other way to identify them
+21:01 and then confirm their postcode, whatever the investor wants to provide.
+21:11 Okay, yeah, postcode is fine.
+21:13 Because I was, but even then someone technically know
+21:18 student ID, mobile number and postcode of
+21:21 Yeah, someone else.
+21:25 If someone is like this person, so careers, then let them in.
+21:30 Yeah, but from the university's perspective,
+21:34 they're going to be thinking about worse case.
+21:36 They're not going to be like, oh, it doesn't matter.
+21:42 They're going to be thinking about, okay, like two factor authentication,
+21:49 scenario.
+21:51 The two factor authentication would be in there later on,
+21:56 not like right away.
+21:58 The university uses the Microsoft SSO.
+22:04 So you've got SSO, which is your
+22:20 But let me just double- the text message to.
+22:51 Yeah, yeah, because someone might find a date of birth, right? But students would, I don't know, students would forget which post
+23:23 stuff. Yeah, so if you've.
+23:29 got to rise and then if you've got to campaigns, right, okay, press continue set
+23:36 set up for recruitment. Oh, no, create a new one. Let's create a campaign.
+23:41 Okay.
+23:42 Come.
+24:03 So put 2526 students.
+24:12 Yeah.
+24:20 That's really change.
+24:24 No, all of them. So, okay, so this is good. So you've got like,
+24:34 You can really get down to the nitty gritty.
+24:37 If you wanted to set up a follow up campaign from a previous one, this is where this is help. Right. Yes.
+24:43 But as I want to set this up as a first campaign to all students to find out all this information.
+24:52 Right. Yeah.
+24:55 So ultimately, there should be a difference between the interface for setting up a brand new campaign.
+25:04 And following up on existing.
+25:09 I can't like basically follow up campaign for an existing survey population.
+25:18 Yeah. So this audience P one page will be a little bit different. It will be initially typing your audience that you
+25:26 you want, then they describe the audience.
+25:29 Then it would.
+25:30 Yeah. So the list here.
+25:34 If it's a lister, you've been surveyed. They don't show this stuff.
+25:39 If it's a list that's not been surveyed, then I won't show this stuff.
+25:43 I won't show red and green. Yeah.
+25:50 You can get what's up.
+25:55 So I think you should put in here.
+25:57 They.
+25:58 More information about this.
+26:01 About what the pros and cons are.
+26:08 So what does it mean?
+26:12 Means I've ever
+26:39 Yeah, yeah. This is confusing.
+26:43 Do tick box can contact them by WhatsApp, email SMS.
+26:49 Hosted page.
+26:51 So yeah, so for this one you want to press any channel.
+26:54 Yeah, but I'm just saying I've changed this to a whole tick box.
+26:59 Yeah, I know hosted page would be grayed out tick box because that's mandatory.
+27:04 I'd be already ticked and grayed out is that that'd be mandatory.
+27:09 Yeah.
+27:10 And then it takes out a three.
+27:13 Yeah.
+27:14 Now you've got a list of people that you don't want to send it to.
+27:17 So you can upload a list of people of let's say band
+27:35 for an existing.
+27:37 So it could also be it's don't leave out and then have a subject sick here.
+27:44 Same options. Yeah.
+27:46 And then.
+27:49 Excluding.
+27:51 Yeah, something about if you've got.
+27:55 I would say.
+27:57 Don't do only the support like do like red and green tick tick tick.
+28:04 Because there are not necessarily that but multiple choice.
+28:09 Here and then that way you don't need to mention it here because anyone that's ticked here wouldn't be served with anyway.
+28:16 Yeah, it's a bit different because there's so many subjects will be easier to exclude a subject.
+28:22 Yeah, that's right.
+28:24 Amber green.
+28:26 There's no need to exclude the when you can just include the ones you want.
+28:29 Yeah.
+28:31 Yeah.
+28:34 So is is TGC you and getting all this.
+28:39 The commercial. Yeah, he is. Yeah.
+28:41 Okay.
+28:43 So I do need to it right.
+28:46 This in notes.
+28:48 No, no, you're fine.
+28:49 Okay.
+28:50 So can I suggest some other amendments I want to pick up as well?
+28:54 Of course.
+28:56 Okay.
+28:57 So here.
+28:59 You got four options here.
+29:03 And.
+29:05 So I check in campaign. a might change that wording a little bit later, but let's just keep it like that.
+29:11 For now.
+29:15 So find who needs support.
+29:18 So that kind of takes everything to the analytics stuff, but I would say haven't have one here that says.
+29:25 , view the results.
+29:26 Okay.
+29:30 View the results of our existing campaign of a completed campaign.
+29:35 View the results of a completed campaign.
+29:37 And.
+29:39 So plan a second campaign view the results of a completed campaign.
+29:44 And.
+29:47 Was it called you can.
+29:54 Kind of the people who need support will kind of be in that,
+29:58 But you can maybe put something as a third one that says.
+30:02 Yeah, maybe find out.
+30:09 Who needs support.
+30:11 Or.
+30:14 Students who need support.
+30:18 Here.
+30:21 And then.
+30:23 Okay.
+30:36 Okay.
+30:41 So you can say.
+30:44 You can say maybe.
+30:46 I'm trying to check in campaign.
+30:49 Or.
+30:52 Outreach message.
+30:54 If you really want to explain that there.
+30:57 Like.
+30:59 Yeah, something like that, right?
+31:02 And then you can say.
+31:04 Was it called.
+31:06 Explain a metric.
+31:08 You could say.
+31:10 Explain more.
+31:15 explain the.
+31:18 Explain more.
+31:20 They explain the results.
+31:22 I don't know.
+31:24 I feel like the results here are.
+31:26 I'm.
+31:28 I'm struggling to understand something.
+31:30 I'm struggling to understand.
+31:32 I.
+31:34 I'm struggling to understand.
+31:39 I mean, it's made for the start of the I think.
+31:41 Yeah.
+31:43 Okay.
+31:45 But these are.
+31:47 I think.
+31:49 These are.
+31:51 I think these are.
+31:53 Things that rather than starting a chat, I'd want them to go directly.
+31:57 To the page.
+31:59 Yeah, okay.
+32:01 Because I think starting a chat would just be a bit clunky to be honest.
+32:05 And.
+32:07 I can campaign rather than have the I chat find out what they're looking for the page.
+32:12 They the interact with the page and not what's how the mother looking for. Yeah.
+32:16 Yeah.
+32:18 Yeah.
+32:20 So plan checking campaign or outreach message.
+32:24 Click on that.
+32:26 I would say.
+32:28 Two buttons.
+32:30 Checking campaign outreach message or something like that.
+32:37 Press the ins and waiters the.
+32:39 Yes.
+32:41 I don't want this.
+32:43 Right.
+32:45 To me, this just.
+32:47 There's a lot of words and.
+32:49 Nothing's done.
+32:53 Yeah.
+32:55 That would.
+32:56 Take me to creating a campaign directly to have to big buttons.
+32:59 Plan checking campaign send.
+33:01 Send.
+33:03 So.
+33:05 Simple outreach message.
+33:07 And.
+33:12 Then.
+33:26 I think.
+33:28 I think.
+33:30 The.
+33:32 The.
+33:34 The only one AI will need to be needed is I'm struggling to understand.
+33:38 Something.
+33:40 Then of course you've got that textbook at the top where you can start typing anyway.
+33:44 Yeah.
+33:46 Yeah, exactly.
+33:48 So.
+33:50 , there's no reason. these three.
+33:52 That is to be to do AI.
+33:54 you've got that there.
+33:56 .
+34:04 Okay, this is really good and I like this.
+34:06 I wouldn't.
+34:08 So these six are to broken down.
+34:12 People don't want to look at 6% is.
+34:16 This is.
+34:18 Is there like what I do with this information.
+34:22 Well, first of all, okay, so I know that it's so this is.
+34:27 Dashboards, but I would have.
+34:29 Overall.
+34:31 Number one, overall.
+34:33 Number two.
+34:35 Engagement.
+34:37 Subject performance.
+34:41 Number four.
+34:43 Was it called.
+34:45 Individual student.
+34:47 Performance.
+34:49 Yeah.
+34:54 so that's pretty much it.
+34:56 So overall would be basically this page.
+35:01 But overall have everything so have.
+35:03 But.
+35:05 It would have a bit of everything right a summary of everything.
+35:11 So.
+35:13 I'm.
+35:15 I'm.
+35:17 It would have a bit of everything right a summary of everything.
+35:21 That's for people who are higher up who wants everything at a
+35:23 glance.
+35:25 Then you have.
+35:27 We go to the other ones.
+35:29 Yeah
+35:45 Yeah.
+35:47 And performance.
+35:49 Yeah.
+35:51 And performance is how they did in the survey.
+36:21 I'm.
+36:23 University of
+36:31 I can get them to I can get them to have a look at this.
+36:41 And see what they think.
+36:45 But ultimately that's what that's what I would be going into my head.
+36:49 I'm.
+36:51 I'm.
+36:53 I'm.
+36:55 I'm.
+37:19 I would put response rates.
+37:24 I would say anyone who started part, but the response
+37:27 rate.
+37:30 Then
+37:49 partially completed.
+37:54 I was a separate thing.
+37:56 Yeah, but click not started red.
+38:00 I wouldn't have written really half that there.
+38:06 Maybe read.
+38:08 So I guess you put them here because you can then
+38:10 see where the pain points are.
+38:15 But I think that needs to be cut down.
+38:18 It's too many.
+38:20 But anyway, so then then I mentioned so I said
+38:24 overview engagement, then subject level, subject performance
+38:28 right against the benchmark for that subject.
+38:31 Preferably a cat to the.
+38:35 So that the sector wide subjects rather than the
+38:39 individual internal subjects.
+38:42 So.
+38:44 Looking at performance against benchmark for pain points
+38:49 test and league tables.
+38:52 Obviously it's not going to be quite comparable, but
+38:55 it gives them an idea.
+38:56 It's not going to be comparable because it's not quite
+38:59 the 50 month mark.
+39:01 So they're going to have poor outcomes generally, but
+39:04 it gives them an idea.
+39:07 And.
+39:09 Anyone who's like significantly below benchmark and
+39:13 they kind of can flag that then right.
+39:16 Yeah.
+39:17 And then you have individual level, which is the
+39:20 individual students who make up that percent that
+39:23 percent performance and all the negatives there.
+39:28 The red amber green, all that stuff.
+39:31 Yeah.
+39:33 So I think that that would be quite a good coverage.
+39:38 Yeah.
+39:40 So those would be the four tabs.
+39:43 . Yeah.
+39:44 Then you've got these students.
+39:45 Let's go that.
+39:46 This is going to change this.
+39:48 So traffic lights that the.
+39:50 That was all go on.
+39:53 This is changing.
+39:54 Don't worry about this.
+39:55 This is.
+39:56 That's right.
+39:57 Yeah.
+39:58 So I think I.
+40:01 I did a.
+40:04 So you can use that for a lot of the changes.
+40:08 Yeah.
+40:09 You've got that in video.
+40:10 Shall we send it?
+40:12 Yeah.
+40:13 So we send us this chat in this Google me.
+40:16 Okay.
+40:17 That's
+40:18 I'll.
+40:22 Maybe just send it on teams.
+40:24 I know.
+40:27 Okay.
+40:30 Okay.
+40:39 So.
+40:46 So basically I'm sending this to you.
+40:54 Sorry on Google me right.
+40:57 Yeah.
+40:58 I've got the link if you if you want.
+41:00 Yeah but I also sent some context in that same message, so I want you to consider that as
+41:09 well if that was something I realized after I made that video.
+41:13 Any changes I suggested over there, if you can make that and then I can review it.
+41:24 And also, I would put the percent red, amber, green, not answered, sorry, red, amber, green,
+41:37 I put that percent quite big as well because the percent is quite important and yeah and
+41:50 I would even for subject level and for performance. I wouldn't use red,
+42:11 amber, green, I would actually use TeF language. So the TeF language, meaning unsatisfactory- or requires improvement, bronze, silver, gold. Because red, amber, green can mean
+42:27 different things to different institutions. In terms of depending on whether they're
+42:34 aiming for silver, are they aiming for gold,
+42:36 they're the aiming for bronze so how these guys talk yeah huh is that how uh hessa talks well um
+42:47 the teff by the o gì so there's not hisa and the um teff has gì has nothing applauding
+42:54 hisa hisa or just what all affairs. um set the te the teff right or fast ours uh
+43:02 OFS are a different regulator fromy,</i><. But he's a not a regulator in the first place but
+43:07 OFS are a regulator. They set the requirements for TEF. They set basically the
+43:14 standards and they rate providers either requires improvement, bronze, silver or gold.
+43:27 Yeah, so I feel like for a student level you can't do that but for subjects and for
+43:40 overall I would definitely use that and actually
+43:44 we would encourage them to provide information such as ethnicity, such as IMD,
+44:14 Um, and ultimately, you then create a report on demographics.
+44:24 Yeah, and that then graphics will also they're also rated by OFS and they'll also have, um, that same requires improvement, blah, blah
+44:32 blah, blah, blah, blah that could potentially, subjects could potentially be part of the demographics.
+44:38 And they could be like a filter on the side, saying, do you want a subject split, do you
+44:44 want a age split, do in a gender split, ethnicity split, et cetera, et cetera, so we can do it
+44:52 that way, or we can have subject and demographic separately, but either way is finetalking
+45:01 for now we can even just do it all in, so we can have subject slash demographic as
+45:08 Yeah, yeah, but we we shouldn't have this traffic light tab separately that that should be in analytics.
+45:20 Yeah, and it should be, yeah, actually, I should make it clear that these are the.
+45:41 So campaigns, yeah, so then you could do, we should have like a follow-up, for each one you
+45:56 can have a follow-up எm, for each one you can have like a follow-up campaign. You could say
+46:01 a follow-up question, something like that, whatever. You know, just like how it leads them
+46:11 !」
+47:11 Then go to continue set up for any one of them.
+47:25 Now, if you press add, mixed business, you can add how to get the notification or how, how to
+47:55 What is this for reminders, what is this for? No, so come so there's two parts, there's
+48:03 flow and campaign.
+48:25 called flow flow service is the daddy this is
+48:55 Yeah, and do they get notified of that on their
+49:25 only for the, you know, serious things.
+49:30 Yeah, okay, it might
+49:33 be a new feature, it might be it might be a new feature
+49:43 It might be a new feature, it's kinda meant to be a graduate app, yet no graduate students use it as all students
+49:53 The option is that if the careers team are like
+49:58 right guys, you've got our projects now, here's
+50:11 !!"
+50:13 Okay.
+51:13 in depth. But also my BNU, they'll have very low, probably lower engagement because they
+51:21 It was actually a problem that was raised recently and what they did is to strip back the messages because there is a student, because there are quite a lot of students who complain about it, because they send a message about the WiFi, about random stuff that didn't really
+51:51 They're on it anyway
+51:55 Yeah, so�도 and you've got performance settings at the top there, okay
+52:01 Okay.
+52:02 ?
+52:03 Yeah,
+52:08 So once it's sent you get some.
+52:13 Some of the one.
+52:15 Okay.
+52:17 The settings I think is.
+52:23 then if you go to the floor, the
+52:36 service. Okay. Create flow or server. You tell me. This is the, you
+52:53 This is what they pay for, this is the part they do.
+52:56 Yeah.
+52:58 Again, this So this is the default flow that we built,
+53:21 right?
+53:22 This will change nào a little bit. Yeah, I think we should have the actual floor here. So if you press map logic map
+53:32 Where is it under so guide
+53:39 There you go. Okay. Yeah, I think that should be the default
+53:44 It's for it was a bit much it was a bit like right where I start I think is this is where do I starttalk actually not really
+53:52 Yeah. I will make it simpler.
+53:57 So I think for this one, if you wanted to show the questions, then what you should do then, is...
+54:22 and then they click that one and then they say questions for that path.
+54:26 So it's there at the side under sections.
+54:30 Okay.
+54:32 Literally, literally in the
+54:34 in the order that you said as well.
+54:36 Yeah, okay.
+54:38 That makes sense.
+54:40 Okay.
+54:42 And then yeah, I would probably
+54:46 I'll make it full screen, I'll make it a lot more, okay, visual.
+54:52 Yeah. I think. Play about with it. I think just to make that a bit more like
+54:59 buttons rather than sections. Yeah. Okay. Yeah. But yeah, you're right
+55:00 logic map is a bit too much. It's heavy in it. Yeah. Okay. So let's
+55:16 um, to set, but this is for non-technical people. Yeah. Yeah.
+55:24 So this is, this is, let's say I'm happy with this. Okay.
+55:33 Name an audience. Okay, then that will change.
+55:41 So should I suggest, just changes to the options here?
+55:46 right now or, uh, uh, I'll say drop them on a message.
+55:50 Huh? I drop it a message of them. You're putting it in your
+55:56 own time. Yeah. Yeah. Okay đâu okay, so I guess, um, yeah,
+56:07 cause I'm trying to think of, um, how I remember what, so I
+56:12 So, what I would advise is, after this call or whenever you want to, yeah, go through
+56:26 page by page, and then just make notes, jot them, down, tell me the page URL, and
+56:29 then write me the notes as well.
+56:32 If you want the voice to know, it's fine as well.
+56:35 Okay, so this is
+57:02 between flows and campaigns. See, when you explain the logic to the
+57:11 the organisation, it will make sense and when you get your head around what's
+57:17 for what, what I do want to do is migrate flows and flow surveys into one. And
+57:22 it will literally be like, listen, campaign is for one-off sense. Flows
+57:28 is for your complex structure uh data analysis or this kind of so then
+57:35 reword campaigns because campaign sounds like is a complex
+57:40 thing you campaign sounds like is a whole like you know when you say
+57:45 campaign it means it's a big time but it can be because but this is exactly
+57:50 how clevio do it so cleavio say campaigns and what i can do
+57:54 is I say right here's one campaign I've got let's say my Christmas campaign. I've got
+58:00 a text message on one day I've got an email on Tuesday I've got what's up on Thursday
+58:24 Yeah, but I would still reward it because�지 feels like, um, people will be.
+58:33 .
+58:34 Yeah.
+58:35 Yeah, okay. Even if I, if I build the surveys in a separate tab and then they can
+58:40 pluck the surveys into a flow or a campaign.
+58:43 So ultimately, what I would have is I would have one tab for for everything and let's say do you want a one off message one of message or a whole flow
+58:57 or whole like a survey. Do you want to survey or one of message. That's it. I'll try make it simple. Yeah, but, but like I would suggest to do like that. So have one
+59:10 have for outreach., then when they on that tab, you have, um, they get the
+59:22 option on the big screen. You do you want to do, um, it's doing send a survey or a
+59:30 one off message or với piece of like convey a piece of information or whatever.
+59:34 one message. Those are the two options. And I think that'll make people
+59:38 That'll make people, that would immediately show the, the difference, and it means that
+59:45 they know exactly where they need to go to.
+59:47 Right now you're giving them two places to go
+59:49 to and they don't know which one is the right one, so they take gamble.
+59:55 So if they have one place and then it shows here the two options that'll be
+60:00 แล.
+60:05 SoATHAN
+60:30 I think what you do, before I suggest changes, I think it be free to implement the changes that the AI has picked up, picked up, so I'm making changes to is a amended product.
+60:50 And then then once you do that, then I can really suggest changes to all thì the nitty gritties of these bits.
+61:01 How do you feel about yourself. I love it. I think it's really really good.
+61:20 What mobile version for the student. Yeah, I will work on the signup version.
+61:32 ,
+62:32 It's moving towards that yeah, because it's free��
+62:48 It's included.
+62:52 I wonder then if it would be worth in the long like a long
+62:58 plan to be offer a live integration with the eye.
+63:08 I have to do a live development, but that's, that's. đang
+63:11 Yeah, maybe,talk Maybe
+63:13 but that would be complicated., I think.
+63:19 Even pulling this because of the information will live on power.
+63:21 B. I means that means that we could offer them a live.
+63:28 what you call it, like upload and that have, for example,
+63:33 it connects to my customer database and it automatically collects the data.
+63:40 Yeah.
+63:45 Okay. So I. I'm going to send you a few messages on here.
+63:49 Yeah. Oh, it doesn't let you send pictures on here.
+63:52 It doesn't. No. No, it doesn't. Okay. So, go back to the chat. Go to 11th of November
+64:22 10th you've got? 12, no, 1 am.
+64:32 You sent an image with indicators.
+64:36 Yes and the second image, that's what that's what will be in the overview tab, but not as a table that should be like more
+64:50 be like, bubbles or whatever, just like, showing progression, earnings, use of skills, performance
+65:01 independently as like, what is it called, bubbles, that show the performance, but thench
+65:08 on top of that, you have in that same view, it'd be, you know, know, engagement stuff,
+65:15 response rate, you know, maybe subjects significantly above
+65:24 benchmark, and so a few things so that people can get a
+65:31 snippet of what's going on.
+65:36 Or actually no, leave subjects out of it, but put engagement, put the
+65:40 the performance of each metric.
+65:44 And then that'll be pretty much it on the overview, yeah.
+65:54 And yeah, I think once you implement these changes
+65:58 and the one that crop, whatever TGC you in makes,
+66:03 then what I'll do, I'll go through this
+66:08 more updated product
+66:10 it more. Cool. All right, let me work on that, yeah. I appreciate that. No worries, we'll
+66:17 catch up tomorrow, okay? Yeah, I'm working on a submission for Birkbeck, so I, maybe um,
+66:27 what is it called, if, if, if tomorrow you're busy, we can catch up, Wednesday, no problem.
+66:32 Let's, um, let me stay on it with the work. It should be, I'm gonna be working on it tomorrow,
+66:40 I don't want to do anything else for

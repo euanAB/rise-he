@@ -69,8 +69,8 @@ export const COMPLETION_SPLIT = [
 ]
 
 export const KPIS = [
-  { label: "Progression", value: 71.4, delta: 3.1, n: 842, note: "Highly skilled work or further study" },
-  { label: "Skills use", value: 64.2, delta: -1.8, n: 811, note: "Strongly agree or agree" },
+  { label: "Progression", value: 71.3, delta: 3.0, n: 726, note: "Highly skilled work or further study" },
+  { label: "Skills use", value: 64.4, delta: -1.6, n: 842, note: "Strongly agree or agree" },
   { label: "Future-plan fit", value: 68.9, delta: 0.6, n: 820, note: "Strongly agree or agree" },
   { label: "Response rate", value: 46.8, delta: 5.2, n: 1800, note: "Fully completed of invited" },
 ]
@@ -121,26 +121,26 @@ export const SUBJECTS = [
 export const YOY = [
   { year: "2023", progression: 66.2, skills: 61.0, fit: 65.1 },
   { year: "2024", progression: 68.3, skills: 66.0, fit: 68.3 },
-  { year: "2025", progression: 71.4, skills: 64.2, fit: 68.9 },
+  { year: "2025", progression: 71.3, skills: 64.4, fit: 68.9 },
 ]
 
 export const OFS_BENCHMARK = 68
 
 export const OBJECTIVES = [
-  { id: "o1", name: "Graduates in highly skilled work or further study", now: "71.4%", target: "≥ 70%", rag: "green" as Rag, owner: "PVC Education", feeds: "TEF student outcomes" },
-  { id: "o2", name: "Graduates using what they learned", now: "64.2%", target: "≥ 70%", rag: "amber" as Rag, owner: "Dean of Learning", feeds: "Curriculum review" },
+  { id: "o1", name: "Graduates in highly skilled work or further study", now: "71.3%", target: "≥ 70%", rag: "green" as Rag, owner: "PVC Education", feeds: "TEF student outcomes" },
+  { id: "o2", name: "Graduates using what they learned", now: "64.4%", target: "≥ 70%", rag: "amber" as Rag, owner: "Dean of Learning", feeds: "Curriculum review" },
   { id: "o3", name: "Still looking for work at 15 months", now: "17.0%", target: "≤ 12%", rag: "red" as Rag, owner: "Head of Careers", feeds: "Careers KPI" },
   { id: "o4", name: "Graduates earning £27k or more", now: "47.0%", target: "≥ 45%", rag: "green" as Rag, owner: "Planning", feeds: "Graduate earnings narrative" },
   { id: "o5", name: "Life satisfaction of 7 or more", now: "66.0%", target: "≥ 70%", rag: "amber" as Rag, owner: "Student Wellbeing", feeds: "Access and participation plan" },
   { id: "o6", name: "Check-in response rate", now: "46.8%", target: "≥ 60%", rag: "red" as Rag, owner: "Data team", feeds: "TEF evidence quality" },
 ]
 
-/** Flow Surveys. Same check-in ids, names, audiences, statuses and figures as the previous campaign list. */
+/** Surveys. Same check-in ids, names, audiences, statuses and figures as the previous campaign list. */
 export const FLOW_SURVEYS = [
-  { id: "c25", name: "Class of 2025 · 15-month check-in", cohort: "2024/25 graduates", channel: "WhatsApp first, then email", status: "Live", start: "20 Oct 2026", end: "18 Dec 2026", audience: 1800, completed: 842, partial: 213, jiscReady: 318 },
-  { id: "c24", name: "Class of 2024 · follow-up", cohort: "2023/24 graduates", channel: "Email only", status: "Completed", start: "6 Jan 2026", end: "27 Feb 2026", audience: 1540, completed: 911, partial: 0, jiscReady: 602 },
-  { id: "pgt", name: "PGT 2025 · pilot", cohort: "PGT 2024/25", channel: "WhatsApp + branded page", status: "In review", start: "12 Jan 2027", end: "5 Mar 2027", audience: 320, completed: 0, partial: 0, jiscReady: 0 },
-  { id: "nur", name: "Nursing · non-completer nudge", cohort: "BSc Nursing 2024/25", channel: "WhatsApp", status: "Draft", start: "Not scheduled", end: "Not scheduled", audience: 118, completed: 0, partial: 0, jiscReady: 0 },
+  { id: "c25", name: "2025/26 · early check-in", cohort: "2025/26 graduates", channel: "WhatsApp first, then email", status: "Live", start: "20 Oct 2026", end: "18 Dec 2026", audience: 1800, completed: 842, partial: 213, jiscReady: 318 },
+  { id: "c24", name: "2024/25 · follow-up", cohort: "2024/25 graduates", channel: "Email only", status: "Completed", start: "6 Jan 2026", end: "27 Feb 2026", audience: 1540, completed: 911, partial: 0, jiscReady: 602 },
+  { id: "pgt", name: "PGT 2025/26 · pilot", cohort: "PGT 2025/26", channel: "WhatsApp + branded page", status: "In review", start: "12 Jan 2027", end: "5 Mar 2027", audience: 320, completed: 0, partial: 0, jiscReady: 0 },
+  { id: "nur", name: "Nursing · non-completer nudge", cohort: "BSc Nursing 2025/26", channel: "WhatsApp", status: "Draft", start: "Not scheduled", end: "Not scheduled", audience: 118, completed: 0, partial: 0, jiscReady: 0 },
 ]
 
 /** @deprecated Use FLOW_SURVEYS. Kept so older screens still resolve the four check-ins. */
@@ -161,8 +161,8 @@ export const SEND_CAMPAIGNS = [
     delivered: 0,
     clicked: 0,
     paths: [
-      { name: "Nursing", audience: "2024/25 UG graduates · Nursing", n: 194 },
-      { name: "Business", audience: "2024/25 UG graduates · Business", n: 274 },
+      { name: "Nursing", audience: "2025/26 UG graduates · Nursing", n: 194 },
+      { name: "Business", audience: "2025/26 UG graduates · Business", n: 274 },
     ],
     followUp: "Not clicked · reminder on 14 Jan",
   },
@@ -178,7 +178,7 @@ export const SEND_CAMPAIGNS = [
     audience: 274,
     delivered: 0,
     clicked: 0,
-    paths: [{ name: "Business graduates", audience: "2024/25 UG graduates · Business", n: 274 }],
+    paths: [{ name: "Business graduates", audience: "2025/26 UG graduates · Business", n: 274 }],
     followUp: "None",
   },
   {
@@ -193,7 +193,7 @@ export const SEND_CAMPAIGNS = [
     audience: 696,
     delivered: 0,
     clicked: 0,
-    paths: [{ name: "Business, Computing and Marketing", audience: "2024/25 UG graduates · Business, Computing, Marketing", n: 696 }],
+    paths: [{ name: "Business, Computing and Marketing", audience: "2025/26 UG graduates · Business, Computing, Marketing", n: 696 }],
     followUp: "None",
   },
   {
@@ -209,8 +209,8 @@ export const SEND_CAMPAIGNS = [
     delivered: 2827,
     clicked: 618,
     paths: [
-      { name: "Can get WhatsApp", audience: "2024/25 UG graduates · WhatsApp consent", n: 1593 },
-      { name: "Email only", audience: "2024/25 UG graduates · email only", n: 146 },
+      { name: "Can get WhatsApp", audience: "2025/26 UG graduates · WhatsApp consent", n: 1593 },
+      { name: "Email only", audience: "2025/26 UG graduates · email only", n: 146 },
     ],
     followUp: "Not clicked · WhatsApp reminder on 15 Oct",
   },
@@ -387,7 +387,7 @@ export function campaignForBuilder(id: string): Campaign | null {
   if (id !== "draft-new") return null
   return {
     id,
-    name: "Untitled Flow Survey",
+    name: "Untitled survey",
     cohort: "Not chosen",
     channel: "WhatsApp first",
     status: "Draft",
@@ -417,7 +417,7 @@ export function isJiscReady(graduate: Graduate) {
 export const COURSES = [...new Set(GRADUATES.map((graduate) => graduate.course))]
 
 export const LISTS = [
-  { id: "l1", name: "2024/25 UG graduates", members: 1800, kind: "Cohort", created: "3 Nov 2026", light: "amber" as Rag, progress: 47, ready: 318 },
+  { id: "l1", name: "2025/26 UG graduates", members: 1800, kind: "Cohort", created: "3 Nov 2026", light: "amber" as Rag, progress: 47, ready: 318 },
   { id: "l2", name: "Nursing non-completers", members: 118, kind: "List", created: "7 Nov 2026", light: "amber" as Rag, progress: 35, ready: 22 },
   { id: "l3", name: "Creative careers event", members: 64, kind: "List", created: "18 Oct 2026", light: "green" as Rag, progress: 81, ready: 40 },
   { id: "l4", name: "Needs verification", members: 64, kind: "List", created: "3 Nov 2026", light: "red" as Rag, progress: 12, ready: 0 },
@@ -455,19 +455,19 @@ export const USERS = [
 ]
 
 export const COHORTS = [
-  { name: "2024/25 UG graduates", n: "1,800", window: "1 Apr 2027", verified: "1,736 verified", buffer: "3 months", lead: "14 days", duration: "59 days", start: "20 Oct 2026", end: "18 Dec 2026" },
-  { name: "PGT 2024/25", n: "320", window: "1 Mar 2027", verified: "Needs verification", buffer: "4 months", lead: "14 days", duration: "50 days", start: "12 Jan 2027", end: "5 Mar 2027" },
-  { name: "BSc Nursing 2024/25", n: "118", window: "1 Mar 2027", verified: "118 verified", buffer: "3 months", lead: "10 days", duration: "30 days", start: "Not scheduled", end: "Not scheduled" },
+  { name: "2025/26 UG graduates", n: "1,800", window: "1 Sep 2027", verified: "1,736 verified", buffer: "8 months", lead: "14 days", duration: "59 days", start: "20 Oct 2026", end: "18 Dec 2026" },
+  { name: "PGT 2025/26", n: "320", window: "1 Mar 2027", verified: "Needs verification", buffer: "4 months", lead: "14 days", duration: "50 days", start: "12 Jan 2027", end: "5 Mar 2027" },
+  { name: "BSc Nursing 2025/26", n: "118", window: "1 Mar 2027", verified: "118 verified", buffer: "3 months", lead: "10 days", duration: "30 days", start: "Not scheduled", end: "Not scheduled" },
 ]
 
 export const AUDIT = [
   { when: "9 Nov, 09:02", who: "Jas Patel", what: "Logged a call", detail: "Amara Okafor · no answer", tone: "info" },
   { when: "8 Nov, 17:30", who: "RISE system", what: "Campaign reminder", detail: "Partial-completion nudge to 186 graduates", tone: "success" },
   { when: "8 Nov, 14:20", who: "Jas Patel", what: "Phone-assisted answers", detail: "Kofi Mensah · 6 questions · careers phone", tone: "success" },
-  { when: "7 Nov, 11:05", who: "Euan M", what: "Approved campaign", detail: "Class of 2025 · 15-month check-in v3", tone: "success" },
+  { when: "7 Nov, 11:05", who: "Euan M", what: "Approved campaign", detail: "2025/26 · early check-in v3", tone: "success" },
   { when: "5 Nov, 16:12", who: "RISE system", what: "Inactivity lock", detail: "Priti Shah · 90 days without sign-in · sessions revoked", tone: "danger" },
   { when: "3 Nov, 10:12", who: "Euan M", what: "Import", detail: "Student records export.xlsx · 1,792 imported · 8 rejected", tone: "info" },
-  { when: "2 Nov, 11:40", who: "Euan M", what: "Changed outreach buffer", detail: "2024/25 UG graduates · 4 months → 3 months", tone: "warning" },
+  { when: "2 Nov, 11:40", who: "Euan M", what: "Changed outreach buffer", detail: "2025/26 UG graduates · 4 months → 3 months", tone: "warning" },
   { when: "28 Oct, 15:40", who: "Euan M", what: "Saved campaign draft", detail: "v2 superseded · resume message updated", tone: "info" },
 ]
 
@@ -482,7 +482,7 @@ export const NOTIFICATIONS = [
   { id: "n3", title: "64 graduates need a verified Jisc window", body: "They are held back from the schedule until a person confirms the date.", when: "Yesterday", tone: "amber" as Rag, read: false },
   { id: "n4", title: "Import finished", body: "Student records export.xlsx · 1,792 imported · 8 rejected.", when: "3 Nov", tone: "green" as Rag, read: true },
   { id: "n5", title: "Priti Shah was locked", body: "90 days without a sign-in. An admin can unlock the account. The lock itself stays on.", when: "5 Nov", tone: "red" as Rag, read: true },
-  { id: "n6", title: "PGT 2025 pilot is waiting for review", body: "Score 86/100. Nothing has been sent.", when: "6 Nov", tone: "none" as Rag, read: true },
+  { id: "n6", title: "PGT 2025/26 pilot is waiting for review", body: "Score 86/100. Nothing has been sent.", when: "6 Nov", tone: "none" as Rag, read: true },
 ]
 
 export type ThreadMessage = { from: "us" | "them"; who: string; text: string; when: string }
@@ -535,15 +535,15 @@ export const TICKETS = [
 export const SETUP_STEPS = [
   { title: "Import graduates", detail: "1,792 imported from your records export", done: true, href: "/students/upload" },
   { title: "Invite your team", detail: "5 colleagues, 1 invite waiting", done: true, href: "/settings/users" },
-  { title: "Build your first Flow Survey", detail: "Class of 2025 · 15-month check-in is live", done: true, href: "/flows/surveys/c25/builder/flow" },
+  { title: "Build your first survey", detail: "2025/26 · early check-in is live", done: true, href: "/flows/surveys/c25/builder/flow" },
   { title: "Verify Jisc window dates", detail: "64 graduates still need a verified date", done: false, href: "/settings/cohorts" },
   { title: "Your branded page", detail: "Draft v4 waiting to be published", done: false, href: "/hosted-page" },
   { title: "Set up the workload flow", detail: "12 amber graduates match no rule", done: false, href: "/careers/flow" },
 ]
 
 export const PICKUP = [
-  { title: "Nursing · non-completer nudge", meta: "Flow Survey · 118 graduates", status: "Draft", when: "Started 7 Nov, 22:10", progress: 35, href: "/flows/surveys/nur/builder" },
-  { title: "PGT 2025 · pilot", meta: "Flow Survey · 320 graduates", status: "In review", when: "Submitted 6 Nov, 16:02", progress: 80, href: "/flows/surveys/pgt/builder" },
+  { title: "Nursing · non-completer nudge", meta: "Survey · 118 graduates", status: "Draft", when: "Started 7 Nov, 22:10", progress: 35, href: "/flows/surveys/nur/builder" },
+  { title: "PGT 2025/26 · pilot", meta: "Survey · 320 graduates", status: "In review", when: "Submitted 6 Nov, 16:02", progress: 80, href: "/flows/surveys/pgt/builder" },
   { title: "Phone-assist queue · 41 graduates", meta: "Careers · your queue", status: "Open", when: "Updated today, 09:02", progress: 48, href: "/careers/phone/joel" },
 ]
 
@@ -558,7 +558,7 @@ export const AGENDA = [
 ]
 
 export const FLOW_NODES = [
-  { kind: "Trigger", title: "Campaign start", body: "Cohort: 2024/25 UG graduates · 1,800", live: false },
+  { kind: "Trigger", title: "Campaign start", body: "Cohort: 2025/26 UG graduates · 1,800", live: false },
   { kind: "WhatsApp", title: "Invite · main activity", body: "Hi {first_name}, it's the Careers team…", live: true, stats: "1,764 delivered · 78.3% read · 312 read unknown" },
   { kind: "Wait", title: "Wait 3 days", body: "Quiet hours 21:00–08:00", live: false },
   { kind: "Split", title: "Has started the survey?", body: "Read status unknown counts as No", live: false },
@@ -597,8 +597,8 @@ export const VERSIONS = [
 
 /** Final metric catalogue from portal-v2.html (the last METRICS assignment). */
 export const METRICS = [
-  { id: "progression", group: "performance" as const, name: "Progression", value: "71.4%", delta: "+3.1 pts", rag: "green" as Rag, n: "842 / 842", note: "Highly skilled work or further study.", target: "OfS benchmark 68.0% (placeholder)", offLabel: "aren't yet in highly skilled work or further study" },
-  { id: "skills", group: "performance" as const, name: "Skills use", value: "64.2%", delta: "−1.8 pts", rag: "amber" as Rag, n: "521 / 811", note: "Strongly agree or agree that they use what they learned.", target: "Target 65%", offLabel: "say they aren't using what they learned" },
+  { id: "progression", group: "performance" as const, name: "Progression", value: "71.3%", delta: "+3.0 pts", rag: "green" as Rag, n: "518 / 726", note: "Highly skilled work or further study.", target: "OfS benchmark 68.0% (placeholder)", offLabel: "aren't yet in highly skilled work or further study" },
+  { id: "skills", group: "performance" as const, name: "Skills use", value: "64.4%", delta: "−1.6 pts", rag: "amber" as Rag, n: "542 / 842", note: "Strongly agree or agree that they use what they learned.", target: "Target 65%", offLabel: "say they aren't using what they learned" },
   { id: "fit", group: "performance" as const, name: "Future-plan fit", value: "68.9%", delta: "+0.6 pts", rag: "green" as Rag, n: "565 / 820", note: "Strongly agree or agree that their activity fits their plans.", target: "Target 65%", offLabel: "say their activity doesn't fit their plans" },
   { id: "salary", group: "performance" as const, name: "Median salary band", value: "£27–30k", delta: "unchanged", rag: "amber" as Rag, n: "389 employed", note: "Employed graduates. The share earning £27k or more is 47%. Band only.", target: "Aim: half earning £27k+", offLabel: "earn under £27k" },
   { id: "response", group: "completion" as const, name: "Response rate", value: "46.8%", delta: "+5.2 pts", rag: "amber" as Rag, n: "842 / 1,800", note: "Fully completed of invited. Below the 50% target, with 39 days left in this example.", target: "Target 50%", offLabel: "haven't completed yet" },
@@ -607,8 +607,8 @@ export const METRICS = [
 ]
 
 export const BENCHMARKS = [
-  { metric: "Progression", proxy: "71.4%", comparator: "68.0%", gap: "+3.4 pts" },
-  { metric: "Skills use", proxy: "64.2%", comparator: "70.0%", gap: "−5.8 pts" },
+  { metric: "Progression", proxy: "71.3%", comparator: "68.0%", gap: "+3.3 pts" },
+  { metric: "Skills use", proxy: "64.4%", comparator: "70.0%", gap: "−5.6 pts" },
   { metric: "Future-plan fit", proxy: "68.9%", comparator: "66.0%", gap: "+2.9 pts" },
 ]
 

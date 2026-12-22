@@ -57,7 +57,7 @@ export function BuilderChrome({ campaign, children }: { campaign: Campaign; chil
     <DraftContext.Provider value={(patch) => setLive((current) => ({ ...current, ...patch }))}>
       <div>
         <PageHeader
-          breadcrumbs={[{ label: "Flow Survey", href: "/flows/surveys" }, { label: live.name }]}
+          breadcrumbs={[{ label: "Survey", href: "/flows/surveys" }, { label: live.name }]}
           title={live.name}
           subtitle={`${live.status} · ${fmt(live.audience)} graduates · saving a draft does not send`}
           meta={

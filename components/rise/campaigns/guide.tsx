@@ -156,7 +156,7 @@ export function BuilderGuide({ campaign }: { campaign: Campaign }) {
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Getting started</p>
-            <h2 id="guide-title" className="mt-0.5 text-xl font-semibold tracking-tight">Build your Flow Survey in 6 steps</h2>
+            <h2 id="guide-title" className="mt-0.5 text-xl font-semibold tracking-tight">Build your survey in 6 steps</h2>
             <p className="mt-1 text-sm text-muted-foreground">Every step moves graduates towards the end goal: Jisc survey ready.</p>
           </div>
           <ProgressRing done={doneCount} />
@@ -202,7 +202,7 @@ export function BuilderGuide({ campaign }: { campaign: Campaign }) {
                     >
                       <div className={cn("overflow-hidden", !editing && "invisible")} inert={editing ? undefined : true}>
                         <form className="grid gap-3 pt-3" onSubmit={saveName}>
-                          <Field label="Flow Survey name">
+                          <Field label="Survey name">
                             <input
                               className={controlClass}
                               value={draftName}

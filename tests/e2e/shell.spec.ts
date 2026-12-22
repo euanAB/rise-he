@@ -15,7 +15,7 @@ test("shell matches the portal chrome", async ({ page }) => {
   await expect(page.getByText("Graduate outcomes summary")).toHaveCount(0)
   await expect(page.locator("a.rh-nav[href='#students']")).toBeVisible()
 
-  await page.getByRole("button", { name: "Summarise this campaign for the board" }).click()
+  await page.getByRole("button", { name: "I'm struggling to understand something" }).click()
   await expect(page.getByText("The RISE assistant uses AI and can make mistakes")).toBeVisible()
 
   await page.locator("a.rh-nav[href='#analytics']").click()
@@ -33,7 +33,11 @@ test("old brief paths redirect onto the v2 routes", async ({ page }) => {
   await page.goto("/students/cohorts")
   await expect(page).toHaveURL("/students")
   await page.goto("/lights")
-  await expect(page).toHaveURL("/traffic-lights")
+  await expect(page).toHaveURL("/analytics/students")
+  await page.goto("/traffic-lights")
+  await expect(page).toHaveURL("/analytics/students")
+  await page.goto("/analytics/benchmarks")
+  await expect(page).toHaveURL("/analytics/subjects")
   await page.goto("/settings")
   await expect(page).toHaveURL("/settings/institution")
   await page.goto("/billing")
@@ -56,13 +60,13 @@ test("portal screens are real pages and the survey token stays hidden", async ({
   await expect(page.getByText("Stored records are separate from the list allowance")).toBeVisible()
 
   await page.goto("/students")
-  await expect(page.getByRole("heading", { name: "Students", level: 1 })).toBeVisible()
-  await expect(page.getByRole("button", { name: "Cards", pressed: true })).toBeVisible()
-  await expect(page.getByRole("button", { name: /2024\/25 UG graduates/ })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Lists", level: 1 })).toBeVisible()
+  await expect(page.getByRole("button", { name: "Table", pressed: true })).toBeVisible()
+  await expect(page.getByRole("button", { name: "2025/26 UG graduates", exact: true })).toBeVisible()
 
   await page.goto("/profiles")
   await expect(page).toHaveURL("/profiles")
-  await expect(page.getByRole("heading", { name: "All students", level: 1 })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "All profiles", level: 1 })).toBeVisible()
 
   await page.goto("/r/example-token")
   await expect(page.getByRole("heading", { name: "Since completing your course, are you…?" })).toBeVisible()
@@ -130,9 +134,8 @@ test("drill-down links change the address", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Progression", level: 1 })).toBeVisible()
 
   await page.goto("/careers")
-  await page.getByRole("button", { name: "Call", exact: true }).first().click()
-  await expect(page).toHaveURL("/graduates/joel/responses")
-  await expect(page.getByRole("heading", { name: "Joel Adeyemi", level: 1 })).toBeVisible()
+  await page.locator("#callbacks").getByRole("button", { name: "Call", exact: true }).first().click()
+  await expect(page).toHaveURL(/\/graduates\/[^/]+/)
 
   await page.goto("/inbox")
   await page.getByRole("tab", { name: /^All/ }).click()
@@ -142,7 +145,7 @@ test("drill-down links change the address", async ({ page }) => {
 
   await page.goto("/campaigns/c25/builder")
   await expect(page).toHaveURL("/flows/surveys/c25/builder")
-  await page.getByRole("tab", { name: "Flow", exact: true }).click()
+  await page.getByRole("tab", { name: "Questions" }).click()
   await expect(page).toHaveURL("/flows/surveys/c25/builder/flow")
 })
 

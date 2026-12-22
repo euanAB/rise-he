@@ -23,8 +23,8 @@ export function ReportChrome({ campaign, children }: { campaign: Campaign; child
   return (
     <div>
       <PageHeader
-        breadcrumbs={[{ label: "Flow Survey", href: "/flows/surveys" }, { label: campaign.name }]}
-        title="Flow Survey report"
+        breadcrumbs={[{ label: "Survey", href: "/flows/surveys" }, { label: campaign.name }]}
+        title="Survey report"
         subtitle={`${campaign.name} · ${pct}% complete (${fmt(campaign.completed)} of ${fmt(campaign.audience)}) · example figures`}
         secondaryActions={
           <>

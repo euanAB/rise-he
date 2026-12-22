@@ -10,7 +10,7 @@ export function FlowsListScreen() {
   return (
     <ScreenFrame
       title="Flows"
-      subtitle="Triggered sequences. A flow may start or chase a Flow Survey. It never sends the survey link."
+      subtitle="Triggered sequences. A flow may start or chase a survey. It never sends the survey link."
       primaryAction={
         <Button asChild>
           <Link href="/flows/jisc-date">Create flow</Link>

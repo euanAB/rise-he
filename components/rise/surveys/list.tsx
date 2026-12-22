@@ -9,12 +9,12 @@ import { FLOW_SURVEYS, fmt } from "@/lib/demo/data"
 export function FlowSurveyListScreen() {
   return (
     <ScreenFrame
-      title="Flow Survey"
+      title="Survey"
       subtitle="Draft → review → approve → live. Selecting graduates never sends."
       secondaryActions={<Button variant="outline" onClick={() => demoToast("CSV export queued. Downloads are off in this demo.")}>Export all</Button>}
       primaryAction={
         <Button asChild>
-          <Link href="/flows/surveys/draft-new/builder">Create Flow Survey</Link>
+          <Link href="/flows/surveys/draft-new/builder">Create survey</Link>
         </Button>
       }
     >
@@ -36,7 +36,7 @@ export function FlowSurveyListScreen() {
         <table className="w-full min-w-[860px] text-sm">
           <thead className="text-left text-xs text-muted-foreground">
             <tr className="border-b">
-              {["Flow Survey", "Status", "Progress", "Jisc ready", "Dates", ""].map((heading) => (
+              {["Survey", "Status", "Progress", "Jisc ready", "Dates", ""].map((heading) => (
                 <th key={heading || "links"} className="px-4 py-2 font-medium">{heading}</th>
               ))}
             </tr>

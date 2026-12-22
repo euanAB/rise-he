@@ -10,12 +10,15 @@ export type DemoSnap = {
   search?: string
   listId?: string | null
   listPage?: string | null
+  adviser?: string | null
   estate?: string | null
   mlens?: string | null
 }
 
 const ANALYTICS: Record<string, string> = {
   dash: "",
+  engagement: "engagement",
+  subject: "subjects",
   metrics: "metrics",
   bench: "benchmarks",
   deliver: "deliverability",
@@ -26,11 +29,13 @@ const STUDENTS: Record<string, string> = {
   upload: "upload",
   linking: "linking",
   live: "live",
+  go: "graduate-outcomes",
 }
 const CAREERS: Record<string, string> = {
   overview: "",
   cases: "cases",
   schedule: "schedule",
+  advisers: "advisers",
   caseload: "caseload",
   phone: "phone",
   outreach: "outreach",
@@ -42,6 +47,8 @@ const SETUP: Record<string, string> = {
   institution: "institution",
   users: "users",
   cohorts: "cohorts",
+  benchmarks: "benchmarks",
+  reminders: "reminders",
   branding: "branding",
   sso: "security",
   gdpr: "data",
@@ -72,6 +79,7 @@ const REPORT: Record<string, string> = {
 }
 const GRADUATE: Record<string, string> = {
   details: "",
+  everything: "overview",
   responses: "responses",
   progress: "progress",
   messages: "messages",
@@ -83,6 +91,9 @@ const ACCOUNT: Record<string, string> = {
   notifications: "notifications",
   prefs: "preferences",
 }
+
+/** Pages of one list besides its people. */
+const LIST_PAGES = ["report", "edit", "settings"]
 
 function invert(map: Record<string, string>) {
   return Object.fromEntries(Object.entries(map).map(([key, slug]) => [slug, key]))
@@ -124,13 +135,17 @@ export function urlFor(snap: DemoSnap) {
   if (route === "students") {
     const tab = snap.tabs.students || "lists"
     if (snap.listId && (tab === "lists" || tab === "profiles" || tab === "cohorts")) {
-      return snap.listPage === "settings" ? `/students/lists/${snap.listId}/settings` : `/students/lists/${snap.listId}`
+      if (snap.listId === "new") return "/students/lists/new"
+      return LIST_PAGES.includes(snap.listPage || "") ? `/students/lists/${snap.listId}/${snap.listPage}` : `/students/lists/${snap.listId}`
     }
     if (tab === "lists" || tab === "profiles" || tab === "cohorts" || tab === "all") return "/students"
     const part = slug(STUDENTS, tab, "lists")
     return part ? `/students/${part}` : "/students"
   }
-  if (route === "traffic-lights") return "/traffic-lights"
+  if (route === "traffic-lights") return "/analytics/students"
+  if (route === "outreach") return "/outreach"
+  if (route === "survey-send") return "/outreach/send-survey"
+  if (route === "rewards") return "/outreach/rewards"
   if (route === "goals") return "/goals"
   if (route === "campaigns") return "/campaigns"
   if (route === "send-campaign") {
@@ -143,6 +158,11 @@ export function urlFor(snap: DemoSnap) {
   if (route === "flows") {
     const tab = snap.tabs.flows || "list"
     return tab === "surveys" ? "/flows/surveys" : "/flows"
+  }
+  if (route === "survey-library") return "/flows/library"
+  if (route === "survey-edit") {
+    const tab = snap.tabs.lib === "preview" || snap.tabs.lib === "uses" ? `/${snap.tabs.lib}` : ""
+    return snap.campaign ? `/flows/library/${snap.campaign}${tab}` : "/flows/library"
   }
   if (route === "flow-canvas") {
     const id = snap.campaign || "jisc-date"
@@ -160,6 +180,7 @@ export function urlFor(snap: DemoSnap) {
   }
   if (route === "careers") {
     const tab = snap.tabs.careers || "overview"
+    if (tab === "advisers" && snap.adviser) return `/careers/advisers/${snap.adviser}`
     if (tab === "phone" && snap.call) return `/careers/phone/${snap.call}`
     const part = slug(CAREERS, tab, "overview")
     return part ? `/careers/${part}` : "/careers"
@@ -194,6 +215,7 @@ export type DemoNav = {
   q?: string
   listId?: string | null
   listPage?: string | null
+  adviser?: string | null
   estate?: string | null
   mlens?: "tef" | "uni" | "both"
 }
@@ -205,6 +227,7 @@ export function decodePath(pathname: string, search = ""): DemoNav {
   const campaign = params.get("campaign") || undefined
   if (parts.length === 0) return { route: "home", campaign }
   const [head, a, b, c] = parts
+  if (head === "analytics" && a === "students") return { route: "traffic-lights" }
   if (head === "analytics") {
     const tab = FROM_ANALYTICS[a || ""] || "dash"
     const lens = params.get("lens")
@@ -213,10 +236,13 @@ export function decodePath(pathname: string, search = ""): DemoNav {
   if (head === "profiles") return { route: "profiles", q }
   if (head === "students" && a === "cohorts") return { route: "students", tabs: { students: "lists" }, q }
   if (head === "students" && a === "lists" && b) {
-    return { route: "students", tabs: { students: "lists" }, listId: b, listPage: c === "settings" ? "settings" : "members", q }
+    return { route: "students", tabs: { students: "lists" }, listId: b, listPage: b === "new" ? "edit" : LIST_PAGES.includes(c || "") ? c : "members", q }
   }
   if (head === "students") return { route: "students", tabs: { students: FROM_STUDENTS[a || ""] || "lists" }, q }
   if (head === "traffic-lights") return { route: "traffic-lights" }
+  if (head === "outreach" && a === "send-survey") return { route: "survey-send" }
+  if (head === "outreach" && a === "rewards") return { route: "rewards" }
+  if (head === "outreach") return { route: "outreach" }
   if (head === "goals") return { route: "goals" }
   if (head === "graduates" && a) return { route: "graduate", grad: a, tabs: { grad: FROM_GRADUATE[b || ""] || "details" } }
   if (head === "flows" && a === "surveys" && b && c === "builder") {
@@ -229,6 +255,8 @@ export function decodePath(pathname: string, search = ""): DemoNav {
   }
   if (head === "flows" && a === "surveys" && b) return { route: "builder", campaign: b, tabs: { builder: "guide" } }
   if (head === "flows" && a === "surveys") return { route: "flows", tabs: { flows: "surveys" } }
+  if (head === "flows" && a === "library" && b) return { route: "survey-edit", campaign: b, tabs: { lib: c === "preview" || c === "uses" ? c : "questions" } }
+  if (head === "flows" && a === "library") return { route: "survey-library" }
   if (head === "flows" && a) return { route: "flow-canvas", campaign: a }
   if (head === "flows") return { route: "flows", tabs: { flows: "list" } }
   if (head === "campaigns" && a && b === "builder") return { route: "builder", campaign: a, tabs: { builder: FROM_BUILDER[c || ""] || "guide" } }
@@ -240,6 +268,7 @@ export function decodePath(pathname: string, search = ""): DemoNav {
   if (head === "campaigns" && a) return { route: "send-campaign", campaign: a, tabs: { send: "canvas" } }
   if (head === "campaigns") return { route: "campaigns" }
   if (head === "careers" && a === "phone" && b) return { route: "careers", tabs: { careers: "phone" }, call: b }
+  if (head === "careers" && a === "advisers") return { route: "careers", tabs: { careers: "advisers" }, adviser: b || null }
   if (head === "careers") return { route: "careers", tabs: { careers: FROM_CAREERS[a || ""] || "overview" } }
   if (head === "inbox" && a) return { route: "inbox", ibk: a }
   if (head === "inbox") return { route: "inbox" }

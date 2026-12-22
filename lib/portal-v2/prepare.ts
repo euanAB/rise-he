@@ -44,6 +44,7 @@ window.__riseState = () => ({
   search: state.search || "",
   listId: state.listId || null,
   listPage: state.listPage || null,
+  adviser: state.adviser || null,
   estate: state.estate || null,
   mlens: state.mlens || "both"
 });
@@ -62,6 +63,7 @@ window.__riseApply = (nav) => {
   if ("estate" in nav) state.estate = nav.estate || null;
   state.listId = nav.listId || null;
   state.listPage = nav.listPage || null;
+  state.adviser = nav.adviser || null;
 };
 `
 

@@ -31,7 +31,7 @@ export function searchPortal(raw: string): SearchHit[] {
         href: `/flows/surveys/${survey.id}/builder`,
         title: survey.name,
         meta: survey.status,
-        kind: "Flow Survey",
+        kind: "Survey",
       })
     }
   }

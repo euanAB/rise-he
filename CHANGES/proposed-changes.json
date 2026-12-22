@@ -1,0 +1,684 @@
+{
+  "source": {
+    "url": "https://app.clickup.com/4569187/artifact/4be33-19272",
+    "title": "Meeting - 12/22/2026",
+    "artifact_view_id": "4be33-19272",
+    "artifact_parent": {
+      "type": "doc",
+      "id": "4be33-19252"
+    },
+    "artifact_last_updated": "2026-12-22T14:52:06Z",
+    "retrieved_at": "2026-12-22T14:58:38+00:00",
+    "content_read_from": {
+      "note": "ClickUp Brain could not return the artifact's own body: it reported content: null, no archived source, and no comments. The artifact view belongs to ClickUp Doc 4be33-19252 'Meeting - 12/22/2026', and a comment on that doc's page announced the artifact at the same minute the notes were created (22 Dec 2026, 00:32 GMT). The proposed changes below were therefore extracted from that meeting doc page (4be33-36832): AI overview, key topics, next steps, full transcript, and the 'Chat History' section holding Mohammed's Loom link and Teams chat messages. They have NOT been checked against the artifact's rendered content.",
+      "meeting_doc_url": "https://app.clickup.com/4569187/docs/4be33-19252/4be33-36832",
+      "local_copy": "source-meeting-doc-4be33-36832.md",
+      "loom_url": "https://www.loom.com/share/c0dca2c77d8e494d919f8fe3e72ca050",
+      "loom_title": "Designing Traffic Light Views for Student Reviews",
+      "loom_captions_local": "loom-c0dca2c7-captions.vtt",
+      "meeting": {
+        "attendees": [
+          "Mohammed Yakub",
+          "SBD LONDON"
+        ],
+        "duration": "1h 7m"
+      }
+    }
+  },
+  "summary": "Review meeting (22 Dec 2026) between Mohammed Yakub and SBD LONDON on the RISE HE university careers / graduate-outcomes platform: student hosted survey and hub, graduate sign-up, campaign setup and navigation, flow-survey builder, analytics, and the traffic-light page. Mohammed asked SBD to implement the AI-captured meeting changes plus his earlier Loom and Teams chat suggestions before he reviews again. Detailed page-by-page feedback from Mohammed is deferred until then.",
+  "screenshots": {
+    "source": "Meeting recording attached to ClickUp doc page 4be33-36832: 'Meeting - 12-22-2026.mp4' (67m06s, 1280x720, contains Mohammed's shared screen from about 00:04:35).",
+    "folder": "screenshots/",
+    "frame_count": 67,
+    "frames": [
+      "screenshots/meeting-00-04-43.png",
+      "screenshots/meeting-00-07-40.png",
+      "screenshots/meeting-00-08-05.png",
+      "screenshots/meeting-00-08-10.png",
+      "screenshots/meeting-00-09-20.png",
+      "screenshots/meeting-00-09-50.png",
+      "screenshots/meeting-00-10-12.png",
+      "screenshots/meeting-00-11-30.png",
+      "screenshots/meeting-00-12-15.png",
+      "screenshots/meeting-00-12-30.png",
+      "screenshots/meeting-00-13-20.png",
+      "screenshots/meeting-00-13-40.png",
+      "screenshots/meeting-00-15-05.png",
+      "screenshots/meeting-00-15-40.png",
+      "screenshots/meeting-00-16-40.png",
+      "screenshots/meeting-00-17-40.png",
+      "screenshots/meeting-00-19-40.png",
+      "screenshots/meeting-00-20-05.png",
+      "screenshots/meeting-00-21-30.png",
+      "screenshots/meeting-00-23-45.png",
+      "screenshots/meeting-00-24-20.png",
+      "screenshots/meeting-00-24-40.png",
+      "screenshots/meeting-00-26-00.png",
+      "screenshots/meeting-00-27-30.png",
+      "screenshots/meeting-00-28-10.png",
+      "screenshots/meeting-00-29-20.png",
+      "screenshots/meeting-00-34-04.png",
+      "screenshots/meeting-00-34-24.png",
+      "screenshots/meeting-00-35-10.png",
+      "screenshots/meeting-00-35-48.png",
+      "screenshots/meeting-00-36-01.png",
+      "screenshots/meeting-00-36-40.png",
+      "screenshots/meeting-00-37-42.png",
+      "screenshots/meeting-00-38-20.png",
+      "screenshots/meeting-00-39-40.png",
+      "screenshots/meeting-00-39-52.png",
+      "screenshots/meeting-00-40-32.png",
+      "screenshots/meeting-00-41-40.png",
+      "screenshots/meeting-00-42-10.png",
+      "screenshots/meeting-00-42-40.png",
+      "screenshots/meeting-00-43-20.png",
+      "screenshots/meeting-00-44-20.png",
+      "screenshots/meeting-00-44-50.png",
+      "screenshots/meeting-00-45-52.png",
+      "screenshots/meeting-00-46-00.png",
+      "screenshots/meeting-00-47-10.png",
+      "screenshots/meeting-00-47-36.png",
+      "screenshots/meeting-00-47-56.png",
+      "screenshots/meeting-00-48-20.png",
+      "screenshots/meeting-00-48-46.png",
+      "screenshots/meeting-00-53-10.png",
+      "screenshots/meeting-00-53-29.png",
+      "screenshots/meeting-00-53-50.png",
+      "screenshots/meeting-00-54-25.png",
+      "screenshots/meeting-00-55-09.png",
+      "screenshots/meeting-00-55-15.png",
+      "screenshots/meeting-00-55-30.png",
+      "screenshots/meeting-00-55-50.png",
+      "screenshots/meeting-00-57-00.png",
+      "screenshots/meeting-00-58-00.png",
+      "screenshots/meeting-00-59-20.png",
+      "screenshots/meeting-01-00-20.png",
+      "screenshots/meeting-01-01-00.png",
+      "screenshots/meeting-01-01-40.png",
+      "screenshots/meeting-01-03-30.png",
+      "screenshots/meeting-01-04-32.png",
+      "screenshots/meeting-01-05-56.png"
+    ],
+    "timestamp_basis": "Timestamps are positions in the meeting recording (HH:MM:SS) and match the timed transcript in meeting-transcript-merged.txt.",
+    "notes": [
+      "Mohammed shared his screen; before ~00:04:35 the recording shows no product screen.",
+      "Teams chat images (the mock-up table for the analytics subject/demographic tab and the overview image from 11 Nov) are not attached in ClickUp; the doc page has only the mp4.",
+      "The Loom video could not be downloaded (only captions saved).",
+      "screenshot_status: matched = frame shows the screen being discussed; matched_context = frame shows the screen that was up, but the specific detail was verbal or referred to off-screen material; not_on_screen = change came from chat/Loom and was not shown; any frame listed is reference only."
+    ]
+  },
+  "changes": [
+    {
+      "id": "C01",
+      "area": "Student hub – graduation label",
+      "proposed_change": "Don't label graduates 'Class of 2025' (calendar year). Show the graduation month and year (e.g. 'May 2025 graduate') or the academic year (e.g. '24-25').",
+      "context": "Mohammed: HE staff use academic-year language (1 Aug–31 Jul), so July 2025 falls in 2024-25; 'class of 2025' is secondary-school language. SBD suggested 'May 2025 graduate'.",
+      "current_state": "The student hub shows 'Class of 2025'.",
+      "what_needs_changing": "Replace the calendar-year 'Class of 20XX' label with either month + year of graduation or the academic year. Make it configurable per university if needed.",
+      "screenshots": [
+        "screenshots/meeting-00-13-20.png",
+        "screenshots/meeting-00-13-40.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript ~Mohammed 'I wouldn't put class of 2025'; Key Topics 'Graduation and course display'",
+      "notes": null,
+      "discussion_timestamp": "00:13:15",
+      "on_screen": "Student hub preview, phone mock-up on My account: the profile card is headed 'Class of 2025', with course and personal details below.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C02",
+      "area": "Student hub – course display",
+      "proposed_change": "Show the course that the Graduate Outcomes survey relates to. Normally that's the latest course, but keep an undergraduate course visible while its GO survey is still outstanding, even if the graduate has since finished a master's.",
+      "context": "Mohammed: 'the last course is the one that matters… That's the one that the Graduate Outcome Survey will be regarding', but an undergraduate course should stay visible while its survey is outstanding. The 15-month GO clock relates to the relevant course. SBD also suggested showing course status and expected/completed graduation dates.",
+      "current_state": "One course is listed under the student's name.",
+      "what_needs_changing": "Work out which course is shown from the GO survey the graduate still owes, not just the most recent course. Optionally add course status and expected/completed graduation date.",
+      "screenshots": [
+        "screenshots/meeting-00-15-05.png",
+        "screenshots/meeting-00-15-40.png",
+        "screenshots/meeting-00-16-40.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Graduation and course display'",
+      "notes": null,
+      "discussion_timestamp": "00:15:21",
+      "on_screen": "Student hub preview, phone mock-up on My account, showing the profile with course/school details.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C03",
+      "area": "Student hub – jobs",
+      "proposed_change": "Don't add a jobs integration to the hub for now.",
+      "context": "Mohammed: job boards like Indeed list far more jobs, so a jobs section would be 'performative'. SBD agreed it isn't worth integrating.",
+      "current_state": "Jobs came up in the hub demo.",
+      "what_needs_changing": "Leave jobs out of the hub (decision: no change or no new feature).",
+      "screenshots": [
+        "screenshots/meeting-00-12-15.png",
+        "screenshots/meeting-00-12-30.png"
+      ],
+      "priority": null,
+      "source_location": "Key Topics 'Jobs integration' (Decision)",
+      "notes": null,
+      "discussion_timestamp": "00:12:04",
+      "on_screen": "Student hub preview, phone mock-up on the 'Careers Hub' (My tasks) page, listing jobs/events/appointments/CV items and a Careers Hub tab in the bottom navigation.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C04",
+      "area": "Student hub – careers platform link",
+      "proposed_change": "Later, once the careers platform exists, link graduates from the survey/hub to the careers tool that matches their diagnosis.",
+      "context": "Mohammed: 'once we have the careers platform, this should then have a link to a tool that they're diagnosed with.'",
+      "current_state": "The demo has chat access via 'message Jazz'.",
+      "what_needs_changing": "Future item: add a diagnosis-based link to the careers platform. Not for this round.",
+      "screenshots": [
+        "screenshots/meeting-00-07-40.png",
+        "screenshots/meeting-00-08-05.png",
+        "screenshots/meeting-00-08-10.png"
+      ],
+      "priority": "later",
+      "source_location": "Transcript; Key Topics 'Student survey and hosted-page experience'",
+      "notes": null,
+      "discussion_timestamp": "00:07:43",
+      "on_screen": "Student hub preview, phone mock-up on the survey 'Thank you, Alex' completion page with 'Message Jazz' and 'Back to my tasks' buttons; then the WhatsApp-style chat with the careers adviser.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C05",
+      "area": "Graduate sign-up / identity verification",
+      "proposed_change": "Make it easier for graduates to get onto the platform. Ideas discussed: (a) ask for both student email and personal email at first sign-up; (b) let graduates self-verify with known identifiers (student ID, surname, date of birth, possibly postcode, phone digits) and then add a personal email; (c) send a unique, profile-linked invite link that asks the graduate to confirm their mobile number, then creates a personal-email account and signs them in.",
+      "context": "Graduates who never added a personal email have to ask the careers team for an account. Mohammed raised impersonation and university security concerns and suggested photo ID as a last resort. SBD preferred frictionless checks without photos. 2FA/MFA would come later. The meeting notes say the verification details remain unresolved.",
+      "current_state": "Graduates without a personal email on file must request an account through the careers team.",
+      "what_needs_changing": "Design and build a graduate self-service sign-up/verification flow. Next step recorded: 'SBD LONDON: Work on the student mobile sign-up version.' Which verification method to use is still undecided.",
+      "screenshots": [
+        "screenshots/meeting-00-17-40.png",
+        "screenshots/meeting-00-19-40.png",
+        "screenshots/meeting-00-20-05.png",
+        "screenshots/meeting-00-21-30.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Graduate access and identity verification'; Next Steps",
+      "notes": null,
+      "discussion_timestamp": "00:17:23",
+      "on_screen": "Student hub preview, phone mock-up on the My account page (profile 'Alex Morgan', 'Add personal email' button); the page stayed on this view through the discussion. No sign-up or verification screen was shown; the access ideas were discussed verbally.",
+      "screenshot_status": "matched_context"
+    },
+    {
+      "id": "C06",
+      "area": "University branding – button colour",
+      "proposed_change": "Check that the 'button colour' brand setting actually changes buttons in the preview.",
+      "context": "Changing the heading colour worked. When they changed the button colour they couldn't find a button that changed. SBD: 'it's just a preview'.",
+      "current_state": "Brand settings offer heading colour and button colour. The button colour's effect wasn't visible.",
+      "what_needs_changing": "Verify that button colour applies to buttons in the student preview, and fix it if it doesn't. This is an observation, not an explicit change request.",
+      "screenshots": [
+        "screenshots/meeting-00-09-20.png",
+        "screenshots/meeting-00-09-50.png",
+        "screenshots/meeting-00-10-12.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'University branding and student hub'",
+      "notes": null,
+      "discussion_timestamp": "00:08:45",
+      "on_screen": "Brand settings panel (heading colour, button colour) beside the Student Hub phone preview. Heading colour changed to purple at 00:10:12.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C07",
+      "area": "Campaign setup – new vs follow-up",
+      "proposed_change": "Use different setup interfaces for a brand-new campaign (e.g. first survey of all students) and a follow-up campaign to a population that has already been surveyed.",
+      "context": "Mohammed: 'there should be a difference between the interface for setting up a brand new campaign and following up on… an existing surveyed population.'",
+      "current_state": "One audience setup page is used for both.",
+      "what_needs_changing": "Add a new-campaign vs follow-up choice or mode, and adapt the audience step to match.",
+      "screenshots": [
+        "screenshots/meeting-00-23-45.png",
+        "screenshots/meeting-00-24-20.png",
+        "screenshots/meeting-00-24-40.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Campaign audience and channel setup'",
+      "notes": null,
+      "discussion_timestamp": "00:24:37",
+      "on_screen": "Campaign audience setup page ('Send to', lists, 'Only these subjects', red/amber/green filters) for a new campaign.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C08",
+      "area": "Campaign setup – RAG info by audience",
+      "proposed_change": "Only show red/amber/green information for an audience that has already been surveyed. Hide it for lists that haven't been surveyed.",
+      "context": "Mohammed: 'If it's a list that's already been surveyed, then it'll show this stuff. If it's a list that's not been surveyed, then it won't show… red, amber, green.'",
+      "current_state": "Not stated precisely.",
+      "what_needs_changing": "Show or hide RAG breakdowns in audience selection depending on whether the selected list has survey results.",
+      "screenshots": [
+        "screenshots/meeting-00-24-40.png",
+        "screenshots/meeting-00-26-00.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Campaign audience and channel setup'",
+      "notes": null,
+      "discussion_timestamp": "00:25:30",
+      "on_screen": "Campaign audience setup page, with the red/amber/green support-light filters visible.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C09",
+      "area": "Campaign setup – channel selection",
+      "proposed_change": "Replace the channel dropdown ('any channel', 'only WhatsApp and hosted page', etc.) with tick boxes: WhatsApp, Email, SMS, Hosted page. Hosted page is mandatory, so it's pre-ticked and greyed out. Also add more information on the pros and cons of each channel.",
+      "context": "Mohammed found the channel options confusing: 'I would change this to a whole tick box… hosted page would be grayed out tick box because that's mandatory.'",
+      "current_state": "Channel is chosen from combined options such as 'any channel'.",
+      "what_needs_changing": "Build multi-select channel checkboxes with Hosted page locked on, and add pros/cons help text per channel.",
+      "screenshots": [
+        "screenshots/meeting-00-26-00.png",
+        "screenshots/meeting-00-27-30.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Campaign audience and channel setup'",
+      "notes": null,
+      "discussion_timestamp": "00:26:39",
+      "on_screen": "Campaign audience setup page showing the 'Can receive' channel dropdown (any channel / WhatsApp / email etc.).",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C10",
+      "area": "Campaign setup – audience inclusion/exclusion",
+      "proposed_change": "For red/amber/green, let users tick which groups to INCLUDE (multi-select) instead of excluding groups. Keep subject EXCLUSION, because there are many subjects. Keep the exclusion-list upload.",
+      "context": "Mohammed: 'for red, amber, green, there's no need to exclude them when you can just include the ones you want… The subject's a bit different because there's so many subjects, it'd be easier to exclude a subject.'",
+      "current_state": "An exclusion-list upload was demonstrated, along with exclude options.",
+      "what_needs_changing": "Change the RAG audience filter to multi-select inclusion. Keep subject exclusion and the exclusion-list upload.",
+      "screenshots": [
+        "screenshots/meeting-00-27-30.png",
+        "screenshots/meeting-00-28-10.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Campaign audience and channel setup'",
+      "notes": null,
+      "discussion_timestamp": "00:27:14",
+      "on_screen": "Campaign audience setup page showing the 'Don't send to' exclusions (suppressed lists, 'Also leave out these lists') and subject exclusions.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C11",
+      "area": "Home / AI start page – direct navigation",
+      "proposed_change": "Replace the AI-chat start options with direct links to the relevant pages: 'Plan a check-in campaign' (wording may change), 'View the results of a completed campaign', and possibly 'Find students who need support'. Drop 'Draft outreach messages' as a separate option, because outreach sits under campaign. The campaign entry can then offer two big buttons: check-in campaign or simple outreach message.",
+      "context": "Mohammed: 'rather than start an AI chat, I'd want them to go directly to the page… this just is a lot of words and nothing's done.' AI stays available through the existing text box for questions like 'I'm struggling to understand something'.",
+      "current_state": "The start page shows 4 options that begin an AI chat.",
+      "what_needs_changing": "Turn the start-page options into direct navigation buttons to campaign creation, completed-campaign results and students needing support. Remove the separate draft-outreach option. Add the check-in vs outreach choice inside campaign creation.",
+      "screenshots": [
+        "screenshots/meeting-00-29-20.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Direct navigation and AI assistance'",
+      "notes": null,
+      "discussion_timestamp": "00:28:57",
+      "on_screen": "Home / AI start page 'How can I help today, Euan?' with four option cards (including plan a check-in campaign, find who needs support, draft outreach) and a chat box.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C12",
+      "area": "Campaigns list – follow-up",
+      "proposed_change": "Give each campaign a follow-up option (e.g. 'follow-up campaign' / 'follow-up questions') that leads into creating a campaign.",
+      "context": "Mohammed: 'we should have like a follow-up for each one. You can have like a follow-up campaign… and then it leads them to create a campaign.'",
+      "current_state": "Campaigns have 'Continue setup'.",
+      "what_needs_changing": "Add a follow-up action on each (completed) campaign that starts a follow-up campaign for that population.",
+      "screenshots": [
+        "screenshots/meeting-00-45-52.png",
+        "screenshots/meeting-00-46-00.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript",
+      "notes": null,
+      "discussion_timestamp": "00:45:41",
+      "on_screen": "Campaigns list: campaign performance summary and table of campaigns with 'Continue setup' / 'View campaign' / 'More' actions.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C13",
+      "area": "Navigation – Flows / Flow Surveys / Campaigns",
+      "proposed_change": "Simplify the confusing split between Flows, Flow Surveys and Campaigns. Mohammed proposed one 'Outreach' tab where the user chooses 'send a survey' or 'send a one-off message'. Mohammed also suggested rewording 'campaigns'. SBD wants to merge Flows and Flow Surveys into one.",
+      "context": "Both found it confusing. Mohammed: 'Right now you've given them 2 places to go to and they don't know… which one's the right one.' SBD: 'I'll try and make it a bit simpler.' No exact design was chosen.",
+      "current_state": "Separate Flows, Surveys and Campaigns areas.",
+      "what_needs_changing": "Redesign the outreach navigation into a single entry point with a survey vs one-off message choice (proposal). Final design not agreed.",
+      "screenshots": [
+        "screenshots/meeting-00-45-52.png",
+        "screenshots/meeting-00-57-00.png",
+        "screenshots/meeting-00-59-20.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Flows, surveys and campaign navigation'; Next Steps",
+      "notes": null,
+      "discussion_timestamp": "00:57:02",
+      "on_screen": "Campaign setup 'Goals' step; the left sidebar shows the separate Home, Flows, Flow Surveys and Campaigns entries. 00:45:52 shows the Campaigns list where the same split is visible.",
+      "screenshot_status": "matched_context"
+    },
+    {
+      "id": "C14",
+      "area": "Flow Survey builder – presentation",
+      "proposed_change": "Don't make the Logic Map the default. Make the survey interface simpler, full-screen and more visual, and make the path sections (Employed, In education, etc.) look more like buttons.",
+      "context": "Mohammed first suggested the Logic Map as default, then agreed it's 'a bit too much' / heavy for non-technical users. The paths are already listed under Sections. SBD: 'I will make it full screen. I'll make it a lot more visual.'",
+      "current_state": "Logic Map is under Setup Guide. Path sections are in a side panel under Sections.",
+      "what_needs_changing": "Redesign the flow-survey view: full-screen, visual, card/button-style path selector, no Logic Map default.",
+      "screenshots": [
+        "screenshots/meeting-00-53-10.png",
+        "screenshots/meeting-00-53-29.png",
+        "screenshots/meeting-00-53-50.png",
+        "screenshots/meeting-00-54-25.png",
+        "screenshots/meeting-00-55-09.png",
+        "screenshots/meeting-00-55-15.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Flow-survey interface'; Next Steps",
+      "notes": null,
+      "discussion_timestamp": "00:53:22",
+      "on_screen": "Flow Survey builder. 00:53:10 list of flows; 00:53:29/00:55:09 Logic map view with question nodes and a properties panel; 00:53:50/00:54:25/00:55:15 Questions view with sections list (Employed/self-employed, In education, etc.) on the left.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C15",
+      "area": "Analytics – tab structure",
+      "proposed_change": "Organise Analytics into four tabs: 1) Overview, 2) Engagement, 3) Subject/Demographic, 4) Individual student. Move the separate Traffic Lights tab into Analytics as the 'Individual student' view.",
+      "context": "Mohammed: 'those would be the 4 tabs… traffic lights, that would all go under analytics… it should make it clear that these are the individual students.'",
+      "current_state": "Analytics has dashboards/metrics and 6 detailed percentages. Traffic lights is a separate tab.",
+      "what_needs_changing": "Rebuild the Analytics navigation into the four tabs and move Traffic Lights under Analytics as Individual student.",
+      "screenshots": [
+        "screenshots/meeting-00-34-04.png",
+        "screenshots/meeting-00-34-24.png",
+        "screenshots/meeting-00-39-40.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Analytics structure and engagement'",
+      "notes": null,
+      "discussion_timestamp": "00:34:04",
+      "on_screen": "Analytics dashboard (headline rates, cumulative funnel, completions by channel, per-flow summary). 00:39:40 Students page, which Mohammed said would change.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C16",
+      "area": "Analytics – Overview tab",
+      "proposed_change": "Overview is a snapshot for senior staff: engagement and response rate, plus the performance of each metric (progression, earnings, use of skills, performance), shown as visual indicators such as bubbles rather than a table. Leave subject highlights out.",
+      "context": "Mohammed referred to a 'second image' (a table mockup sent on Teams) as the basis for overview, 'but not as a table'. He first mentioned subjects significantly above/below benchmark, then said 'leave subjects out of it'.",
+      "current_state": "Current analytics overview.",
+      "what_needs_changing": "Build an Overview with engagement/response rate and per-metric performance indicators (bubble-style), with no subject highlights.",
+      "screenshots": [
+        "screenshots/meeting-01-03-30.png",
+        "screenshots/meeting-01-04-32.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript (end of call); Key Topics",
+      "notes": null,
+      "discussion_timestamp": "01:04:32",
+      "on_screen": "Analytics dashboard remained on screen. The overview mock-up image Mohammed referred to was in the Teams chat (11 Nov, around 1 AM), not on the shared screen, and is not in ClickUp.",
+      "screenshot_status": "matched_context"
+    },
+    {
+      "id": "C17",
+      "area": "Analytics – Engagement tab",
+      "proposed_change": "Keep engagement (participation in the survey) separate from performance (survey results). Count anyone who started as a response. Optionally show partial completion / completed key questions separately. Cut down the number of detailed engagement indicators.",
+      "context": "Mohammed: 'these 6 are too broken down… people don't want to look at 6 percentages.' A 5% engagement rate would make results meaningless.",
+      "current_state": "Six detailed engagement percentages, including 'not started' / 'not clicked' style indicators.",
+      "what_needs_changing": "Simplify the Engagement tab: response rate = started, optional partial-completion figure, fewer indicators.",
+      "screenshots": [
+        "screenshots/meeting-00-35-48.png",
+        "screenshots/meeting-00-36-40.png",
+        "screenshots/meeting-00-37-42.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Analytics structure and engagement'",
+      "notes": null,
+      "discussion_timestamp": "00:35:45",
+      "on_screen": "Analytics dashboard: six headline rate tiles (not sent/failed, delivered, read, clicked, partially completed, fully completed), cumulative funnel and completions by channel.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C18",
+      "area": "Analytics – Subject/Demographic tab",
+      "proposed_change": "Add a Subject/Demographic tab that compares subject performance with sector-wide (Cat 2) benchmarks for TEF and league tables, and flags subjects significantly below benchmark. Include demographic splits (ethnicity, IMD, gender, age) only where the provider supplies that data, e.g. via a side filter for subject/age/gender/ethnicity split. One combined tab is fine for now.",
+      "context": "Mohammed cautioned that results won't be directly comparable because the survey isn't at the 15-month point, so outcomes will generally be poorer. Demographic data depends on the provider. Chat history: 'we will ask for cah subject detail from provider'.",
+      "current_state": "No subject/demographic tab.",
+      "what_needs_changing": "Build the Subject/Demographic tab with benchmark comparison, below-benchmark flags, a comparability caveat, and optional demographic splits.",
+      "screenshots": [
+        "screenshots/meeting-00-38-20.png",
+        "screenshots/meeting-00-39-40.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Benchmarks and performance terminology'; Chat History",
+      "notes": null,
+      "discussion_timestamp": "00:38:24",
+      "on_screen": "Analytics dashboard (no subject/demographic tab exists yet); 00:39:40 Students page.",
+      "screenshot_status": "matched_context"
+    },
+    {
+      "id": "C19",
+      "area": "Analytics – Subject/Demographic tab columns and totals",
+      "proposed_change": "Add a column 'students needed to reach silver'. At the bottom of the table show four percentages: % of population progression red, % use of skills red, % earnings red, and % progression + 1 other indicator red at the same time.",
+      "context": "Chat History (SBD LONDON relaying Mohammed's request): 'ANALYTICS page can you pls create a tab like this… score would be score from our 9 month survey, benchmark would be last years published benchmark for that score'.",
+      "current_state": "Refers to a table mockup image ('like this') that isn't included in ClickUp.",
+      "what_needs_changing": "Add the 'students needed to reach silver' column and the four summary percentages under the subject table. Score = 9-month survey result; benchmark = last year's published benchmark.",
+      "screenshots": [],
+      "priority": null,
+      "source_location": "Chat History",
+      "notes": null,
+      "discussion_timestamp": null,
+      "on_screen": "Not shown in the meeting recording. This change comes from Mohammed's Teams chat message ('ANALYTICS page... 11th Nov 1am onwards'); the mock-up table screenshot was sent in Teams and is not in ClickUp.",
+      "screenshot_status": "not_on_screen"
+    },
+    {
+      "id": "C20",
+      "area": "Analytics – performance terminology",
+      "proposed_change": "For subject-level and overall performance, use TEF language (requires improvement, bronze, silver, gold) instead of red/amber/green.",
+      "context": "Mohammed: 'red, amber, green can mean different things to different institutions… depending on what the goal is.' TEF ratings are set by the OfS. Student-level can stay RAG.",
+      "current_state": "Red/amber/green used for performance.",
+      "what_needs_changing": "Switch subject and overall performance ratings to Requires improvement / Bronze / Silver / Gold.",
+      "screenshots": [
+        "screenshots/meeting-00-42-10.png",
+        "screenshots/meeting-00-42-40.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript; Key Topics 'Benchmarks and performance terminology'",
+      "notes": null,
+      "discussion_timestamp": "00:41:50",
+      "on_screen": "Traffic lights page: summary gauges (red/amber/green/not answered counts) and the per-student table with red/amber/green status.",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C21",
+      "area": "Analytics – individual student RAG percentages",
+      "proposed_change": "Show the individual-level red/amber/green percentages prominently (large).",
+      "context": "Mohammed: 'I would put the percent… red, amber, green… quite big as well. Um, because the percent is quite important.'",
+      "current_state": "Not stated.",
+      "what_needs_changing": "Increase the size/prominence of the RAG percentage figures in the individual-student view.",
+      "screenshots": [
+        "screenshots/meeting-00-41-40.png",
+        "screenshots/meeting-00-40-32.png"
+      ],
+      "priority": null,
+      "source_location": "Transcript",
+      "notes": null,
+      "discussion_timestamp": "00:41:24",
+      "on_screen": "Traffic lights page with the red/amber/green/not answered percentage gauges across the top (127, 238, 477, 958).",
+      "screenshot_status": "matched"
+    },
+    {
+      "id": "C22",
+      "area": "Traffic light page – table layout (Loom)",
+      "proposed_change": "Make the traffic light the first column, bold, with the whole cell coloured (e.g. red). By default show TEF only, with a filter to switch to league table or show both. Then columns: student ID, graduate name, course, 'timing' (purpose unclear), Reason, Suggested next action, and a separate column for other actions to consider. Keep the Advisor column and the existing per-person click-through, which allows logging communications.",
+      "context": "Loom 'Designing Traffic Light Views for Student Reviews' (9 Nov 2026), linked in Chat History with 'Review this video and changes here for the traffic - light page.' If filtered to TEF, the reason is the TEF reason only. If both are shown, give separate TEF and league-table reasons. The second light is the league-table RAG, not 'unilight'. Mohammed liked 'the bit at the top'.",
+      "current_state": "Existing traffic-light view shown in the Loom (not available as an image).",
+      "what_needs_changing": "Reorder and restyle the traffic-light table as described, add the TEF/league-table/both filter, split reasons by system, and add the suggested-next-action and other-actions columns.",
+      "screenshots": [
+        "screenshots/meeting-00-40-32.png",
+        "screenshots/meeting-00-43-20.png"
+      ],
+      "priority": null,
+      "source_location": "Loom transcript + Chat History",
+      "notes": null,
+      "discussion_timestamp": "00:40:01",
+      "on_screen": "Traffic lights page (current layout) was on screen while Mohammed said he had made a Loom video about it. The proposed layout itself is in the Loom, whose video could not be downloaded; only its captions are saved.",
+      "screenshot_status": "matched_context"
+    },
+    {
+      "id": "C23",
+      "area": "Traffic light page – TEF light breakdown (chat follow-up)",
+      "proposed_change": "Make clear why the TEF light is red, e.g. skills red and progression red. Show red/green for these 2 or 3 metrics (earnings undecided) as subsections of the TEF light, e.g. a box split into 3 parts, one per metric. Keep the reason text separate from that.",
+      "context": "Chat History, Mohammed: 'Another thing I'd add to this is to make the link clear…' This is the 'additional context' sent with the Loom, which he asked to be considered too.",
+      "current_state": "Single TEF traffic light.",
+      "what_needs_changing": "Add per-metric (skills, progression, possibly earnings) red/green subsections inside or beside the TEF light, with the reason text separate.",
+      "screenshots": [],
+      "priority": null,
+      "source_location": "Chat History; Transcript ('additional context in that same message')",
+      "notes": null,
+      "discussion_timestamp": null,
+      "on_screen": "Not discussed on screen during the call; raised in Mohammed's Teams chat message accompanying the Loom. The frame shows the Traffic lights page as it was during the call, for reference only.",
+      "screenshot_status": "not_on_screen",
+      "reference_screenshots": [
+        "screenshots/meeting-00-43-20.png"
+      ]
+    },
+    {
+      "id": "C24",
+      "area": "Traffic light page – indicator filter and interventions",
+      "proposed_change": "Allow filtering by indicator, and only show interventions for the selected indicator. Allow filtering by use of skills, earnings and progression to list students who need specific interventions (e.g. a shift in perception of use of skills).",
+      "context": "Chat History, Mohammed.",
+      "current_state": "Not stated.",
+      "what_needs_changing": "Add indicator filters (use of skills / earnings / progression) that also filter the interventions shown.",
+      "screenshots": [],
+      "priority": null,
+      "source_location": "Chat History",
+      "notes": null,
+      "discussion_timestamp": null,
+      "on_screen": "Not discussed on screen during the call; raised in Mohammed's Teams chat message. Reference frame (listed under reference_screenshots, not a matched screenshot): Traffic lights page as shown during the call.",
+      "screenshot_status": "not_on_screen",
+      "reference_screenshots": [
+        "screenshots/meeting-00-43-20.png"
+      ]
+    },
+    {
+      "id": "C25",
+      "area": "Traffic light page – TEF vs league table systems",
+      "proposed_change": "Don't offer both TEF and league-table traffic-light systems in this view, because it confuses things. Provide another simplified view that shows both, so users can see students who perform poorly in both.",
+      "context": "Chat History, Mohammed. This conflicts with the earlier Loom, which proposed a filter for TEF / league table / both in the same view. The later chat message appears to supersede it.",
+      "current_state": "Not stated.",
+      "what_needs_changing": "Keep this traffic-light view TEF-only (or one system), and add a separate simplified combined view for students red in both TEF and league tables.",
+      "screenshots": [],
+      "priority": null,
+      "source_location": "Chat History",
+      "notes": "Conflicts with the earlier Loom proposal (see open_questions).",
+      "discussion_timestamp": null,
+      "on_screen": "Not discussed on screen during the call; raised in Mohammed's Teams chat message. Reference frame (listed under reference_screenshots, not a matched screenshot): Traffic lights page as shown during the call.",
+      "screenshot_status": "not_on_screen",
+      "reference_screenshots": [
+        "screenshots/meeting-00-43-20.png"
+      ]
+    },
+    {
+      "id": "C26",
+      "area": "Traffic light page – 'looking for work' reasons",
+      "proposed_change": "Split 'looking for work' into: 'looking for work and struggling to get interviews' and 'looking for work and struggling to get offers following an interview'.",
+      "context": "Chat History, Mohammed.",
+      "current_state": "Single 'looking for work' reason.",
+      "what_needs_changing": "Replace the 'looking for work' reason with the two more specific reasons.",
+      "screenshots": [],
+      "priority": null,
+      "source_location": "Chat History",
+      "notes": null,
+      "discussion_timestamp": null,
+      "on_screen": "Not discussed on screen during the call; raised in Mohammed's Teams chat message. Reference frame (listed under reference_screenshots, not a matched screenshot): Traffic lights page as shown during the call.",
+      "screenshot_status": "not_on_screen",
+      "reference_screenshots": [
+        "screenshots/meeting-00-43-20.png"
+      ]
+    },
+    {
+      "id": "C27",
+      "area": "Campaign setup – question flow",
+      "proposed_change": "Make 'question flow' the main element of campaign setup. Highlight questions that inform TEF in one colour and questions that inform league tables in another. Allow questions to be removed from or added to the flow. Give titles short character limits.",
+      "context": "Chat History: 'so summary of whats needed: when setting up a campaign, main thing is question flow…'",
+      "current_state": "Not stated.",
+      "what_needs_changing": "Build a question-flow step with TEF/league-table colour coding, add/remove questions, and short title limits.",
+      "screenshots": [],
+      "priority": null,
+      "source_location": "Chat History",
+      "notes": null,
+      "discussion_timestamp": null,
+      "on_screen": "Not discussed on screen during the call; raised in the Teams chat summary of campaign setup changes. No related screen was shared.",
+      "screenshot_status": "not_on_screen"
+    },
+    {
+      "id": "C28",
+      "area": "Campaign setup – purpose and targets",
+      "proposed_change": "Ask 'What are you wanting to use this for?' with multi-select TEF / League tables. All questions are still included either way, but the answer lets analysis be tailored. Don't set a completion-rate target. Allow optional targets for progression and use of skills, showing the existing benchmark, noting that this is silver level, and adding a caveat that the score is heavily influenced by subject composition.",
+      "context": "Chat History summary.",
+      "current_state": "Not stated.",
+      "what_needs_changing": "Add the purpose multi-select. Remove any completion-rate target. Add optional progression and use-of-skills targets with benchmark, silver-level note and subject-composition caveat.",
+      "screenshots": [],
+      "priority": null,
+      "source_location": "Chat History",
+      "notes": null,
+      "discussion_timestamp": null,
+      "on_screen": "Not discussed on screen during the call; raised in the Teams chat summary. Reference frame (listed under reference_screenshots, not a matched screenshot)s: campaign setup 'Goals' step ('What this campaign is for') shown at 00:55:50 and 01:01:00, which is the closest related screen.",
+      "screenshot_status": "not_on_screen",
+      "reference_screenshots": [
+        "screenshots/meeting-00-55-50.png",
+        "screenshots/meeting-01-01-00.png"
+      ]
+    },
+    {
+      "id": "C29",
+      "area": "Campaign setup – client data file guidance",
+      "proposed_change": "List the fields needed from clients in the data file, in the guidance: Student ID; HESA SID/HUSID; Phone number; Taught or registered student?; Domicile; Email; Course Mode (PT/FT); Course Level (detailed, e.g. first-degree, preferred, otherwise UG/PG); Course name; CAH2 subject (if available; the subject tab needs this).",
+      "context": "Chat History summary: 'Fields we need from clients in data file (need to go in guidance)'.",
+      "current_state": "Not stated.",
+      "what_needs_changing": "Add these required/optional fields to the data-file upload guidance.",
+      "screenshots": [],
+      "priority": null,
+      "source_location": "Chat History",
+      "notes": null,
+      "discussion_timestamp": null,
+      "on_screen": "Not discussed on screen during the call; raised in the Teams chat summary (client data file fields for guidance). No related screen was shared.",
+      "screenshot_status": "not_on_screen"
+    },
+    {
+      "id": "C30",
+      "area": "After campaign concluded (truncated)",
+      "proposed_change": "The chat message continues 'Once campaign is concluded:' but the text ends there.",
+      "context": "The last Chat History entry is cut off in the ClickUp doc.",
+      "current_state": null,
+      "what_needs_changing": "Unknown. The rest of this message needs to be recovered (e.g. from the Teams chat).",
+      "screenshots": [],
+      "priority": null,
+      "source_location": "Chat History (end)",
+      "notes": "Source text truncated.",
+      "discussion_timestamp": null,
+      "on_screen": "Not shown. The Teams chat text is cut off after 'Once campaign is concluded:'.",
+      "screenshot_status": "not_on_screen"
+    },
+    {
+      "id": "C31",
+      "area": "Overall – implement captured changes",
+      "proposed_change": "Implement the changes captured by AI during the meeting, plus the changes suggested in the Loom and its accompanying message, so Mohammed can review an amended product.",
+      "context": "Mohammed will scrutinise the updated product once these changes and 'the changes made by TGC Ewan' are implemented. He'll then get careers managers (Benedict, UEL contact if on board, Reading contact, Kevin Campbell-Corn) to review.",
+      "current_state": null,
+      "what_needs_changing": "Umbrella action covering the items above.",
+      "screenshots": [
+        "screenshots/meeting-01-00-20.png",
+        "screenshots/meeting-01-05-56.png"
+      ],
+      "priority": null,
+      "source_location": "Next Steps; Key Topics 'Revision and review sequence'",
+      "notes": null,
+      "discussion_timestamp": "01:00:30",
+      "on_screen": "Campaign setup 'Goals' step at 01:00:20, then the Analytics dashboard at the end of the call, when Mohammed asked for the AI-captured changes and the Loom changes to be implemented.",
+      "screenshot_status": "matched_context"
+    }
+  ],
+  "open_questions": [
+    "The artifact's own rendered content could not be read (Brain returned content: null). The changes come from the parent meeting doc of the same name. If the artifact shows something different (e.g. an AI-built summary or mockups), Euan should export it or paste/screenshot it so it can be checked.",
+    "No screenshots are available. The Teams mockup images (subject/demographic table, overview image) and the Loom visuals aren't in ClickUp.",
+    "Traffic-light TEF/league-table toggle: the Loom (9 Nov) proposes a filter for TEF / league table / both in the same view, but the later chat message says not to offer both systems there and to make a separate simplified combined view. Which one applies?",
+    "The 'timing' column in the Loom table: Mohammed said he didn't know what it was for and wanted to discuss it further.",
+    "Earnings: Mohammed wasn't sure yet whether to include earnings as a TEF-light subsection ('need to look at data further').",
+    "Graduate identity verification: several methods were discussed and none was chosen. Photo ID as a last resort was disputed.",
+    "Flows/Campaigns navigation: no final design was agreed. Mohammed proposed one Outreach tab with a survey vs one-off message choice.",
+    "The last Chat History message ends mid-way at 'Once campaign is concluded:'. The remainder is missing from the doc.",
+    "Mohammed asked for changes suggested in the Loom and 'additional context' to be made, but said the overlap with the meeting changes wasn't specified.",
+    "Mohammed said he has more changes to suggest once a 'functionality to mark changes' is added, and will give detailed page-by-page feedback after the current changes are implemented.",
+    "The hosted survey free-text question: Mohammed said 'I wouldn't have that' / 'I wouldn't have options for that'. It's unclear what he meant, so no change was recorded."
+  ]
+}

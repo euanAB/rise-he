@@ -49,33 +49,26 @@ export const PORTAL_NAV: NavItem[] = [
     group: "Insight",
     description: "Key rates across campaigns.",
     children: [
-      { slug: "", label: "Dashboards", description: "Campaign progress, and how each rate is counted." },
-      { slug: "metrics", label: "Metrics", description: "Early proxies for progression, skills use and earnings. Each one is labelled as a proxy." },
-      { slug: "benchmarks", label: "Benchmarks", description: "Comparators with a source. An illustrative figure stays labelled as illustrative." },
-      { slug: "deliverability", label: "Deliverability", description: "Sent, delivered and failed, by channel. A missing read receipt is unknown, not unread." },
-      { slug: "custom", label: "Custom reports", description: "Saved cuts of the metric layer." },
+      { slug: "", label: "Overview", description: "Response rate, progression, use of skills and earnings. Overall ratings stay pending until the rules are agreed." },
+      { slug: "engagement", label: "Engagement", description: "Who started, who is part-way and who has finished. Anyone who started counts as a response." },
+      { slug: "subjects", label: "Subject and demographic", description: "Each CAH2 subject against its benchmark, with demographic splits when the university sends them." },
+      { slug: "students", label: "Individual students", description: "Support signals for each graduate. A light is not an official TEF grade or a league rank." },
     ],
   },
   {
     href: "/students",
-    label: "Students",
+    label: "Profiles",
     icon: "students",
     group: "Insight",
-    description: "Lists a campaign can send to, and every stored graduate.",
+    description: "Every stored student, and the lists you send to.",
     children: [
-      { slug: "", label: "Lists", description: "Lists a campaign can send to. Each list has its own allowance on the example plan." },
-      { slug: "all", href: "/profiles", label: "All students", description: "Every stored graduate. Storage is not the send cap." },
-      { slug: "upload", label: "Upload", description: "Upload a file, name the list, then set the Jisc window and the last date of allowed contact." },
-      { slug: "linking", label: "Student linking", description: "Possible duplicates, reviewed by a person. Names are never merged on their own." },
+      { slug: "all", href: "/profiles", label: "All profiles", description: "Every stored student. Storage is not the send cap." },
+      { slug: "", label: "Lists", description: "Groups made from conditions or a file. Send to them, or leave them out." },
+      { slug: "upload", label: "Upload contacts", description: "Upload a file, name the list, then set the Jisc window and the last date of allowed contact." },
+      { slug: "linking", label: "Matching records", description: "Possible duplicates, reviewed by a person. Names are never merged on their own." },
       { slug: "live", label: "Live connection", description: "A live link to the student records system is not agreed yet. Use a file until it is." },
+      { slug: "graduate-outcomes", label: "Graduate Outcomes", description: "When the official survey contacts each group, and who it cannot reach yet." },
     ],
-  },
-  {
-    href: "/traffic-lights",
-    label: "Traffic lights",
-    icon: "traffic",
-    group: "Insight",
-    description: "Support signals for each graduate. A light is not an official TEF grade or a league rank.",
   },
   {
     href: "/goals",
@@ -85,22 +78,20 @@ export const PORTAL_NAV: NavItem[] = [
     description: "Institution objectives. A target on this page is not an official TEF result.",
   },
   {
-    href: "/flows",
-    label: "Flows",
-    icon: "flows",
-    group: "Action",
-    description: "Triggered sequences and the Flow Survey check-in. Opening a flow does not send anything.",
-    children: [
-      { slug: "", label: "Flows", description: "Triggered sequences. A flow may start or chase a Flow Survey. It never sends the survey link." },
-      { slug: "surveys", label: "Flow Survey", description: "The check-in list. Complete, part-way and Jisc ready live here." },
-    ],
-  },
-  {
-    href: "/campaigns",
-    label: "Campaigns",
+    href: "/outreach",
+    label: "Outreach",
     icon: "campaigns",
     group: "Action",
-    description: "Omnichannel sends. Opening a campaign does not send anything.",
+    description: "Surveys, one-off messages and automated flows. Opening one does not send anything.",
+    children: [
+      { slug: "", label: "Start", description: "Choose a survey or a one-off message, then new or follow-up." },
+      { slug: "build", href: "/flows/library", label: "Build surveys", description: "Saved surveys to use again. Building one never sends it." },
+      { slug: "send-survey", label: "Send a survey", description: "Choose who, which survey and how often to remind them, with a live preview. This makes a draft." },
+      { slug: "surveys", href: "/flows/surveys", label: "Send surveys", description: "The check-in list. Complete, part-way and Jisc ready live here." },
+      { slug: "messages", href: "/campaigns", label: "One-off messages", description: "Omnichannel sends. Opening one does not send anything." },
+      { slug: "flows", href: "/flows", label: "Automated flows", description: "Triggered sequences. A flow may start or chase a survey. It never sends the survey link." },
+      { slug: "rewards", label: "Rewards", description: "What students get for finishing a survey, and who is waiting for theirs." },
+    ],
   },
   {
     href: "/careers",
@@ -109,7 +100,8 @@ export const PORTAL_NAV: NavItem[] = [
     group: "Action",
     description: "The adviser workspace.",
     children: [
-      { slug: "", label: "Overview", description: "Today's agenda, and the shared two-week calendar." },
+      { slug: "", label: "My work", description: "Tasks, call backs, follow-ups and the calendar for the team." },
+      { slug: "advisers", label: "Advisers", description: "Each adviser's caseload, tasks, calendar and history. Workload is not a performance score." },
       { slug: "cases", label: "Case manager", description: "The queue as a board, a list, everyone, or a calendar." },
       { slug: "schedule", label: "Schedule", description: "The team week." },
       { slug: "caseload", label: "Caseload", description: "Graduates assigned to an adviser, and the unassigned queue." },
@@ -129,10 +121,10 @@ export const PORTAL_NAV: NavItem[] = [
   },
   {
     href: "/hosted-page",
-    label: "Branded page",
+    label: "Student portal",
     icon: "hosted",
     group: "Action",
-    description: "The survey page graduates see, and the branding around it.",
+    description: "Edit what students see when they sign in, and preview it as any student.",
   },
   {
     href: "/notifications",
@@ -158,6 +150,8 @@ export const PORTAL_NAV: NavItem[] = [
       { slug: "institution", label: "Institution", description: "The university name, UKPRN and timezone." },
       { slug: "users", label: "Users & roles", description: "Who can sign in, and the 90-day lock. The lock cannot be switched off." },
       { slug: "cohorts", label: "Cohorts & timing", description: "A rollup of each list's Jisc window. Edit the dates on the list." },
+      { slug: "benchmarks", label: "Benchmarks", description: "The published figures your scores are compared with, by subject." },
+      { slug: "reminders", label: "Reminders", description: "Reminder plans, pauses, limits and what happens when a student opens, replies or goes quiet." },
       { slug: "branding", label: "Branding & domain", description: "Logo, survey domain and the branded page look." },
       { slug: "security", label: "Security & SSO", description: "Single sign-on and sign-in rules." },
       { slug: "data", label: "Data & GDPR", description: "Consent, retention and subject-access requests." },
@@ -183,8 +177,8 @@ export const METRIC_IDS = ["progression", "skills", "fit", "salary", "response",
 
 export const BUILDER_STEPS: NavChild[] = [
   { slug: "", label: "Setup guide", description: "Six steps before anything can be approved." },
-  { slug: "goals", label: "Goals", description: "University objectives this Flow Survey is measured against." },
-  { slug: "flow", label: "Flow", description: "The journey from invite to thank-you." },
+  { slug: "goals", label: "Audience and purpose", description: "Who the survey reaches, on which channels, and what it is for." },
+  { slug: "flow", label: "Questions", description: "The questions, the paths between them and the messages." },
   { slug: "logic", label: "Survey logic", description: "Which questions are asked, and when." },
   { slug: "schedule", label: "Schedule", description: "Dates computed from the Jisc window." },
   { slug: "preview", label: "Preview", description: "The survey as a named graduate would see it." },
@@ -194,7 +188,7 @@ export const BUILDER_STEPS: NavChild[] = [
 
 export const REPORT_TABS: NavChild[] = [
   { slug: "", label: "Summary", description: "Completion and where answers were given." },
-  { slug: "people", label: "People", description: "Graduates in this Flow Survey." },
+  { slug: "people", label: "People", description: "Graduates in this survey." },
   { slug: "results", label: "Results", description: "Answers to the questions that were asked." },
   { slug: "responses", label: "Responses", description: "Individual answers, with their origin." },
   { slug: "final", label: "Final report", description: "A draft narrative. It is not an official TEF statement." },
@@ -205,6 +199,7 @@ export const GRADUATE_TABS: NavChild[] = [
   { slug: "responses", label: "Responses", description: "Answers, each with where it was given." },
   { slug: "progress", label: "Survey progress", description: "How far through the applicable questions." },
   { slug: "messages", label: "Messages", description: "The one-to-one thread, when there is one." },
+  { slug: "overview", label: "Overview", description: "Account, contact details, lists, messages, sign-ins and the data held on this person." },
   { slug: "audit", label: "Audit", description: "Append-only events on this record." },
 ]
 
@@ -269,7 +264,7 @@ export function resolveMetricId(id: string) {
 export function portalPaths() {
   const campaignId = "c25"
   const graduateId = "amara"
-  const paths = ["/", "/traffic-lights", "/goals", "/flows", "/flows/surveys", "/campaigns", "/campaigns/dropin", "/campaigns/dropin/report", "/campaigns/event-reminder", "/flows/jisc-date", "/flows/clicked-noreply", "/inbox", "/hosted-page", "/notifications", "/support"]
+  const paths = ["/", "/analytics/metrics", "/analytics/deliverability", "/analytics/custom", "/goals", "/flows", "/flows/library/lib-he", "/flows/library/lib-he/preview", "/flows/library/lib-he/uses", "/flows/surveys", "/campaigns", "/campaigns/dropin", "/campaigns/dropin/report", "/campaigns/event-reminder", "/flows/jisc-date", "/flows/clicked-noreply", "/inbox", "/hosted-page", "/notifications", "/support"]
   for (const item of PORTAL_NAV) {
     if (!item.children) continue
     for (const child of item.children) paths.push(childHref(item, child))
@@ -279,7 +274,7 @@ export function portalPaths() {
   for (const tab of REPORT_TABS) paths.push(reportHref(campaignId, tab.slug))
   for (const tab of GRADUATE_TABS) paths.push(graduateHref(graduateId, tab.slug))
   for (const section of ACCOUNT_SECTIONS) paths.push(accountHref(section.slug))
-  paths.push("/careers/phone/joel", "/inbox/amara", "/students/lists/l1", "/students/lists/l1/settings")
+  paths.push("/careers/phone/joel", "/inbox/amara", "/students/lists/new", "/students/lists/l1", "/students/lists/l1/report", "/students/lists/l1/edit", "/students/lists/l1/settings", "/careers/advisers/jas-patel")
   return [...new Set(paths)]
 }
 
@@ -290,6 +285,7 @@ export function itemHref(item: NavItem) {
 
 export function isItemActive(item: NavItem, pathname: string) {
   if (item.href === "/") return pathname === "/"
+  if (item.children?.some((child) => child.href && (pathname === child.href || pathname.startsWith(`${child.href}/`)))) return true
   return pathname === item.href || pathname.startsWith(`${item.href}/`)
 }
 
