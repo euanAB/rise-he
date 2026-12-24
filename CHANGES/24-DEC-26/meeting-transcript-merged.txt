@@ -1,0 +1,941 @@
+# Timed transcript of 'Meeting - 12-24-2026.mp4' (automatic speech recognition; times are offsets in the recording)
+# 00:00-12:00 from a separate pass without voice-activity filtering, because the main pass skipped the quiet opening
+01:00 I don't know, I don't know, I have TGC.
+01:03 Can you hear me?
+02:30 new follow-up for us.
+02:35 Okay, perfect. I,
+02:40 I
+04:00 We can maybe say, default,
+04:20 I would put the cost!
+04:27 I would put the this
+05:09 Okay, what do you think about the, sliders option?
+05:16 Whereas like...,, so frequency of reminders and maximum number of reminders for any individual.
+05:27 So on how often should we remind them of a
+05:29 them, have?
+05:30 Yes, there will be two questions.
+05:40 There wouldn't be a big thing saying how often should we remind them?
+05:46 every two weeks every three weeks or every two three days
+05:51 however, maximum number of reminders
+05:54 as well.
+05:58 Okay, what happens when you press your wrong?
+06:06 Okay, yeah.
+06:08 ,,-,
+06:38 of four times. Or, I would say once every week for a maximum of four times or whatever.
+06:46 And they could then slide that if they want. If they, we would make it very easy to say if itt happens
+06:55 move on. These are the recommended settings that balance cost versus
+07:03 cost versus cost versus value, let's move on.
+07:06 Or they could choose to
+07:32 Yeah, yeah. Frequency of reminders, maximum number of reminders. And then they would have
+07:46 a, what is it called, they can also put a maximum budget in there. And if the maximum budget
+08:00 seems unfeasible.
+08:02 The
+09:30 Obviously the logic behind it
+09:33 can figure out after.
+09:38 So, slider for the main,
+09:41 you're on, do you want to change the way it looks
+09:44 a little bit, make it easier,
+09:45 give it more variables.
+09:49 So, sliders will replace everything because
+09:53 one that you want to customize and go in there.
+09:56 Okay, so like they actually
+10:00 actually want to do day 2 this, day 4 that.
+10:03 Yeah, because some people, some people
+10:05 they're
+10:18 Yes, day by day scheduling.
+10:24 So it could be like, do
+10:29 I do want to do it by frequency and max.
+10:33 So the default should be the sliders.
+10:37 But then there, it should be a little button saying,
+10:40 you likeieve to set up your own schedule for the campaign.
+11:16 Yeah, but We, but I would say most people will go to
+11:22 that level with the, they might do that with scheduling with specific messages, but not like,
+11:30 . on.
+11:31 They don't really care what day things go out.
+11:33 They don't really care what day things go out.
+11:34 They don't really care what day things go out.
+11:46 like that button shouldn't be prominent. It shouldn't be in your end. You're sure you're
+11:53 very, very much optional.
+11:56 And yeah, definitely.
+12:02 as well. So we know not to. So after that max budget, we no longer send any reminders.
+12:09 But I think you can come in later. I think that's all.
+12:16 Other budget. I believe so. But I would put that here because this very much relates to the budget.
+12:24 Quite important, right? Yeah, this very much relates to the budget. So normally the campaigns
+12:31 on like Facebook and LinkedIn or whatever, it'll say or Google ads even, it'll say set a minimum
+12:37 budget and send their maximum budget. We'll just do a maximum budget for the meantime.
+12:43 Yeah, well, yeah, I really think maximum budget because it is a maximum budget.
+12:50 I mean, we're not allowed to go over that.
+12:53 Maximum budget. Yeah, I mean, you can't go over. But then if if they've set a frequency
+12:57 or they've selected something that will go over that budget, it will prompt them.
+13:00 It'll say just to let you know, you risk potentially going over the budget.
+13:05 But bearing in mind, they can be charged the minimum or the maximum.
+13:09 I would say don't put don't write maximum budget.
+13:15 But budget, right? And then what we do, what we do is we have a thing that says,
+13:27 was it called? So the rule is, we go by their frequency.
+13:36 But if it's unusual, we'd flag it beforehand and they would change it to a line and we'd have
+13:44 basically make sure that they kind of align.
+13:48 But then the rule is, we go by their frequencies for every for all the students,
+13:56 the whole scheduling thing.
+13:58 But the moment the budget is reached, we stop sending reminders.
+14:04 But the budget could still be surpassed by those reminded students engaging with us
+14:14 and us therefore responding back to them with the next stage.
+14:20 Does that make sense? Because that's out of our control.
+14:24 Yeah.
+14:26 So then we say, what's your maximum budget?
+14:30 We will stop sending reminders after this budget has been reached.
+14:36 I would do as well as allow them to customize the methods for frequency.
+14:43 Because some of them might be like, it's not worth using resources for phone calls,
+15:00 but it's for email, WhatsApp, SMS, course of page and whatever.
+15:06 Okay. Yeah, that makes sense.
+15:12 But yeah, sorry, just following on from a thought that I had.
+15:23 So they would, sorry, I completely forgot.
+15:31 So it's basically, they had a budget.
+15:35 And basically, we wouldn't send them any outreach, but yeah, I can't remember what I was going to say after that, but it'll come back to me anyway.
+15:48 Okay. So I think just having those two sliders, a budget there with a caveat saying,
+15:58 we won't send any reminders after this.
+16:01 Oh yeah. That's what it was.
+16:02 The first that was the campaign will end, will automatically end either at the
+16:09 the, what was it called, the fixed period of fixed period that we've set, which is default six weeks,
+16:19 or we can make it eight weeks, but I don't know, maybe six weeks is good.
+16:24 So for campaigning, sometimes it can be ongoing as well.
+16:27 So you can have a start day, which is normally fixed, but you can have an ongoing,
+16:34 Yeah, so obviously that's customizable.
+16:35 So our default would be six weeks.
+16:37 They can do ongoing or they could do short toward, but the campaign will also for the for the fixed campaigns.
+16:48 So it will also stop automatically seven days after the budget has been reached, regardless of when that is.
+16:58 So the campaign will, will have to conclude seven days, after the budget has been reached, regardless of when the budget has been reached, regardless of when that it is.
+17:10 Right. Okay.
+17:12 Yeah.
+17:14 Because if they've got a short budget,
+17:16 If they've got a short budget,, it's the end of the year.
+17:18 If they've got a short budget,
+17:20 on a constant.
+17:21 I don't want to start it up again.
+17:27 Then we would ultimately advise for them to put the maximum budget in from the very start
+17:36 because we'd say that it's it may not reach it's probably not going to.
+17:43 Well, it may not reach a maximum budget, but at least that gives us more leg room to
+17:48 play with and maximize engagement.
+17:51 Yeah.
+17:52 But what we can do, is we can give
+17:58 when the maximum budget is reached, we can give them an email saying,
+18:02 Do you want to top up?
+18:06 Do you want to like increase the maximum budget?
+18:12 Or when it gets to normally about 70%, it would say or 80% is a heads up.
+18:18 But the thing is that budget should be maximum 748 pounds.
+18:28 that's THE maximum budget.
+18:31 Yeah, but obviously our pricing would be a lot higher than this.
+18:36 Yeah.
+18:38 Yeah, but ultimately,
+18:45 yeah, so whatever the maximum is, they can go above
+18:49 that maximum budget anyway.
+18:53 But yeah, so once it gets to like 70% or let's say 80%,
+19:00 then they'll say they'll have the option to either increase the maximum budget
+19:05 or the campaign will conclude seven days after the maximum budget has been
+19:11 reached to also allow.
+19:19 And reminders will conclude will stop being sent once the maximum budget has been reached,
+19:27 but that seven day period is basically to
+19:29 allow graduates to respond to existing reminders and existing messages.
+19:36 Which will also accrue a accrue cost above the maximum budget but be minimal.
+19:47 Yeah.
+19:49 What flexibility with their campaign pricing and the maximum price to give them
+19:53 more visibility of transparent safer pricing for their campaign, right?
+19:59 What percent I should say?
+20:02 Yeah, it'll be percent.
+20:05 But yeah, so does that make sense?
+20:09 Yeah, I'm just I'm just speaking because I know that it's transcribing.
+20:13 Yeah, go ahead.
+20:15 Think where the example cost is at the top.
+20:18 I've a tool tip next to it that when you hover over it, it will break it down.
+20:24 Okay, yeah, definitely.
+20:28 And maybe for the maximum budget, we so the bit where it says maximum budget,
+20:38 we put the game brackets, maximum budget bracket, the maximum cost of this campaign will be X.
+20:47 Okay, now what if they decide, oh, hang on a minute, we found one somewhere.
+20:52 They want to change the frequency of mid campaign.
+20:55 They need to be able to do that, right?
+20:57 And be able to object the budget midway through.
+21:01 No, it's the same common.
+21:06 I'm going to say not to income.
+21:08 No, but it should really that should really be for future campaigns.
+21:13 Yes, they can, but most people would just say, okay, there's extra income.
+21:17 Let's put it into the next campaign.
+21:21 But if you want to get if you want to have that option, sure, there's no reason why not.
+21:26 The more flexibility.
+21:28 Yeah, I know that we do it all the time.
+21:31 Yeah, it's like, oh, hang on a minute, this sale has done better than we thought it would be.
+21:35 You know what, but, but throw an extra eight equidit for another 158.
+21:40 You know what I mean?
+21:41 So I give them the options to spend money isn't a bad thing.
+21:44 Yeah, so going to an option to increase the maximum budget seems fine.
+21:50 But in terms of altering the frequency and things like that,
+21:54 if that can be done easily in the back end in terms of doing that, that's fine.
+22:01 I have no problem with that as long as it doesn't overwhelm.
+22:07 It shouldn't be like in your face or thing.
+22:11 It should just be like an option that people are aware of.
+22:15 Yeah, I don't think it needs to be a prominent piece of information that they know that they could alter the campaign.
+22:23 Rules and stuff halfway through.
+22:27 It's useful piece of information to know.
+22:31 I guess.
+22:34 And also it's the more flexibility, the better, right?
+22:39 So yeah, if it's very much optional, but if it's a
+22:42 a way to do that, then definitely.
+22:50 Yeah, and the maximum here should be the maximum of both sliders are pushed to the limit.
+23:00 And also everyone will actually know.
+23:04 Sorry, the maximum is based on the sliders.
+23:07 But yeah, it should be based on like everyone answering every possible question there is
+23:12 is on WhatsApp or the most expensive way.
+23:18 Okay, so I think we've got a good idea of this.
+23:23 So your own definition not be a big button here should be like a small thing here in small writing saying.
+23:33 The mind of a frequency or not quite frequency because then they can think, isn't this customizing reminder frequency, but it'd be like.
+23:47 Set your own day today.
+23:54 Or something that I guess we can think of the exact wording later, but maybe like a day individual day reminder schedule something like that.
+24:18 Yeah, I know you're saying that.
+24:20 Shedding comes later so that might confuse things but reminder schedule is different from maybe.
+24:28 Because ultimately.
+24:30 You have the reminder schedule but then later on they could set what goes in that.
+24:36 And then maybe we'll have like.
+24:39 Later on whatever they customize here if they said three six nine 12 then that will have what do you understand day three six nine 12.
+24:48 Does that make a sense a so it could be like yeah yeah so it could be like okay.
+24:59 Customized create a more tailored day.
+25:05 Love individual day reminder schedule something something like that but obviously like the wording we can think of later.
+25:15 Okay, let's go on to.
+25:19 Engagement now.
+25:22 Steady page and then your own.
+25:25 Sorry, where was it?
+25:30 No, where was I?
+25:34 Overview, no, where was I?
+25:38 Oh yeah, I could.
+25:39 I'm planning to come in offer award.
+25:46 Optional.
+25:50 I would also put a bigger voucher draw.
+25:55 Like no word or custom.
+26:01 Yeah, you've got custom here.
+26:05 I found coffee voucher.
+26:08 50 pounds shopping voucher draw.
+26:12 You could even put a slider here saying no reward or they can have a slider saying what value of the voucher would be and then that would come out of their budget and would send the voucher.
+26:32 So another revenue will be potential even if it's later on.
+26:37 Basically, they can say, oh, we want to get five five pound vouchers.
+26:44 We'll get commission off them vouchers if you use a platform or portal.
+26:49 Yeah, good to.
+26:51 So I guess once we're a little bit bigger.
+26:53 Yeah.
+26:59 Yeah.
+27:04 Can I just mute for a couple minutes?
+27:07 Just give me one second.
+27:25 Oh, it's fine.
+27:26 I was just calling back my dad because he was calling me.
+27:29 But yeah, he didn't answer.
+27:34 Yeah, no, that's fine.
+27:35 He might call me back.
+27:37 So I might take it.
+27:39 But yeah, I guess we can do a, we can have an option no reward voucher to first X number, voucher to every, no, actually not everyone to finish voucher to first X number or finish.
+28:00 Vout prize draw voucher.
+28:04 And then if they click voucher to first X number finish then they can have like what's the value of the vouches slide 0 to 50 to first X number.
+28:18 They can have that slider there as well.
+28:21 as well how many people would get that and then they would come up with the total cost of that
+28:30 next to it or if it's like this then they would just
+28:30 or if it's then
+28:35 oh, oh, you know I would have two sliders saying, the value of the voucher or and how many winners random selected
+28:46 they'll be something like that. Yeah, are you there? Sorry I can't see.
+32:14 Hi sorry I'm back, you saw with me huh? I think you've muted or you stuck to a
+37:01 I'm back. Well, you okay? Yeah, yeah, I'm just dealing with my son.
+37:13 Yeah, did you say anything? Huh? You said I was dealing.
+37:22 Dealing with my son I said. No, no, but do you say I was to him?
+37:26 No, I used to but he doesn't like he he doesn't see that as like he doesn't know that that's something
+37:36 like so I go I just go really like actually and then he could tell by the tone that that's
+37:47 bad and then sometimes he listens sometimes he doesn't.
+37:51 What do you do with another snan?
+37:55 Um, I think is he can't really discipline him at this stage like you just take him away
+38:00 all from whatever danger and then if he's not listening then you just take him away like he's
+38:07 not he doesn't really have that understanding of right or wrong in it but sometimes yeah.
+38:16 Yeah, but sometimes he actually does listen at the stage. 11 months old.
+38:23 There's a TV show that I think you should watch with your wife. I don't think if you watch TV together
+38:27 on that, that's something you do or not. We do watch like programs and stuff but not live TV.
+38:34 Watch the Secret Life of Five-Year-Olds. It'll be very very insightful to you.
+38:40 Secret Life of Five-Year-Olds. Let me text that to my wife so I don't forget.
+38:46 It's quite funny. You know what? I think even those are the family we used to watch it and it's so
+38:53 eye-opening. Obviously your son maybe not, maybe he might not go into like a public setting
+38:59 but still it's the same principles. Yeah. Okay, yeah I just said her. Okay that's really interesting.
+39:12 Um, TGCU and you can ignore this conversation. That's not...
+39:24 Okay, yeah so I think we're left off with this reward but I really like it.
+39:31 Obviously we should have like flexibility rather than have like a new reward for every
+39:37 different amount. What we do is we have like no reward and first of all
+39:45 like we have the choice between random selection. So no reward, random selection voucher,
+39:55 voucher to first X number. I'm not sure how this works. Press new reward
+40:05 because this will be institutional based because some institutions will be like
+40:09 yeah we do this, this, this and it was a bit like, you
+40:12 you know, we can afford to do that. So this will be there.
+40:16 I think we can facilitate on the system.
+40:20 Um, but what would also add here is variables for the people it do.
+40:26 They give them a word.
+40:28 For example, they can choose the variables I let's say that only the people that come
+40:36 back green will qualify for the reward or only people that come back as, you know,
+40:41 select the variables of people that can the entire to the reward.
+40:47 Okay, it seems a bit discriminatory but like...
+40:51 I mean it is but it's up to them if they choose that option or not.
+40:58 Just because we facilitate it doesn't mean that they have to do it.
+41:02 so I think it would look bad on us if it's something new facility.
+41:07 I think yeah for it's, yeah for now.
+41:10 So it's like okay, so they respond is more favourable.
+41:13 So is it going to give them a little bribe in it?
+41:16 Well, I think that's the reality of how it works anyway.
+41:18 Oh yeah, but nobody's going to admit that.
+41:21 Yeah, so um, but I think scrap the new reward thing.
+41:30 We have...
+41:31 How do you add their rewards?
+41:33 But they could set the settings of the reward.
+41:39 Okay, let's say that they've come up with a new one and they need to set the
+41:41 awkward life.
+41:44 Where did they sell that?
+41:46 Okay, yeah fair enough they could do that.
+41:48 But this these options what I would do I would have no reward.
+41:55 So reward, reward to first X graduates who finish and reward random prize draw.
+42:15 Yeah, so first they need to choose a reward and then they need to choose.
+42:19 The, we'll call it the qualification.
+42:25 Sorry the people that qualify for the reward.
+42:28 Yeah, so like either way it should look like this.
+42:31 It could even be what's okay.
+42:38 Do you know when the organisation logs in for the first time they won't see this.
+42:42 They'll have to add new reward.
+42:44 They won't see this.
+42:45 That would depend on it gets saved.
+42:48 This is a very fair institution.
+42:51 It depends on the reward that they set for them.
+42:54 Yeah, okay that makes sense.
+42:55 Okay, so new reward.
+42:56 So what we would do is in the new reward we'd have the sliders here.
+43:03 Or you'd have, it wouldn't be for everyone who finishes.
+43:06 Because that's not going to be in the budget.
+43:09 It's going to be for first X number of people.
+43:16 Or prize draw.
+43:17 So we need more numbers.
+43:23 And then we'd a top of that can randomise.
+43:26 A top of that less than choose the reward.
+43:29 Yeah, but.
+43:29 But choose the reward and go on.
+43:33 Yeah, so okay so three then.
+43:35 First X number who finish.
+43:39 Prize draw subset of students.
+43:43 Okay, a subset of graduates.
+43:45 Okay, that's three.
+43:50 Actually a scrap to subset of graduates.
+43:53 It's going to be way too many variables there.
+43:55 Is it to do with a subject?
+43:57 Is it to do with this?
+43:58 Is it to that?
+43:59 That's going to be way too complicated.
+44:01 And also I don't think it is equitable.
+44:06 And the universities are all about equity.
+44:11 Yeah, okay.
+44:12 So if we just facilitate,
+44:14 what is the maximum number of vouchers that you have?
+44:23 So I don't think we should even do that.
+44:25 I think we should just do first X number who finish.
+44:32 Our first X number who respond.
+44:34 Our prize draw.
+44:36 Those are two options.
+44:37 Then you know a lot of organisations they'll say
+44:40 at the end of the survey will reach out within 60 days.
+44:43 And basically they trust people forget by that time.
+44:46 And then they don't end up giving the vouchers out.
+44:47 It's very common.
+44:50 We would give the vouchers out or we would build them.
+44:57 So that means I've been using the vouchers that we.
+45:01 Yeah.
+45:02 Yeah.
+45:02 So you know.
+45:03 Are we predetermined?
+45:04 You know, NSS.
+45:07 Yeah.
+45:08 So for the vouchers that we send for that.
+45:12 NSS, front of the, NSS picks the people then we give the vouchers out.
+45:18 Oh wow.
+45:19 Okay.
+45:20 Yeah.
+45:22 So we need to define what vouchers they can get.
+45:25 So we should give them an option of Amazon, one for all.
+45:31 Yeah.
+45:32 And a couple of other high street ones.
+45:35 Yeah.
+45:37 And then we can have an option of them giving the voucher out if they want to.
+45:42 So they can either.
+45:47 Yeah.
+45:47 So they can either just do it through us, which will be easier for them.
+45:51 And we just build them for it.
+45:53 Or we can give them the option for them to send out.
+45:57 So we'll have a toggle that says who facilitates the reward.
+46:01 Bill it to the rise HE account.
+46:04 Or facilitate it offline.
+46:09 Yeah.
+46:09 And then that way we don't get involved in voucher at all.
+46:12 All we do is.
+46:14 If they facilitate it offline.
+46:16 Yeah.
+46:16 All we do is tell them the
+46:18 list of graduates who are entitled to it.
+46:21 With the prize draw, we pick the graduates as well.
+46:27 Yeah.
+46:27 Okay.
+46:27 Yeah.
+46:28 But.
+46:29 At the end of the survey or the end of the send in like the analytics tab.
+46:35 At the side of it would have another tab called.
+46:38 Prize.
+46:39 Something rewards or whatever it is.
+46:41 And then they can manage overview and set and change the limits all in there for that certain send.
+46:48 Yeah.
+46:48 That makes sense.
+46:50 Okay.
+46:52 So yeah.
+46:53 So how this should being, I would say is first X number who respond.
+46:59 And.
+47:00 Or price draw.
+47:03 Then we have is two sliders.
+47:08 One.
+47:10 The value of the voucher.
+47:14 Two.
+47:16 How many.
+47:17 So if it selected first X number.
+47:22 So the first how many.
+47:25 Is it first 10, first 50, first 100.
+47:28 Okay.
+47:29 If it's prize draw how many.
+47:33 How many winners will they be?
+47:35 Right.
+47:35 So that would be.
+47:35 Be the second one.
+47:36 Yeah.
+47:37 I don't know.
+47:39 Yeah.
+47:39 And then.
+47:42 In the on the side or somewhere there'll be like a total spend.
+47:47 So if it's 10 vouchers for 100 pound each, there'll be somewhere that says a thousand
+47:53 pounds total total cost.
+47:56 Yeah.
+47:56 And that will go up as the slide just moved.
+48:02 At the end of offer reward then.
+48:04 Let's just put in a little box saying the cost for that reward.
+48:09 Yeah.
+48:10 And also that reward will be sent to.
+48:15 So basically in our template, we would have say in our flow, the first message
+48:23 will be mentioning the reward.
+48:29 Yeah, they'll problem to add it into the into that message.
+48:32 Yeah.
+48:33 Yeah.
+48:34 Yeah.
+48:34 Pretty much.
+48:34 And but it would be like a case of there'll be some sort of placeholder there that
+48:40 it prompts them in order to finish the campaign.
+48:43 They have to edit the message to add the reward in there.
+48:47 Yeah.
+48:51 You know, like when you go to type in the message and you know, it says, hi Alex,
+48:56 you type in hi bracket open first.name clothe bracket, right?
+49:03 It'll be.
+49:06 Bracket open reward clothe bracket.
+49:10 And then it'll be a reward message.
+49:13 Yeah.
+49:13 Okay.
+49:16 Yeah.
+49:16 And then it could be like, oh, based on their, based on their settings, we could do that automatically.
+49:24 Yeah.
+49:25 They might want to word it a bit differently.
+49:27 So we need to say here when it says offer a reward, we need to say underneath, how do you want to say that reward?
+49:43 Um, how do you want this to look?
+49:45 How do you want this?
+49:46 How do you want to preview this in your campaign?
+49:48 Or how do you want this to be sent to profiles?
+49:51 And then they type the message and then they press the variable of the value, the amount and the option.
+49:57 As long as they put in the ones that are required, which is whatever they just, I don't know, whatever's viable.
+50:05 For example, they may need to type in now where they can spend it.
+50:12 When it x, I don't know when x is, you know, just variable.
+50:16 Yeah.
+50:16 But, um, like I would say we have a default there.
+50:22 So we have it.
+50:24 So based on their settings, we have wordiness preset.
+50:29 So if it says, I have five winners, um, get a hundred pound each for Amazon.
+50:39 Then our message will say, um, for a chance to win a hundred pound Amazon voucher.
+50:49 Um,
+50:51 or maybe we might mention that this five vouchers we might not.
+50:54 And the NSS does.
+50:56 Um, but we don't need to, right?
+50:58 For a chance, yeah.
+51:01 Yeah.
+51:01 Well, for a chance to win one or five a, a hundred pound Amazon vouchers.
+51:06 Um, so, so basically be for a chance to win one of, um, quantity.
+51:17 And then, um, price amount, type of voucher.
+51:23 So you know how you said first name?
+51:25 So that would be the sort of thing that we, that we do.
+51:28 Yeah.
+51:28 And then.
+51:29 So in offer, offer a reward that build how it looks here.
+51:33 And then in the actual message builder, they'll just type in reward.
+51:39 Yeah.
+51:39 But I would, I would say here we have that first message there right here in this view here.
+51:47 It would say, um, hi.
+51:50 And then it automatically edit that first message as they do the settings.
+51:55 And then they edit the wording here of how they want it to look that way.
+52:01 They know the reward.
+52:04 Um, they're just editing the wording and they can edit the number.
+52:08 I won't let them edit the numbers.
+52:10 It would just, but it might that like in terms of they have, well, I don't know.
+52:16 Like it could let them edit however they want.
+52:19 Right.
+52:20 But, um, what I'm saying is that.
+52:23 Let me work on it.
+52:24 Let me from the draft and then we'll, we're, we're after.
+52:27 I've got enough to work with.
+52:28 Yeah.
+52:28 Yeah.
+52:29 Yeah.
+52:29 The only reason why I was saying to put the message here is because there's already fresh
+52:34 in the mind what the reward is and they can just very easily work around our default.
+52:41 Um, yeah.
+52:42 And change it if they want or most people would just keep it the same.
+52:46 Remember, 90% of these decisions are going to keep us default.
+52:50 So we can just the more we can default for them, the better.
+52:55 Um, yeah.
+52:56 Yeah.
+52:57 Okay.
+52:58 That's fine.
+52:59 Um, now I think we've, we've done enough on, on that.
+53:05 So let's go into the results of, okay.
+53:09 Yeah.
+53:09 That's great.
+53:10 And find students who need support.
+53:13 Find students who need support should take them to the individual students, which will be.
+53:22 That you know, the, where was the traffic that I.
+53:27 Oh, here bottom bit.
+53:30 So find, find students who need support.
+53:33 Um, that would literally just be this bit here.
+53:42 All this stuff will go, um, in the, in different other tabs.
+53:51 Yeah.
+53:53 Do you want one?
+53:55 Huh.
+53:56 So, um, well, yeah.
+53:59 Okay.
+53:59 So the, the, this is the only thing that would be in the individual students tab.
+54:05 Because the whole point of individual students tab is for people to see which individual students
+54:09 need support.
+54:11 Okay.
+54:11 So individual students tab leave as this table and then all of the cards are both showing the data
+54:20 in analytics slash students that needs to go into student overview.
+54:28 Um, I would say, um, some of this is needed.
+54:39 Some of this, um, needs to go in other places.
+54:42 So I think that's not force ourselves to use all of this stuff in terms of that.
+54:50 Let's design the other stuff.
+54:53 Um, how they should look rather than how they're trying to add these into different other things.
+54:59 Um, yeah.
+55:00 Yeah.
+55:02 So like main reasons that's not so intuitive about what that's trying to say.
+55:09 Um, like, I, so that, yeah, that could go in overview in terms of, um,
+55:22 What's in overview at the minute?
+55:25 Overview.
+55:25 Yeah.
+55:26 Overview needs to change quite a bit.
+55:28 Ups, wait.
+55:30 The view.
+55:31 Oh, no, no.
+55:32 If you change the, change the survey at the above.
+55:38 Yeah.
+55:39 Oh yeah.
+55:40 No.
+55:40 Yeah.
+55:40 So I wasn't expecting to see just that because I knew there was a lot more than
+55:45 Yeah.
+55:45 So overview, the overview is great.
+55:47 I think, um, response rate is good.
+55:51 I would say for each of these, there should be a, um, quite a prominent something here.
+55:58 Um, that are even some sort of coloring and text saying gold, silver, bronze or requires improvement.
+56:08 All for the cards.
+56:10 For these three cards.
+56:12 And then you have, you have another card or something that says, um,
+56:19 overall Tef and it has gold, silver, bronze or requires improvement based on these overall stuff.
+56:27 Right.
+56:28 Yep.
+56:29 Um, and then, yeah, what needs attention?
+56:37 Um, okay.
+56:39 Okay.
+56:42 Students, the profiles, because there might be graduates, there might be prosperous,
+56:47 there might be any.
+56:48 There'll be graduates, all graduates for now.
+56:51 So we can just pick graduates, um, because that will make it, that will make it seem more specific and the more specific, the better.
+57:00 Yeah.
+57:01 Um, otherwise it just seems very generic and, um, okay, against your benchmarks.
+57:09 Okay.
+57:10 So you've already got that kind of that red, uh, you know, gold, silver, bronze stuff here that I was saying, but I think it should really go there.
+57:22 Um, and then.
+57:25 Thanks for the new card.
+57:28 Um, sorry, I'm saying like the, um, now I'm talking about for each one, it should be gold, silver, bronze or requires improvement, right?
+57:38 Um, but then.
+57:40 Either as a new card, there should be an overall, but the thing is there's not really an overall percentage.
+57:47 Um, but, um, just based purely on the overall performance of these, um, you can just put a, um, overall teff being gold, silver, bronze or requires improvement.
+58:06 But then you should have a caveat saying this is not an estimate of your teff rating.
+58:13 Um, this is just, um, based on the overall performance of each of these three, and it doesn't take into account the subject breakdowns, the subgroups that may be assessed, um, which are shown on other tabs.
+58:31 Yeah.
+58:32 Yeah.
+58:33 So that's a very important caveat because if you have an overall teff rating here, they
+58:40 might think, oh, is that what we're going to get for
+58:42 for teff? Okay, right?
+58:43 Um, and they might start using that.
+58:45 So it's a very big caveat that this is not designed to be predicting what they're going to get for teff., this is.
+58:52 Yeah.
+58:57 Um, no, no, no, so the overview tab.
+59:02 Yeah.
+59:03 The overview tab is not meant to, um, particularly the overview tab because you can't really
+59:14 just say, you know, just purely, just purely because I was going to say the old because you've got the way teff is, um,
+59:25 configured, you've got, you know, the overall population for progression, use of skills and earnings,
+59:33 and you're going to be rated to a performance against that.
+59:37 Okay.
+59:37 But you're also going to be rated against performance for, um, individual subjects.
+59:48 And, um, by the way, these subjects, you should have the option to change them into
+59:55 demographics and things like that.
+59:57 Um, so where I said, score against benchmark.
+60:39 with TEF, they're not only rating what the overall score is.
+60:45 Because technically if two scores are more than 5% below benchmark,
+60:52 then overall will be requires improvement technically.
+61:00 Even if this looks fine,
+61:03 even if it looks how it basically 1 is 2% below, this is 4% below, that's above.
+61:11 So technically that would be like a bronze.
+61:15 For subject, they're going to look at any subject that classifies under
+61:25 the requirement, requires improvement and investigate them.
+61:29 And if there's no sufficient reason as to why they're requires improvement,
+61:36 then ultimately that's going to contribute to work.
+61:40 That's basically going to be evaluated whether or not that would constitute a requires improvement overall,
+61:47 even if the overall figures are fine. Does that make sense?
+61:51 Yes.
+61:53 So for example, computing, if computing was low for...
+61:59 Okay, this is a perfect example. Computing 9% below benchmark for progression, 6% below for use of skills.
+62:12 If that's a population. So that's another thing we should put population of total here as a third column.
+62:21 That's a significant even if that's not a huge population but it's a size of a population.
+62:27 That alone.
+62:29 Could Not Depending On The Institution.
+62:32 A requires improvement rating even if the overall figures are fine.
+62:36 It could or could not depending on the institution's test submission because the test submission is meant to give context around performance in these areas.
+62:47 As well as like things that basically showing impact of improvements and this and that blah blah blah.
+62:57 So you can see why it's not really possible to just put one rate, one rating there that's meant to be a prediction of TEF.
+63:07 You can't do that on the overall tab. What you do is based on these overall percentages, you can give a overall performance.
+63:19 But that should be heavily caveated.
+63:23 I'll give you the exact wording of that when we're developing the finer details of the platform.
+63:31 I would say in the overview it should have any splits, any demographics or subjects that are of serious concern.
+64:00 Yeah, in here and it should be as an overall test thing.
+64:06 I flexes concern overall, not for a specific metric.
+64:10 So like because ultimately this is a bit different where there has to be two that are poor for that subject to be poor.
+64:22 So if, to be honest, you don't need to worry about the logic of it. That's my job.
+64:28 But ultimately what you'd have is against your benchmarks, you'd have a list of subjects and demographics.
+64:43 Or even you have a section for subjects, a section for demographics here.
+64:49 List of subjects are below benchmark for two of the metrics.
+64:56 So that means that they will be flagged by OFS and a list of demographics likewise, right?
+65:07 So does that make sense?
+65:15 And then so the way it could be shown is like this are subjects, performance for three columns here.
+65:26 So this are subjects, three columns here, progression, use of skills, earnings.
+65:32 And then it would show the percentages and basically this would be a list of those that are flagged as being of concern and potential for being investigated by OFS.
+65:52 So that's essentially what that would show and then the same for demographics.
+65:58 So the demographics would be a mixture of different specific ethnicities, age, IMD, any demographic they give us.
+66:12 And we're going to be requesting quite a lot of demographics.
+66:17 If they don't have that information, it's optional at the end of the day, but the better the data,
+66:25 so that's over engagement for a second. Let's go to subjects and demographic.
+66:35 So now this one, if you look here for each of them, what I want to do is I want to not have them as separate tabs.
+66:52 I want to have them as separate columns and have the percentages as values.
+67:02 So that 9.4 would be a value under progression and another one under use of skills and earnings because yes graphs are nice,
+67:11 but the sort of people who are going to be looking at this, if we can tell them what the graph means,
+67:20 that's more important than showing them the graph.
+67:23 So if we say progression, earnings, you see the resulting teph rating for that sub-rating.
+67:37 Yeah, whether that be requires improvement, gold, silver or bronze.
+67:43 And any time you have a teph rating, I want it to be colored.
+67:47 If it requires improvement, it will be red. Bronze, silver or gold will be bronze, silver or gold.
+67:55 Yeah, and they should be a, so these are filters, but they should be a parameter that allows you to,
+68:09 instead of seeing subject here, you would see ethnicity or age or IMD or gender. Does that make sense?
+68:29 So if the parameter, right now is selected as subject, if you change that to gender, what you're going to see here is male, female.
+68:42 The performance for both. That's different from a filter that filters all the subjects to just female students because you're still looking at subjects, isn't it?
+68:55 Yeah. Does that make sense? Yeah.
+69:01 And then I think scrap this. You can maybe put that in individual students, maybe have that thing. Maybe I don't know.
+69:27 It that is notệc really necessary. That might be good in the individual students tab that maybe, if I was to put anything else in the individual students tab, it would probably
+69:46 be good, but to be honest, I know I don't think that's necessary at all because the score would tell you that. The score, the overview score, that will tell you that because if it's 71.3% positive, then the rest of it would be negative, right?
+70:09 Because for students, there's no amber. It's only rather green. Yeah. So I would say, yeah, basically, they're rid of this. Okay, so you've got use of skills by gender.
+70:36 So that's the sort of thing that we'd want here, to build to toggle here rather than keep it separate because what we want is we want to do so many different splits that we can't show them all.
+70:58 Yeah, so gender is just one of many, many demographics that we want to be able to show that toggle would allow us to do that.
+71:08 Yeah, it's very important to have all three showing at the same time, and then we can have an overall test rating here as an extra column.
+71:22 And then, what is it called? You can say, yeah, I think that's enough to work with for now.
+71:38 Let me take these edits
+72:15 But I would say, okay, yeah, okay, so progression in use of skills earnings. And then, so ultimately, as students, the sort of logic would be if one is positive, okay, we're going to ignore earnings.
+73:00 We're not going to ignore earnings just because it's very techie with that one is using very different data.
+73:11 So scrap earnings.
+73:17 We just use progression or use skills.
+73:19 If both are red, then it's going to be test that it will be red.
+73:26 Once red one green number of both agree in this green.
+73:32 Yeah.
+73:34 We can give the default.
+73:44 Yeah, no, so that would be the default. Ultimately, we can give them the option to override it, but nobody will.
+73:52 Right. We can give them the option to do anything they want really, but it doesn't, there's not really any other way of configuring it than that.
+74:01 In that case, leave it.
+74:03 Yeah, but press down on one of the names next to arrow.
+74:10 Okay.
+74:20 Press open profile on one of them. So this is that a bit of a jiggle around press.
+74:29 No, it's an activity.
+74:31 Yeah, see what the pop of the side and now you've got everything that's happened with this individual.
+74:41 Yeah, I like this.
+74:44 So now if we're to go back to this, because I know we're a bit tight on time.
+74:52 Was it called then what I would do here is say you have progression, use of skills earnings.
+75:07 That's fine.
+75:09 Then we should be able to have, oh yeah, so we've got columns.
+75:18 But I would say don't give them the option of all the columns to X or not to X. Just have progression, use of skills earnings.
+75:30 I talk about everything.
+75:32 Because the timing maybe, but like this is a bit messy.
+75:44 Okay.
+75:45 Yeah.
+75:46 I think can you drag and drop the many different order?
+75:49 Like can you drag earnings next to main reason?
+75:52 I'm just thinking that should be another embedded feature for them.
+75:56 No.
+75:57 So for example, they should be able to pick up one column and then drag it to rearrange it.
+76:02 Okay.
+76:03 Yeah, if they want to, yeah, like if you can easily do that, then sure.
+76:07 That's fine.
+76:08 Yeah.
+76:09 So under analytics and under students
+76:12 where the students table.
+76:14 and look at the columns at the top, be able to click and drag and rearrange the tabs for that user so that they can view the data how they want to.
+76:23 Yeah.
+76:24 But preferably.
+76:26 Yeah.
+76:27 Yeah.
+76:28 So going back to this, like everything else should generally be fixed.
+76:32 And then they can see, do we just want to look at progression?
+76:37 We want to look at use of skills.
+76:39 Do you want to look at earnings or all the sorry, some of our earnings we're not we're going to delete.
+76:45 But do we just want to look at progression?
+76:48 We just want to look at use of skills.
+76:50 Or do we want to look at both?
+76:52 I run into progression.
+76:56 There you go.
+76:57 Hide.
+76:58 Yeah.
+77:00 But I think this should be an easy way to do that here.
+77:03 Like you can have indicator as a thing, a button here, indicator click, progression, use of skills, earnings, they can take those three.
+77:14 I don't like this column thing here.
+77:17 Is this too much going on?
+77:21 Most of them should be there anyway.
+77:23 And the intervention, I guess intervention one is a bit sticky, but.
+77:34 Is AI.
+77:35 Is automated?
+77:37 Yeah.
+77:38 I'm saying like if the main intervention or the main reason, however, should be related to progression, then they have, we should have maybe a potentially another
+78:08 one.
+78:09 If both are ticked shows both.
+78:11 Just like I showed you my my internal one version of this, right?
+78:17 Did I?
+78:21 Let me just quickly show you.
+78:56 So this.
+79:03 You've got Domus, are you okay?
+79:05 Oh yeah, some more level.
+79:07 That's very important to have.
+79:09 So they should have a filter for that.
+79:11 But I didn't mod.
+79:13 More summer.
+79:14 So that a full time.
+79:16 Time.
+79:17 I think just just leave it to full time.
+79:19 Part time level postgraduate undergraduate.
+79:23 Yeah.
+79:25 And.
+79:28 Post title.
+79:29 Now look.
+79:30 Overall tech.
+79:32 So that shows intervention about progression intervention about use of skills.
+79:38 And they've just got progression.
+79:40 Just shows progression intervention.
+79:43 And they just have use of skills.
+79:45 Show the use of skills intervention.
+79:47 Also has issues also have a filter showing you just want to see red.
+79:53 Also obviously for overall.
+79:56 You just want to see red.
+79:57 Do you see amber as well?
+79:58 Do you see green?
+79:59 Do you see all?
+80:01 Right.
+80:02 I think the other thing is here.
+80:05 Individual students is going to show every single student or I should say every single profile.
+80:11 That's uploaded.
+80:13 There needs to be a selection to say right which list of students do you want to be here?
+80:18 Oh yeah, of course.
+80:20 That's that's essential.
+80:22 Yeah, because ultimately each list will probably be sent a few months apart.
+80:29 So they should not all be showing you.
+80:32 You want to see by cohort or by the custom list that they've created.
+80:37 Yeah, if you go to profiles.
+80:39 Profiles.
+80:41 The top of the.
+80:44 Menu.
+80:45 Sorry.
+80:46 Yeah.
+80:47 Yeah.
+80:48 Then press lists.
+80:54 Now if you press new list.
+80:56 Create one.
+81:03 You go for it.
+81:04 I mean, I don't know what you're doing.
+81:06 So maybe what?
+81:11 No, no, so you type in it literally what you want.
+81:16 So type in a say is plain English.
+81:20 Okay.
+81:21 Students.
+81:24 Okay.
+81:34 And then what would happen is the AI would review what you've typed in and then see where it
+81:39 it says all these options and then alls.
+81:44 It would automatically.
+81:46 Configure that based on other conditions that you've said in that plain English message.
+81:52 Makes sense.
+81:54 Yeah.
+81:59 Okay.
+82:00 Maybe so try just type one of the default ones in.
+82:04 If you just try to have a couple of letters and it should pop� or something.
+82:10 So just come.
+82:11 Yes.
+82:12 Yeah.
+82:13 Yeah, I get it.
+82:14 But so yeah, we could do this, but they should be also like an option of like.
+82:20 Use of skills.
+82:22 Rating.
+82:23 And progression.
+82:25 Okay.
+82:26 So one of the other conditions that are currently in your list should be what should they
+82:32 be.
+82:33 So like.
+82:35 Use of skills.
+82:37 Rating equals.
+82:39 Rating equals.
+82:41 Progression rating.
+82:43 All of the variables that's how.
+82:46 Yeah.
+82:47 So it's easy to identify people that we don't have any information for.
+82:51 Yeah.
+82:52 And also people that I've never engaged with their student.
+82:56 Student hook profile.
+82:57 Yeah.
+82:58 Not risk to previous.
+83:00 Obviously that would be followed up as well, but that could also be.
+83:04 Yeah.
+83:05 And then never opened or.
+83:08 Access certain tools.
+83:10 Yeah.
+83:11 Or hasn't had a, all people that don't have an advisor.
+83:15 Yeah.
+83:16 And that's fine.
+83:18 But what is it called?
+83:20 I think.
+83:22 I've got plenty to work with.
+83:24 I think it's a good idea.
+83:25 Yeah.
+83:26 I think it's a good idea.
+83:27 Yeah.
+83:28 I think it's a good idea.
+83:29 Yeah.
+83:30 Yeah.
+83:31 Yeah.
+83:32 Yeah.
+83:33 Yeah.
+83:34 Yeah.
+83:36 Yeah.
+83:37 I've got plenty to work with here, you know, how do you feel so far about Russian?
+83:42 Yeah.
+83:43 I think this is really good.
+83:44 I think once we start, I guess I don't want to, because I think we've talked a lot of
+83:50 information today.
+83:51 I don't want to try and do too much on one go.
+83:55 No, I was initially with it.
+83:58 I can't lie.
+83:59 It's just going to be running the boundaries.
+84:00 You know all these changes that you said to me yesterday.
+84:02 Yeah.
+84:03 They were done in a matter of 30 minutes.
+84:05 Really?
+84:06 Yeah.
+84:07 So what I'm going to do now is when we end this phone call, they'll be transcribed.
+84:13 It will review the screen, what we was looking
+84:16 at at the time of us talking about the things.
+84:19 They'll identify every single task, and then it will go in and make the changes.
+84:23 Great.
+84:24 Obviously, there should be, so you know how it's an indicator here with
+84:30 progression, use of, of skills, right?
+84:32 I think whichever one you want to see, right?
+84:35 Obviously, there should be mode level in every tab if you can, but more than level.
+84:44 Yeah.
+84:45 And also, not only mode level, but also taught or registered.
+84:52 All right, so it's all registered?
+84:56 Yes.
+84:57 As in taught or partners, are you a BNU taught student?
+85:02 Yeah.
+85:03 And it should be taught, registered or taught or registered.
+85:09 So they're both.
+85:11 So they could be three options because...
+85:15 They need to go further, delve into the portal then, and support with third party institutions
+85:22 and partner colleges and partner institutions.
+85:25 That needs to go across the board.
+85:27 Yeah.
+85:28 But obviously, that's something that will be,
+85:33 I guess we can discuss that properly later, but it's a case of most people want to know
+85:42 how, for example, BNU without partners, and then how we're doing with partners.
+85:48 They also want to know, yeah, which partners are you bringing them down.
+85:51 So being able to look at the teaching institution.
+85:55 So maybe if we add like teaching institution, and then it can be BN.
+85:59 And then we can list the partners as well.
+86:01 And then the teaching institution will be part of the profile upload when the university
+86:07 goes to upload their data.
+86:29 Yeah.
+86:30 Institution.
+86:31 We can have, so basically instead of subject here, we can see institution.
+86:38 We can see...
+86:40 For the context, one university might also need to review data for partner institutions.
+86:51 This would be sometimes 20 different partners.
+86:55 Now, all of these partners are trapped as separate institutions.
+87:00 I think, yeah, I don't know.
+87:03 I think I'm...
+87:04 Yeah.
+87:05 So it should be institution.
+87:07 It should be partner institution or something like that.
+87:15 Oh, just partners.
+87:17 Yeah.
+87:18 No, no, but then the data needs to include, you need to think how would it be a new
+87:22 partner, how would one university work with it, and I would say teaching institution.
+87:25 Would you not?
+87:26 you know, how would
+87:59 it be a
+88:59 data set, set, two different variables.
+89:02 to depend on filtering. I'm just thinking if it's in the
+89:08 . Why would the profile not be I know I know I come back to the point about teaching
+89:16 institution and then it can be be a new Magnus or whatever you call it. Brunel. I just thought
+89:25 that's the because school or college or faculty is a separate variation. What you run the
+89:32 risk of doing is through an extra data sets. I don't know you working this in it. I'm
+89:38 just thinking from a administrative perspective was easier and it would be
+89:43 much easier to go into a profile and then next to the student ID's name. Just see
+90:04 in terms of that sort of data data. We don't really deal with so much of an individual
+90:13 level but I deal with a lot of data that we have to separate BNU partners or we have to differentiate between them.
+90:19 Right. Yeah. So the way we do it is we'll have a BNU partner split.
+90:28 So this is brilliant. and then you have you have that college slash partner individual partner split as well.
+90:38 But long gone. Yeah. But you, you know when it has, you know when it has a
+90:49 another bit here that says so you have subject. Don't put courses
+90:57 on subject course. I would put gender age ethnicity as a filter. What I would then say is a
+91:15 maybe actually no, we can keep it for now but what I would want to have is mode level
+91:27 taught slash partner. It's taught slash registered sorry.
+91:34 So taught is done by BNU and registered is done by upon off.
+91:38 Yeah. Right.
+91:41 And was a code and then you have some sort of. I want to see data then just a Magna Cotta.
+91:51 Yeah, so then you have.
+91:56 now it's. You know, what you then have a top partner split registered split then you
+92:01 just a, but if you, but if you do be in you and then,
+92:31 it does. It does, but it feels like it's just another box.
+93:03 It comes to like, the colleges. We've got like sorry not colleges, the partners. There's like 20 of them.
+93:09 And some university, let's think of it as not a thing, B and U in particular institution, they're partners.
+93:18 , and
+93:21 Yeah, they might want to a filter between, you know, of, of course, of course, they should, and that, they,
+93:27 that I think that's what they, that
+94:39 And then
+94:41 then we can see how the different institutions data comes in I, I, I mean I the information.
+95:51 So we need a teaching location, yeah?
+95:53 So in personal own details and then.
+96:33 Yeah.
+97:07 I'm going to take you away now and I'm going to start work.
+97:09 Well, I'll be on the move.
+97:11 I said, you, all right.
+97:12 Yeah.
+97:13 Okay, speak soon then.
+97:14 I'll let you get on the move.
+97:16 Slumberer, thank you, speak soon. Bye-bye.

@@ -96,6 +96,7 @@ describe("portal navigation", () => {
       "/flows/surveys/c25/report/people",
       "/flows/surveys/c25/report/results",
       "/flows/surveys/c25/report/responses",
+      "/flows/surveys/c25/report/rewards",
       "/flows/surveys/c25/report/final",
       "/graduates/amara",
       "/graduates/amara/responses",

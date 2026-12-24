@@ -31,7 +31,7 @@ test("a follow-up keeps the same people and can be narrowed", async ({ page }) =
   const total = page.locator("#view").getByText("Estimated recipients").locator("..")
   await expect(total).toContainText("1,739")
   await page.locator('[data-ax="rag"][value="red"]').check()
-  await expect(total).toContainText("174")
+  await expect(total).toContainText("Estimated recipients153")
   await expect(page.locator('input[type=checkbox]:not([data-ax])').first()).toBeDisabled()
   const leaveOut = page.locator("details").filter({ has: page.locator("#axFile") })
   if (!(await leaveOut.getAttribute("open").then((v) => v !== null))) await leaveOut.locator("summary").click()
@@ -45,17 +45,17 @@ test("a follow-up keeps the same people and can be narrowed", async ({ page }) =
   await expect(page.getByText("Tick at least one of WhatsApp, Email or SMS")).toBeVisible()
 })
 
-test("analytics tabs claim no TEF rating and count anyone who started", async ({ page }) => {
+test("analytics tabs carry the TEF caveat and count anyone who started", async ({ page }) => {
   await page.goto("/analytics")
   await expect(page.getByText("1,055 of 1,800", { exact: true })).toBeVisible()
-  await expect(page.getByText("This is not a TEF rating.", { exact: false }).first()).toBeVisible()
+  await expect(page.getByText("This is not an estimate or prediction of your TEF rating.", { exact: false }).first()).toBeVisible()
   await page.getByRole("tab", { name: "Engagement" }).click()
   await expect(page).toHaveURL("/analytics/engagement")
   await page.getByRole("tab", { name: "Subject and demographic" }).click()
   await expect(page).toHaveURL("/analytics/subjects")
-  await expect(page.getByText("Progression red and at least one other red")).toBeVisible()
+  await page.getByRole("button", { name: "More filters" }).click()
   await page.getByLabel("Ethnicity").selectOption("Other")
-  await expect(page.getByText(/Fewer than 10 answers/).first()).toBeVisible()
+  await expect(page.getByText("n<10").first()).toBeVisible()
 })
 
 test("analytics tabs: scores agree and every chart follows the filters", async ({ page }) => {
@@ -64,16 +64,13 @@ test("analytics tabs: scores agree and every chart follows the filters", async (
     return readFileSync((await file.path())!, "utf8")
   }
   await page.goto("/analytics")
-  await expect(page.getByText("173 students need support but have no adviser")).toBeVisible()
+  await expect(page.getByText("166 graduates need support but have no adviser")).toBeVisible()
   expect(await csv()).toContain('"Progression","71.3","68.0","3.3","726"')
   await page.getByRole("button", { name: "Compare subjects for use of skills" }).click()
   await expect(page).toHaveURL("/analytics/subjects")
-  await expect(page.getByRole("button", { name: "Use of skills", exact: true })).toHaveAttribute("aria-pressed", "true")
-
-  await page.getByRole("button", { name: /^Nursing, use of skills/ }).click()
-  await expect(page).toHaveURL("/analytics/subjects")
-  await expect(page.getByLabel("Subject", { exact: true })).toHaveValue("Nursing")
-  await expect(page.getByText("37 of 99", { exact: true })).toBeVisible()
+  await page.getByLabel("Subject", { exact: true }).selectOption("Nursing")
+  await expect(page.locator(".an3 tbody tr")).toHaveCount(1)
+  await expect(page.locator(".an3 tbody tr")).toContainText("62.6%")
   expect(await csv()).toContain('"Subject: Nursing"')
 
   await page.getByRole("tab", { name: "Engagement" }).click()
@@ -87,7 +84,7 @@ test("analytics tabs: scores agree and every chart follows the filters", async (
   await page.getByRole("tab", { name: "Overview" }).click()
   await page.locator('[data-anstu="timing:overdue"]').click()
   await expect(page).toHaveURL("/analytics/students")
-  await expect(page.getByText("Showing 50 of 80")).toBeVisible()
+  await expect(page.getByText("Showing 50 of 72")).toBeVisible()
 })
 
 test("fixed example scores match the student records", async ({ page }) => {
@@ -95,7 +92,7 @@ test("fixed example scores match the student records", async ({ page }) => {
   const pairs = await page.evaluate(() =>
     // The prototype keeps these as script globals.
     (0, eval)(`[["prog","progression","o1"],["skills","skills","o2"]].map(([k, m, o]) => {
-      const real = indScore(DONE_POOL, k).toFixed(1), n = indKnown(DONE_POOL, k).length
+      const real = anGroup("", DONE_POOL, 1, BENCH_ALL).ind.find(x => x.k === k).v.toFixed(1), n = indKnown(DONE_POOL, k).length
       return { real, n, shown: [METRICS[m].value, YOY[m][2].toFixed(1) + "%", OBJECTIVES.find(x => x.id === o).value.toFixed(1) + "%"], denom: METRICS[m].denom }
     })`) as { real: string; n: number; shown: string[]; denom: string }[]
   )
@@ -105,68 +102,64 @@ test("fixed example scores match the student records", async ({ page }) => {
   }
 })
 
-test("individual students: every chart, count and row follows the filters", async ({ page }) => {
+test("individual students: the table and its counts follow the filters", async ({ page }) => {
   await page.goto("/traffic-lights")
   await expect(page).toHaveURL("/analytics/students")
-  await expect(page.getByText("127 of 842 students", { exact: true })).toBeVisible()
-  await expect(page.getByText("Showing 50 of 459")).toBeVisible()
+  await expect(page.getByText("Showing 50 of 415")).toBeVisible()
+  await expect(page.getByRole("switch", { name: "Include earnings" })).toHaveCount(0)
+  await expect(page.locator(".isgrid")).toHaveCount(0)
 
-  await page.getByRole("button", { name: /^Computing: red/ }).click()
-  await expect(page).toHaveURL("/analytics/students")
-  await expect(page.getByText("20 of 117 students", { exact: true })).toBeVisible()
-  await expect(page.getByLabel("Subject", { exact: true })).toHaveValue("Computing")
-  await page.getByRole("button", { name: /^Red, at risk: 9 students/ }).click()
-  await expect(page.getByText("Showing 9 of 9")).toBeVisible()
-  await expect(page.getByRole("button", { name: "Draft message to 9" })).toBeVisible()
-  await page.getByRole("button", { name: "Remove Subject: Computing" }).click()
-  await expect(page.getByText("Showing 50 of 62")).toBeVisible()
+  await page.getByLabel("List", { exact: true }).selectOption({ label: "Computing graduates" })
+  await expect(page.getByText("Showing 50 of 60")).toBeVisible()
+  await page.getByLabel("Mode", { exact: true }).selectOption("Part-time")
+  await expect(page.getByRole("button", { name: "Remove List: Computing graduates" })).toBeVisible()
+  await page.getByRole("button", { name: "Clear all" }).click()
+  await page.getByLabel("Taught or registered", { exact: true }).selectOption("Registered")
+  await expect(page.getByText("Showing 50 of 53")).toBeVisible()
   await page.getByRole("button", { name: "Clear all" }).click()
 
-  await page.getByLabel("Red for").selectOption("skills")
-  await expect(page.getByText(/with actions for use of skills only/)).toBeVisible()
-  await page.getByRole("switch", { name: "Include earnings" }).click()
-  await expect(page.getByLabel("Red for").locator("option", { hasText: "Earnings" })).toHaveCount(0)
-  await page.getByRole("button", { name: "Clear all" }).click()
-
-  await page.getByRole("button", { name: /Poor in both/ }).click()
-  await expect(page.getByText("These students are red for TEF and red for league tables.")).toBeVisible()
+  await page.getByRole("button", { name: /^View/ }).click()
+  await page.getByRole("button", { name: "Red in TEF and league tables" }).click()
+  await page.keyboard.press("Escape")
+  await expect(page.getByText("Showing 50 of 115")).toBeVisible()
   await page.getByPlaceholder("Name, student ID or course").fill("22004417")
   await expect(page.getByText("Showing 1 of 1")).toBeVisible()
   await page.getByRole("link", { name: "Amara Okafor" }).click()
   await expect(page).toHaveURL(/\/graduates\/amara/)
 })
 
-test("part-finished students show early lights without changing the percentages", async ({ page }) => {
+test("part-finished graduates show early lights that match the rule", async ({ page }) => {
   await page.goto("/analytics/students")
-  await expect(page.getByText(/94 more.*are part-way through and already red or amber/)).toBeVisible()
+  await page.getByRole("button", { name: "More filters" }).click()
   await page.getByLabel("Survey", { exact: true }).selectOption("part")
-  await expect(page.getByText("Showing 50 of 94")).toBeVisible()
-  await expect(page.getByText("127 of 842 students", { exact: true })).toBeVisible()
+  await expect(page.getByText("Showing 50 of 63")).toBeVisible()
   await expect(page.locator("#tlBody").getByText("Part-finished").first()).toBeVisible()
   await page.getByLabel("Survey", { exact: true }).selectOption("done")
-  await expect(page.getByText("Showing 50 of 365")).toBeVisible()
+  await expect(page.getByText("Showing 50 of 352")).toBeVisible()
 
   await page.goto(pathToFileURL("docs/design/portal-v2.html").href)
-  const wrong = await page.evaluate(() => (0, eval)(`POOL.filter(g => g.eng === "partial" && ragFrom(gradAnswers(g).a, false)[0] !== g.rag).length`))
+  const wrong = await page.evaluate(() => (0, eval)(`POOL.filter(g => (g.eng === "partial" || g.eng === "full") && ragFrom(gradAnswers(g).a, g.eng === "full")[0] !== g.rag).length`))
   expect(wrong).toBe(0)
 })
 
 test("individual students: export, save and draft use the filtered group", async ({ page }) => {
   await page.goto("/analytics/students")
-  await page.getByRole("button", { name: /^Red, overdue: 34 students/ }).click()
+  await page.getByRole("button", { name: "More filters" }).click()
+  await page.getByLabel("Timing", { exact: true }).selectOption("overdue")
+  await page.getByRole("button", { name: /^Red \d+/ }).click()
   const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export CSV" }).click()])
   const text = readFileSync((await file.path())!, "utf8")
-  expect(text.trim().split("\r\n")).toHaveLength(35)
+  expect(text.trim().split("\r\n")).toHaveLength(30)
   expect(text).not.toMatch(/@example\.com|\+44/)
 
   await page.getByRole("button", { name: "Save as list" }).click()
   await page.getByLabel("List name").fill("Urgent calls")
   await page.getByRole("button", { name: "Save list" }).click()
-  await expect(page.getByText("List saved with 34 students. Find it in Lists.")).toBeVisible()
+  await expect(page.getByText("List saved with 29 students. Find it in Lists.")).toBeVisible()
 
-  await page.getByRole("button", { name: "Draft message to 34" }).click()
+  await page.getByRole("button", { name: "Draft message to 29" }).click()
   await expect(page).toHaveURL(/\/campaigns\/.+\/audience\/p1/)
-  await expect(page.getByText("Draft created for 34 students. Nothing was sent.")).toBeVisible()
+  await expect(page.getByText("Draft created for 29 students. Nothing was sent.")).toBeVisible()
 })
 
 test("the student invite checks the mobile before showing a name", async ({ page }) => {

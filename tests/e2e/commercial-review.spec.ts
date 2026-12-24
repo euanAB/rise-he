@@ -35,15 +35,16 @@ test("the check-in finishes before the official survey opens", async ({ page }) 
   expect(late).toBe(0)
 })
 
-test("measures are compared with benchmarks, and no overall rating is claimed", async ({ page }) => {
+test("measures are compared with benchmarks, and labels carry a clear caveat", async ({ page }) => {
   await page.goto("/analytics")
-  await expect(page.getByText("This is not a TEF rating.", { exact: false })).toBeVisible()
-  await expect(page.getByText("Check Computing and Policing.", { exact: false })).toBeVisible()
-  await expect(page.locator(".tefscale")).toHaveCount(0)
-  await page.getByText("What these words mean").click()
-  await expect(page.getByText("Rating rules pending", { exact: false })).toBeVisible()
-  const bands = await page.evaluate("[tefKey(70.5, 68), tefKey(65.5, 68), tefKey(65.4, 68), tefNeed(60, 68, 100)]")
-  expect(bands).toEqual(["above", "in", "below", 6])
+  const overall = page.getByRole("region", { name: "Overall performance" })
+  await expect(overall).toContainText("Silver")
+  await expect(overall).toContainText("This is not an estimate or prediction of your TEF rating.")
+  await page.getByText("How the labels work").click()
+  await expect(page.getByText("provisional until your HE lead signs them off", { exact: false })).toBeVisible()
+  // The three examples given in the 24 December meeting, plus the caps.
+  const r = await page.evaluate(`(() => { const all = (...d) => rateAll(d.map(x => ({ v: 70 + x, b: 70, few: false }))); return [rateKey(72.5, 70), rateKey(70, 70), rateKey(65, 70), rateKey(64.9, 70), all(-2, -4, 1), all(-9, -6, 8), all(9, 9, -1), all(9, 9, -8)] })()`)
+  expect(r).toEqual(["gold", "silver", "bronze", "ri", "bronze", "ri", "silver", "bronze"])
 })
 
 test("section tabs reach every settings page with the sidebar closed", async ({ page }) => {

@@ -510,6 +510,16 @@ Source: chat with Euan, 22 Dec 2026. "Branded page" below means Student portal, 
 | Overview tab | `/graduates/[id]/overview` | All data held about one person, every survey they were sent, and a download. |
 | Individual students table | each row shows the TEF light, progression, use of skills and earnings as their own labelled columns, with time left drawn on one shared scale. Every heading sorts, filters (with counts), groups, moves and hides. Filters in headings also drive the charts, export, lists and drafts. Groups, a heat map of any two fields, saved views, full screen, and detail under a row. Ticked students can be drafted to, saved as a list or given to an adviser. Views and columns are saved in the browser in the prototype; the live system stores them per user and tenant. |
 
+### 4.0C Changes agreed on 24 December 2026 (wins over older wording in §4)
+
+Source: `CHANGES/24-DEC-26/`. C numbers match that list.
+
+- **Send a survey (C01 to C10).** Surveys are labelled Default or Custom. Reminders start with two sliders (how often, and the most for each graduate). A small link opens the day-by-day schedule. The example cost stays top right with a breakdown on hover. Budget sits beside the sliders with the maximum cost in brackets, and warns when settings do not fit. Default length is 6 weeks. Channels can be turned off. A live campaign warns at 80% of budget and lets the budget be raised.
+- **Rewards (C11 to C14).** No reward, the first graduates who respond, or a random prize draw. Two sliders set value and number, with a live total. The university chooses who gives them out. The first message is written from the reward and can be edited. Each campaign report has a Rewards tab.
+- **Lights (C20).** Progression and use of skills only. Both red is red, one red is amber, both green is green.
+- **Analytics (C15 to C19, C21, C22, C24).** Overview shows a provisional label on each indicator and overall, always with the caveat, then subjects and groups below benchmark on two or more indicators. Subject and demographic is one table with a "Show by" choice. Individual students is one table with an indicator choice. Level, mode, taught or registered, and teaching institution filter every tab.
+- **Lists, profile and upload (C23, C25, C26).** New list conditions for ratings, missing information, earlier surveys and portal use. Teaching institution and campus are on the profile and in the upload template.
+
 ### 4.1 Global shell (every portal page)
 
 Layout from the mockup [MOCK]. Desktop grid: **left rail 180 px | main (fluid, content max-width ~1180 px, padding 32/40 px) | right AI dock 340 px**. The mockup canvas is 1440 px desktop.

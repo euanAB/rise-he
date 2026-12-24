@@ -189,3 +189,19 @@ Recorded in `docs/DECISIONS.md`. Left here so they are not asked again.
 - [ ] What are the real message prices for each channel? The cost range uses example prices from 9 Nov 2026.
 - [ ] How should a referral reach the service: a shared inbox, a form, or a login for that team?
 - [ ] Can each channel report "opened" reliably? Email opens are often blocked or counted by mistake, so rules based on opening need a fallback.
+
+## From the 24 Dec 2026 meeting
+
+- [ ] OQ-MO-1: final cut-offs for Gold, Silver, Bronze and Requires improvement, for each indicator and overall. The current ones are provisional.
+- [ ] Mohammed to supply the exact TEF caveat wording. The current text is a draft.
+- [ ] Slider defaults: every 4 days up to 4, or once a week up to 4?
+- [ ] Should low life satisfaction have its own flag? It used to make a light red. Now it only shows on the profile.
+- [ ] Is it right that use of skills decides alone for self-employed graduates and volunteers, who are not asked the progression question?
+- [ ] Default surveys: the check-in was described as about 15 questions and the short one as 7 or 8. The bank holds 48 and 8, though nobody is asked all 48. Which questions should go?
+- [ ] Can the reward message be edited freely, including its numbers, and which details must it contain?
+- [ ] Who supplies vouchers (Amazon, One4all, other), and how would RISE HE bill for them?
+- [ ] Does the budget include reward money? The portal keeps them apart.
+- [ ] Partner model: is teaching institution enough, or does a partner need its own login and view? What should it be called?
+- [ ] Benchmarks for demographic groups and partners. Until supplied, they use the overall benchmark.
+- [ ] Can universities send a full finish date? Records hold only month and year.
+- [ ] Can the live system tell which student portal tools someone opened?

@@ -49,10 +49,10 @@ export const PORTAL_NAV: NavItem[] = [
     group: "Insight",
     description: "Key rates across campaigns.",
     children: [
-      { slug: "", label: "Overview", description: "Response rate, progression, use of skills and earnings. Overall ratings stay pending until the rules are agreed." },
+      { slug: "", label: "Overview", description: "Response rate, progression, use of skills and earnings. Each has a provisional label, which is not a TEF rating." },
       { slug: "engagement", label: "Engagement", description: "Who started, who is part-way and who has finished. Anyone who started counts as a response." },
-      { slug: "subjects", label: "Subject and demographic", description: "Each CAH2 subject against its benchmark, with demographic splits when the university sends them." },
-      { slug: "students", label: "Individual students", description: "Support signals for each graduate. A light is not an official TEF grade or a league rank." },
+      { slug: "subjects", label: "Subject and demographic", description: "All three indicators side by side, by subject, teaching institution or demographic group." },
+      { slug: "students", label: "Individual students", description: "One table of graduates who need support. A light is not an official TEF grade or a league rank." },
     ],
   },
   {
@@ -191,6 +191,7 @@ export const REPORT_TABS: NavChild[] = [
   { slug: "people", label: "People", description: "Graduates in this survey." },
   { slug: "results", label: "Results", description: "Answers to the questions that were asked." },
   { slug: "responses", label: "Responses", description: "Individual answers, with their origin." },
+  { slug: "rewards", label: "Rewards", description: "Who has earned a reward for this survey, and who is still waiting." },
   { slug: "final", label: "Final report", description: "A draft narrative. It is not an official TEF statement." },
 ]
 

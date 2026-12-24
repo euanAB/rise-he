@@ -75,6 +75,7 @@ const REPORT: Record<string, string> = {
   people: "people",
   results: "results",
   responses: "responses",
+  rewards: "rewards",
   final: "final",
 }
 const GRADUATE: Record<string, string> = {
