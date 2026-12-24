@@ -3246,7 +3246,7 @@ function fillSurveyText(text, p) {
     .replaceAll("{activity}", activityNounV3(p.a))
     .replaceAll("{careers_url}", "bucks.example/careers")
     .replaceAll("{careers_email}", "careers@bucks.example")
-    .replaceAll("{survey_link}", "survey.bucks.ac.uk/r/example").replaceAll("{reward}", (r => r ? rewardSay(r) : "{reward}")(rewardOf((CAMPAIGNS.find(c => c.id === state.campaign) || {}).reward)));
+    .replaceAll("{survey_link}", "survey.bucks.ac.uk/r/example").replaceAll("{reward_details}", (c => c && rewardOf(c.reward) ? rwLine(rewardOf(c.reward), c) : "{reward_details}")(CAMPAIGNS.find(c => c.id === state.campaign))).replaceAll("{reward}", (r => r ? rewardSay(r) : "{reward}")(rewardOf((CAMPAIGNS.find(c => c.id === state.campaign) || {}).reward)));
 }
 function waBubbles(p, n = 6) {
   const walk = graphWalk(p);
@@ -10361,7 +10361,7 @@ function jList(pathKey) {
   const j = jState();
   if (pathKey === "root") return j.steps;
   let found = null;
-  jWalk(j.steps, s => { if (s.type === "split") s.paths.forEach(p => { if (p.id === pathKey) found = p.steps; }); });
+  jWalk(jAll(), s => { if (s.type === "split") s.paths.forEach(p => { if (p.id === pathKey) found = p.steps; }); });
   return found;
 }
 function jNode(id) {
@@ -10369,12 +10369,12 @@ function jNode(id) {
   if (!id) return null;
   if (id === "trigger") return j.trigger;
   let found = null;
-  jWalk(j.steps, s => { if (s.id === id) found = s; });
+  jWalk(jAll(), s => { if (s.id === id) found = s; });
   return found;
 }
 function jSplitOf(pathId) {
   let hit = null;
-  jWalk(jState().steps, s => { if (s.type === "split" && s.paths.some(p => p.id === pathId)) hit = s; });
+  jWalk(jAll(), s => { if (s.type === "split" && s.paths.some(p => p.id === pathId)) hit = s; });
   return hit;
 }
 function jRemove(id) {
@@ -10384,7 +10384,11 @@ function jRemove(id) {
     for (const s of steps) if (s.type === "split") for (const p of s.paths) if (walk(p.steps)) return true;
     return false;
   }
-  return walk(jState().steps);
+  /* Close the gap: whatever led here goes to what came next */
+  const j = jState(), s = jNode(id), next = s && jOuts(s).length === 1 ? jNext(id) : "", from = jPorts().filter(p => p !== id && p in j.links && j.links[p] === id), own = s && s.id in j.links, by = own ? jPorts().filter(p => p !== id && jNext(p) === id) : from;
+  const ok = walk(j.steps) || walk(j.loose);
+  if (ok) { delete j.links[id]; by.forEach(p => { if (next && jNode(next)) j.links[p] = next; else j.links[p] = ""; if (jUsual(p) === j.links[p]) delete j.links[p]; }); j.undo = null; }
+  return ok;
 }
 function jReplace(id, node) {
   if (id === "trigger") { jState().trigger = node; return; }
@@ -10394,7 +10398,7 @@ function jReplace(id, node) {
     for (const s of steps) if (s.type === "split") for (const p of s.paths) if (walk(p.steps)) return true;
     return false;
   }
-  walk(jState().steps);
+  walk(jState().steps) || walk(jState().loose || []);
 }
 function jPathOpens(p, replied) {
   if (replied || p.otherwise) return replied;
@@ -10405,6 +10409,10 @@ function jPathOpens(p, replied) {
   return false;
 }
 function jReplied(id) {
+  /* By the lines: only when everyone who gets here has replied */
+  const got = [], been = new Set();
+  (function go(port, replied) { const n = jNext(port); if (!n) return; if (n === id) got.push(replied); if (been.has(n + replied)) return; been.add(n + replied); const s = jNode(n); if (s.type === "split") s.paths.forEach(p => go(p.id, jPathOpens(p, replied))); else if (s.type !== "end") go(n, replied); })("trigger", false);
+  if (got.length) return got.every(Boolean);
   let hit = null;
   (function walk(steps, replied) {
     for (const s of steps) {
@@ -10442,6 +10450,7 @@ function jTitle(s) {
   if (s.type === "delay") return "Time delay";
   if (s.type === "split") return s.name || "Split";
   if (s.type === "trigger") return "Who enters";
+  if (s.type === "end") return s.title || "Thank you, and finish";
   return s.title || "Step";
 }
 function jSay(s) {
@@ -10459,6 +10468,174 @@ function jSay(s) {
   if (s.type === "trigger") return "Cohort with consent and a confirmed course end date. Completed, opted-out and suppressed graduates never enter. No re-entry after completion.";
   return jTitle(s);
 }
+/* ---------- Lines between steps ----------
+   Steps sit in a tree, which places the cards. j.links holds the lines someone drew: { from: to }, where "" is a line they removed.
+   "from" is a step, a path of a split, or the trigger. With nothing in j.links, a step goes to the one below it.
+   j.loose holds steps that are on the canvas and not joined to anything yet. */
+const jAll = () => { const j = jState(); j.loose = j.loose || []; j.links = j.links || {}; return [...j.steps, ...j.loose]; };
+const jOuts = s => s.type === "end" ? [] : s.type === "split" ? s.paths.map(p => p.id) : [s.id];
+const jIsLoose = id => jAll() && jState().loose.some(s => s.id === id);
+function jSpot(id) {
+  let hit = null;
+  (function walk(list, path, split) { list.forEach((s, i) => { if (s.id === id) hit = { list, i, path, split }; if (s.type === "split") s.paths.forEach(p => walk(p.steps, p, s)); }); })(jState().steps, null, null);
+  return hit;
+}
+function jAfter(id) { const at = jSpot(id); return !at ? "" : at.list[at.i + 1] ? at.list[at.i + 1].id : at.split ? jAfter(at.split.id) : ""; }
+function jUsual(port) {
+  if (port === "trigger") return (jState().steps[0] || {}).id || "";
+  const s = jSplitOf(port); if (!s) return jAfter(port);
+  return (s.paths.find(p => p.id === port).steps[0] || {}).id || jAfter(s.id);
+}
+function jNext(port) { jAll(); const k = jState().links; return port in k && (k[port] === "" || jNode(k[port])) ? k[port] : jUsual(port); }
+function jPorts() { const out = ["trigger"]; jWalk(jAll(), s => out.push(...jOuts(s))); return out; }
+function jLabel(id) { const s = jNode(id); if (s) return s.type === "delay" ? "Wait " + s.n + " " + String(s.unit || "days").replace(/s$/, "") + (+s.n === 1 ? "" : "s") : jTitle(s); const x = jSplitOf(id); return x ? "“" + (x.paths.find(p => p.id === id).name || "Path") + "” in " + jTitle(x) : "Step"; }
+function jSnap() { const j = jState(); jAll(); j.undo = JSON.stringify({ steps: j.steps, loose: j.loose, links: j.links }); }
+function jUndo() { const j = jState(); if (!j.undo) return; Object.assign(j, JSON.parse(j.undo)); j.undo = null; if (j.sel && !jNode(j.sel)) j.sel = null; jLog("Undid the last line change", "—", "Back to how it was"); render(); toast("Undone. Nothing was sent."); }
+function jLog(what, old, neu) { jState().log.unshift({ at: jNow(), who: "Euan M", what, old, neu }); }
+/* A loose step takes its place in the tree when a line reaches it, and passes on whatever came next. */
+function jPlace(port, id) {
+  const j = jState(), i = j.loose.findIndex(s => s.id === id); if (i < 0 || jIsLoose(port) || port !== "trigger" && !jSpot(port) && !jSpot((jSplitOf(port) || {}).id)) return false;
+  const [node] = j.loose.splice(i, 1), had = port in j.links ? j.links[port] : null, split = jSplitOf(port), at = jSpot(port); delete j.links[port];
+  if (port === "trigger") j.steps.unshift(node); else if (split) split.paths.find(p => p.id === port).steps.unshift(node); else at.list.splice(at.i + 1, 0, node);
+  if (had !== null && had !== id && jOuts(node).length === 1 && !(id in j.links)) j.links[id] = had;
+  jOuts(node).forEach(p => { if (j.links[p] && jIsLoose(j.links[p])) jPlace(p, j.links[p]); });
+  return true;
+}
+function jConnect(port, to) {
+  const j = jState(); j.from = null; j.line = null; jAll();
+  if (to === "trigger") { toast("Nothing can lead back to Who enters. Pick a step.", "error"); render(); return; }
+  if (to === port) { toast("A step cannot go to itself. Pick another step.", "error"); render(); return; }
+  const was = jNext(port); if (was === to) { toast(to ? "Those are already connected." : "That line is already removed."); render(); return; }
+  jSnap();
+  if (!to) j.links[port] = ""; else if (!jPlace(port, to)) { j.links[port] = to; if (jUsual(port) === to) delete j.links[port]; }
+  jLog(to ? "Connected " + jLabel(port) + " to " + jLabel(to) : "Removed a line from " + jLabel(port), was ? "Went to " + jLabel(was) : "Went nowhere", to ? "Goes to " + jLabel(to) : "Goes nowhere");
+  const loop = to && jScan().loops.length, left = [...jScan().off];
+  render(); toast(!to ? "Line removed. Nothing was sent." : loop ? "Connected, but this makes a loop. Check the flow before review." : left.length ? "Connected. " + plural(left.length, "step") + " still not connected." : "Connected. Nothing was sent.", loop ? "error" : undefined);
+}
+/* Follow every line from Who enters: what is reached, what goes round in a circle, and each way through. */
+function jScan() {
+  const seen = new Set(), loops = [], routes = [], all = []; jWalk(jAll(), s => all.push(s));
+  const done = new Set(), open = new Set();
+  (function deep(port) { const id = jNext(port); if (!id) return; if (open.has(id)) { if (!loops.includes(id)) loops.push(id); return; } if (done.has(id)) return; seen.add(id); open.add(id); jOuts(jNode(id)).forEach(deep); open.delete(id); done.add(id); })("trigger");
+  (function walk(port, trail, picks) {
+    if (routes.length >= 60) return; const id = jNext(port);
+    if (!id || trail.includes(id)) { routes.push({ ids: trail, picks, loop: !!id }); return; }
+    const s = jNode(id), t = [...trail, id];
+    if (s.type === "end") routes.push({ ids: t, picks, end: true }); else if (s.type === "split") s.paths.forEach(p => walk(p.id, t, [...picks, p])); else walk(id, t, picks);
+  })("trigger", [], []);
+  return { seen, loops, routes, off: new Set(all.filter(s => !seen.has(s.id)).map(s => s.id)) };
+}
+/* Does what someone would really get make sense? "fail" stops review, "warn" does not. */
+function jSense() {
+  const S = jScan(), out = [], once = new Set(), add = (level, id, text) => { if (!once.has(id + text)) { once.add(id + text); out.push({ level, id, text }); } }, msg = s => s.type === "whatsapp" || s.type === "email";
+  S.off.forEach(id => add("fail", id, jLabel(id) + " is not connected. Draw a line to it, or delete it."));
+  S.loops.forEach(id => add("fail", id, "The lines go round in a circle back to " + jLabel(id) + ". Graduates would get the same steps again."));
+  if (![...S.seen].some(id => msg(jNode(id)))) add("fail", "trigger", "Nobody is sent a message. Connect a WhatsApp or email step.");
+  S.routes.forEach(r => {
+    let gap = null, last = null, over = false; const steps = r.ids.map(jNode), end = steps[steps.length - 1]; let k = 0;
+    steps.forEach(s => {
+      if (s.type === "delay") { if (!(+s.n >= 1)) add("fail", s.id, "A time delay needs to be at least 1 " + (s.unit === "hours" ? "hour" : "day") + "."); if (gap !== null) gap += (+s.n || 0) * (s.unit === "hours" ? 1 : 24); }
+      if (s.type === "split") { const p = r.picks[k++]; if (p && p.field === "Survey state" && p.value === "Completed" && p.op !== "is not") over = true; }
+      if (msg(s)) {
+        if (over) add("warn", s.id, jLabel(s.id) + " goes to people who have already finished the survey.");
+        if (last && gap < 48 && !(s.type === "whatsapp" && jReplied(s.id))) add("warn", s.id, jLabel(s.id) + (gap ? " is only " + plural(gap, "hour") + " after " : " goes out straight after ") + jLabel(last.id) + ". Leave at least 48 hours, or it will be held back.");
+        last = s; gap = 0;
+      }
+    });
+    if (end && end.type === "delay" && !r.loop) add("fail", end.id, jLabel(end.id) + " leads nowhere. Connect it to a step, or delete it.");
+  });
+  jWalk(jAll(), s => {
+    if (s.type !== "split" || !S.seen.has(s.id)) return; const to = s.paths.map(p => jNext(p.id)), seen = new Set();
+    if (to[0] && to.every(x => x === to[0])) add("warn", s.id, "Every path in " + jTitle(s) + " leads to the same step, so the split changes nothing.");
+    s.paths.forEach(p => { const k = p.otherwise || !p.field ? "" : [p.field, p.op, p.value].join("|"); if (k && seen.has(k)) add("warn", s.id, "Two paths in " + jTitle(s) + " ask the same thing, so nobody takes the second one."); seen.add(k); });
+  });
+  return out;
+}
+/* The way one example graduate would go, following the lines as they are now */
+function jRoute(who) {
+  const is = { mei: ["Started", "Completed"], lewis: ["Not started"] }[who] || ["Started", "Part-way"], ids = []; let port = "trigger", id;
+  while ((id = jNext(port)) && !ids.includes(id)) { ids.push(id); const s = jNode(id); if (s.type === "end") break; port = s.type !== "split" ? id : (s.paths.find(p => !p.otherwise && p.field === "Survey state" && is.includes(p.value) === (p.op !== "is not")) || s.paths.find(p => p.otherwise) || s.paths[0]).id; }
+  return ids;
+}
+const jWide = steps => Math.max(280, ...steps.filter(s => s.type === "split").map(s => s.paths.reduce((t, p) => t + jWide(p.steps) + 16, -16)));
+const jW = () => { jAll(); return Math.max(760, jWide(jState().steps) + 80, jState().loose.reduce((t, s) => t + jWide([s]) + 16, 64)); };
+const jPort = port => `<button type="button" class="jport" data-jport="${port}" aria-label="Draw a line from ${esc(jLabel(port) === "Step" ? "Who enters" : jLabel(port))}" title="Drag to a step to connect"></button>`;
+const jGo = (port, label) => { const now = jNext(port), all = []; jWalk(jAll(), s => { if (s.id !== port && !s.paths?.some(p => p.id === port)) all.push(s); }); return `<label class="rh-field"><span class="rh-field__label">${label}</span><select class="rh-select" data-jgo="${port}"><option value="">Nothing. It stops here</option>${all.map(s => `<option value="${s.id}" ${now === s.id ? "selected" : ""}>${esc(jLabel(s.id))}</option>`).join("")}</select></label>`; };
+/* ---------- Drawing them ---------- */
+function jXY(el, side) { const box = document.querySelector(".jinner").getBoundingClientRect(), r = el.getBoundingClientRect(), z = jState().zoom; return { x: (r.left + r.width / 2 - box.left) / z, y: ((side === "top" ? r.top : side === "mid" ? r.top + r.height / 2 : r.bottom) - box.top) / z }; }
+/* Down, across, down. The upright part goes where it crosses the fewest cards. */
+function jPathD(a, b, cards) {
+  if (Math.abs(a.x - b.x) < 2 && b.y > a.y && !cards.some(c => c.l < a.x && c.r > a.x && c.t > a.y + 2 && c.b < b.y - 2)) return "M" + a.x + " " + a.y + "V" + b.y;
+  const y1 = a.y + 12, y2 = b.y - 14, hit = (l, r, t, z) => cards.filter(c => c.l < r && c.r > l && c.t < z && c.b > t).length;
+  const xs = [a.x, b.x, (a.x + b.x) / 2, ...cards.flatMap(c => [c.l - 12, c.r + 12])], cost = x => 2000 * (hit(x - 2, x + 2, Math.min(y1, y2), Math.max(y1, y2)) + hit(Math.min(a.x, x), Math.max(a.x, x), y1 - 1, y1 + 1) + hit(Math.min(b.x, x), Math.max(b.x, x), y2 - 1, y2 + 1)) + Math.abs(a.x - x) + Math.abs(b.x - x);
+  const x = xs.reduce((m, v) => cost(v) < cost(m) ? v : m), P = [[a.x, a.y], [a.x, y1], [x, y1], [x, y2], [b.x, y2], [b.x, b.y]].filter((p, i, l) => !i || p[0] !== l[i - 1][0] || p[1] !== l[i - 1][1]);
+  return P.map((p, i) => { if (!i) return "M" + p; if (i === P.length - 1) return "L" + p; const q = P[i - 1], n = P[i + 1], cut = (u) => { const d = Math.hypot(u[0] - p[0], u[1] - p[1]), k = Math.min(8, d / 2) / (d || 1); return [p[0] + (u[0] - p[0]) * k, p[1] + (u[1] - p[1]) * k]; }; return "L" + cut(q) + "Q" + p + " " + cut(n); }).join("");
+}
+function jDraw() {
+  const svg = document.getElementById("jlines"), inner = document.querySelector(".jinner"); if (!svg || !inner || !inner.offsetWidth) return;
+  const j = jState(), z = j.zoom, S = jScan(), cv = document.getElementById("jcanvas");
+  if (!cv.dataset.jset) { if (j.at) { cv.scrollLeft = j.at[0]; cv.scrollTop = j.at[1]; } else cv.scrollLeft = (cv.scrollWidth - cv.clientWidth) / 2; cv.dataset.jset = "1"; }
+  const box = inner.getBoundingClientRect(); /* measured after scrolling */
+  const cards = [...inner.querySelectorAll(".jnode")].map(n => { const r = n.getBoundingClientRect(); return { l: (r.left - box.left) / z, r: (r.right - box.left) / z, t: (r.top - box.top) / z, b: (r.bottom - box.top) / z }; });
+  const card = id => inner.querySelector('.jnode[data-jnode="' + id + '"]'), dot = id => inner.querySelector('[data-jport="' + id + '"]');
+  let h = '<defs><marker id="jtip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8z" fill="context-stroke"/></marker></defs>';
+  jWalk(jAll(), s => { if (s.type === "split") s.paths.forEach(p => { const lab = inner.querySelector('[data-jlab-path="' + p.id + '"]'), c = card(s.id); if (lab && c) h += '<path class="jl" d="' + jPathD(jXY(c), jXY(lab, "top"), []) + '"/>'; }); });
+  jPorts().forEach(port => {
+    const to = jNext(port), a = dot(port), b = to && card(to); if (!a || !b) return;
+    const d = jPathD(jXY(a, "mid"), jXY(b, "top"), cards), own = port in j.links, loop = S.loops.includes(to) && own;
+    h += '<g class="jlg ' + (own ? "is-own " : "") + (loop ? "is-loop " : "") + (j.line === port ? "is-on" : "") + '" data-jline="' + port + '"><path class="jl" d="' + d + '" marker-end="url(#jtip)"/><path class="jl__hit" d="' + d + '"/></g>';
+  });
+  svg.innerHTML = h + '<path id="jghost" class="jl jl--new" d="" marker-end="url(#jtip)"/>';
+  const pill = document.getElementById("jcut"), on = j.line && svg.querySelector('[data-jline="' + j.line + '"] .jl');
+  if (pill) { pill.hidden = !on; if (on) { const p = on.getPointAtLength(on.getTotalLength() / 2); pill.style.left = p.x + "px"; pill.style.top = p.y + "px"; pill.dataset.jcut = j.line; } }
+}
+let jPull = null;
+function jAim(x, y) { const n = document.elementFromPoint(x, y), c = n && n.closest(".jinner .jnode"); document.querySelectorAll(".jnode.is-aim").forEach(e => e !== c && e.classList.remove("is-aim")); if (c && c.dataset.jnode !== jPull.port && c.dataset.jnode !== "trigger") c.classList.add("is-aim"); return c; }
+document.addEventListener("pointerdown", e => {
+  const p = e.target.closest && e.target.closest("[data-jport]"); if (!p || e.button > 0) return;
+  e.preventDefault(); p.focus({ preventScroll: true }); if (p.hasPointerCapture && p.hasPointerCapture(e.pointerId)) p.releasePointerCapture(e.pointerId);
+  jPull = { port: p.dataset.jport, x: e.clientX, y: e.clientY, a: jXY(p, "mid"), moved: false };
+});
+document.addEventListener("pointermove", e => {
+  if (!jPull) return; if (!jPull.moved && Math.hypot(e.clientX - jPull.x, e.clientY - jPull.y) < 5) return;
+  jPull.moved = true; document.body.classList.add("is-jline");
+  const inner = document.querySelector(".jinner"), ghost = document.getElementById("jghost"), cv = document.getElementById("jcanvas"); if (!inner || !ghost) return;
+  const v = cv.getBoundingClientRect(); if (e.clientY > v.bottom - 40) cv.scrollTop += 14; else if (e.clientY < v.top + 40) cv.scrollTop -= 14; if (e.clientX > v.right - 40) cv.scrollLeft += 14; else if (e.clientX < v.left + 40) cv.scrollLeft -= 14;
+  const box = inner.getBoundingClientRect(), z = jState().zoom, x = (e.clientX - box.left) / z, y = (e.clientY - box.top) / z, a = jPull.a, k = Math.max(30, Math.abs(y - a.y) / 2);
+  ghost.setAttribute("d", "M" + a.x + " " + a.y + "C" + a.x + " " + (a.y + k) + " " + x + " " + (y - k) + " " + x + " " + y); jAim(e.clientX, e.clientY);
+});
+function jPullEnd() { jPull = null; document.body.classList.remove("is-jline"); document.querySelectorAll(".jnode.is-aim").forEach(e => e.classList.remove("is-aim")); const g = document.getElementById("jghost"); if (g) g.setAttribute("d", ""); }
+document.addEventListener("pointerup", e => { if (!jPull) return; const p = jPull, c = p.moved && jAim(e.clientX, e.clientY); jPullEnd(); if (!p.moved) return; jJustPulled = true; setTimeout(() => { jJustPulled = false; }, 0); if (c) jConnect(p.port, c.dataset.jnode); else toast("Drop the line on a step to connect it."); });
+document.addEventListener("pointercancel", () => { if (jPull) jPullEnd(); });
+let jJustPulled = false;
+/* Before the other handlers, so choosing where a line goes does not also open that step */
+window.addEventListener("click", e => {
+  const t = e.target.closest ? e.target : null, j = state.journey; if (!t || !j || !document.getElementById("jcanvas")) return; const q = s => t.closest(s), stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+  if (jJustPulled) { jJustPulled = false; stop(); return; }
+  let el;
+  if ((el = q("[data-jcut]"))) { stop(); jConnect(el.dataset.jcut, ""); return; }
+  if (q("[data-jundo]")) { stop(); jUndo(); return; }
+  if (q("[data-jstop]")) { stop(); j.from = null; render(); return; }
+  if ((el = q("[data-jport]"))) { stop(); j.from = j.from === el.dataset.jport ? null : el.dataset.jport; j.line = null; render(); return; }
+  if (j.from && (el = q(".jinner [data-jnode]"))) { stop(); jConnect(j.from, el.dataset.jnode); return; }
+  if ((el = q("[data-jline]"))) { stop(); j.line = j.line === el.dataset.jline ? null : el.dataset.jline; jDraw(); return; }
+  if (q("#jcanvas") && !q("button,.jnode,.jmenu")) { if (j.pick) { stop(); const type = j.pick; j.pick = null; jLoose(type); return; } if (j.line) { j.line = null; jDraw(); } }
+}, true);
+window.addEventListener("keydown", e => {
+  const j = state.journey; if (e.key !== "Escape" || !j || !(jPull || j.from || j.line) || !document.getElementById("jcanvas")) return;
+  e.preventDefault(); e.stopImmediatePropagation(); if (jPull) { jPullEnd(); return; } j.from = j.line = null; render();
+}, true);
+document.addEventListener("change", e => { if (e.target.dataset && e.target.dataset.jgo) { const port = e.target.dataset.jgo; jConnect(port, e.target.value); document.querySelector('[data-jgo="' + port + '"]')?.focus({ preventScroll: true }); } });
+document.addEventListener("scroll", e => { if (e.target.id === "jcanvas" && e.target.dataset.jset && state.journey) state.journey.at = [e.target.scrollLeft, e.target.scrollTop]; }, true);
+window.addEventListener("resize", () => requestAnimationFrame(jDraw));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => jDraw());
+/* Dropped on empty canvas: it waits there until a line reaches it. */
+function jLoose(type) {
+  const j = jState(), node = jBlank(type); jAll(); j.loose.push(node);
+  Object.assign(j, { sel: node.id, drawer: null, slot: null, pick: null, unsaved: true, backup: null, backupSentence: "Not on the journey", undo: null });
+  toast("Added " + jTitle(node) + ". Draw a line to it to connect it."); render(); jShow(node.id);
+}
+const jShow = id => requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.jinner .jnode[data-jnode="' + id + '"]')?.scrollIntoView({ block: "center", inline: "center" })));
 function jGlyph(type) { return { whatsapp: "✆", email: "✉", hosted: "▭", phone: "☎", assign: "→", alert: "!", rag: "●", delay: "⏱", split: "⑂", end: "✓", trigger: "⚡" }[type] || "•"; }
 function jKind(s) { return { whatsapp: "WhatsApp", email: "Email", hosted: "Branded page", phone: "Careers", assign: "Careers", alert: "Careers", rag: "Careers", delay: "Time delay", split: "Split", end: "End", trigger: "Trigger" }[s.type] || "Step"; }
 function journeyAlerts() {
@@ -10476,13 +10653,13 @@ function journeyAlerts() {
       }
       if (s.type === "split") s.paths.forEach(p => {
         if (!p.otherwise && !p.field) out.push({ level: "fail", id: s.id, text: "Add criteria for " + (p.name || "a path") });
-        if (!p.steps.length) out.push({ level: "fail", id: s.id, text: (p.otherwise ? "Otherwise" : (p.name || "A path")) + " has no step" });
+        if (!jNext(p.id)) out.push({ level: "fail", id: s.id, text: (p.otherwise ? "Otherwise" : (p.name || "A path")) + " has no step. Connect it, or add an End step." });
         walk(p.steps);
       });
     });
   }
-  walk(jState().steps);
-  return out;
+  walk(jAll());
+  return [...out, ...jSense()];
 }
 function jBlank(type) {
   const id = jid(), base = { id, type, configured: false };
@@ -10501,8 +10678,9 @@ function jInsert(pathKey, index, type) {
   const list = jList(pathKey);
   if (!list) return;
   const node = jBlank(type);
-  list.splice(index, 0, node);
-  const j = jState();
+  const j = jState(), before = index ? list[index - 1] : null, port = before ? (jOuts(before).length === 1 && before.type !== "split" ? before.id : "") : pathKey === "root" ? "trigger" : pathKey;
+  list.splice(index, 0, node); j.undo = null;
+  if (port && port in j.links) { if (jOuts(node).length === 1) j.links[node.id] = j.links[port]; delete j.links[port]; }
   j.sel = node.id; j.drawer = null; j.slot = null; j.pick = null; j.unsaved = true; j.backup = null; j.backupSentence = "Not on the journey";
   toast("Added " + jTitle(node) + ". Set it up, then save the draft. Nothing was sent.");
   render();
@@ -10579,7 +10757,7 @@ function jInspector() {
   const s = jNode(jState().sel);
   if (!s) return `<div class="rh-card__head"><div><h2 class="rh-card__title">Settings</h2></div></div><div class="rh-card__body"><p class="rh-label-sm">Select a step to edit it. Nothing is sent.</p></div>`;
   let body = "";
-  if (s.type === "trigger") body = `<p>${esc(jSay(s))}</p><label class="rh-field"><span class="rh-field__label">Cohort</span><input class="rh-input" value="2025/26 UG graduates" disabled></label><p class="rh-label-sm">Only graduates with a confirmed course end date are included. 64 are held until the window date is verified.</p>${jLocks()}`;
+  if (s.type === "trigger") body = `<p>${esc(jSay(s))}</p><label class="rh-field"><span class="rh-field__label">Cohort</span><input class="rh-input" value="2025/26 UG graduates" disabled></label>${jGo("trigger", "First step")}<p class="rh-label-sm">Only graduates with a confirmed course end date are included. 64 are held until the window date is verified.</p>${jLocks()}`;
   else if (s.type === "whatsapp") {
     const f = jWa(s, jReplied(s.id)), n = s.count != null ? +s.count : (s.labels || []).length, lim = jLim(s);
     body = `<p class="jfmt ${f.ok ? "" : "is-bad"}" id="jFmt">${esc(f.label)}</p>
@@ -10596,7 +10774,7 @@ function jInspector() {
     ${s.paths.map((p, i) => `<section class="rh-card" style="padding:10px"><div class="split"><b>${p.otherwise ? "Otherwise" : "Check " + (i + 1)}</b><span class="rh-row">${p.otherwise ? "" : `<button type="button" class="rh-btn rh-btn--ghost rh-btn--sm" data-jpathmove="up:${p.id}" ${i === 0 ? "disabled" : ""}>Up</button><button type="button" class="rh-btn rh-btn--ghost rh-btn--sm" data-jpathmove="down:${p.id}" ${s.paths[i + 1] && s.paths[i + 1].otherwise ? "disabled" : ""}>Down</button><button type="button" class="rh-btn rh-btn--ghost rh-btn--sm" data-jpathrm="${p.id}">Remove</button>`}</span></div>
       ${p.otherwise ? `<p class="rh-label-sm">Everyone else.</p>` : `<label class="rh-field"><span class="rh-field__label">Path name</span><input class="rh-input" data-jpf="${p.id}" data-jpk="name" value="${esc(p.name || "")}"></label>
         <label class="rh-field"><span class="rh-field__label">If</span><span class="rh-row"><select class="rh-select" data-jpf="${p.id}" data-jpk="field"><option value="">Choose</option>${Object.keys(J_VALS).map(k => `<option ${p.field === k ? "selected" : ""}>${k}</option>`).join("")}</select><select class="rh-select" data-jpf="${p.id}" data-jpk="op"><option ${p.op !== "is not" ? "selected" : ""}>is</option><option ${p.op === "is not" ? "selected" : ""}>is not</option></select><select class="rh-select" data-jpf="${p.id}" data-jpk="value">${(J_VALS[p.field] || ["—"]).map(v => `<option ${p.value === v ? "selected" : ""}>${v}</option>`).join("")}</select></span></label>
-        <p class="rh-label-sm">${p.field ? "If " + p.field.toLowerCase() + " " + p.op + " " + p.value + "." : "Add path criteria. This path is already on the canvas."}</p>`}
+        <p class="rh-label-sm">${p.field ? "If " + p.field.toLowerCase() + " " + p.op + " " + p.value + "." : "Add path criteria. This path is already on the canvas."}</p>`}${jGo(p.id, "Then go to")}
     </section>`).join("")}
     <button type="button" class="rh-btn rh-btn--secondary rh-btn--sm" data-jaddpath="${s.id}">Add path</button>`;
   else if (s.type === "phone") body = `<label class="rh-field"><span class="rh-field__label">Queue</span><select class="rh-select" data-jbind="queue"><option>Finish the survey with them by phone</option></select></label><label class="rh-field"><span class="rh-field__label">Assign by</span><select class="rh-select" data-jbind="assign"><option>Allocation rules</option></select></label><p class="rh-label-sm">Answers entered on the call are saved as phone-assisted, with the adviser's name. No message is sent by this step.</p>`;
@@ -10604,35 +10782,40 @@ function jInspector() {
   else if (s.type === "alert") body = `<label class="rh-field"><span class="rh-field__label">Tell</span><input class="rh-input" data-jbind="who" value="${esc(s.who || "")}"></label><label class="rh-field"><span class="rh-field__label">When</span><input class="rh-input" data-jbind="when" value="${esc(s.when || "")}"></label><p class="rh-label-sm">This stays inside the university. The graduate is not messaged.</p>`;
   else if (s.type === "rag") body = `<p>${esc(jSay(s))}</p><p class="rh-label-sm">The support light is a signal for careers, not an official TEF grade.</p>`;
   else body = `<p>${esc(jSay(s))}</p>`;
-  return `<div class="rh-card__head"><div><div class="rh-node__kind">${jGlyph(s.type)} ${jKind(s)}</div><h2 class="rh-card__title">${esc(jTitle(s))}</h2></div><button type="button" class="rh-btn rh-btn--ghost rh-btn--sm" data-jclose aria-label="Close settings">✕</button></div><div class="rh-card__body rh-stack" style="gap:12px">${body}${jFoot(s)}</div>`;
+  return `<div class="rh-card__head"><div><div class="rh-node__kind">${jGlyph(s.type)} ${jKind(s)}</div><h2 class="rh-card__title">${esc(jTitle(s))}</h2></div><button type="button" class="rh-btn rh-btn--ghost rh-btn--sm" data-jclose aria-label="Close settings">✕</button></div><div class="rh-card__body rh-stack" style="gap:12px">${body}${["trigger", "split", "end"].includes(s.type) ? "" : jGo(s.id, "Then go to")}${jFoot(s)}</div>`;
 }
 function jLibrary() {
   const j = jState();
-  return `<div class="rh-card__head"><div><h2 class="rh-card__title">Actions</h2></div></div><div class="rh-card__body" style="padding-top:0">${J_LIB.map(([g, items]) => `<div class="ph">${g}</div>${items.map(([type, label]) => `<div class="rh-palette__item pal ${j.pick === type ? "is-picked" : ""}" draggable="true" data-jpal="${type}" role="button" tabindex="0"><span class="pi ${type === "whatsapp" ? "t" : "n"}">${jGlyph(type)}</span>${label}</div>`).join("")}`).join("")}<p class="rh-label-sm" style="margin:12px 8px 0">Drag onto a +, or click a row and then click +. Cards stay in a tree, so the journey cannot get messy.</p></div>`;
+  return `<div class="rh-card__head"><div><h2 class="rh-card__title">Actions</h2></div></div><div class="rh-card__body" style="padding-top:0">${J_LIB.map(([g, items]) => `<div class="ph">${g}</div>${items.map(([type, label]) => `<div class="rh-palette__item pal ${j.pick === type ? "is-picked" : ""}" draggable="true" data-jpal="${type}" role="button" tabindex="0"><span class="pi ${type === "whatsapp" ? "t" : "n"}">${jGlyph(type)}</span>${label}</div>`).join("")}`).join("")}<p class="rh-label-sm" style="margin:12px 8px 0">Drag onto a + to add it there, or onto empty space to connect it yourself. To draw a line, drag from the dot under a step to another step.</p></div>`;
 }
 function jDrawer() {
   const j = jState();
   const head = (title) => `<div class="rh-card__head"><div><h2 class="rh-card__title">${title}</h2></div><button type="button" class="rh-btn rh-btn--ghost rh-btn--sm" data-jback>Back</button></div>`;
   if (j.drawer === "alerts") {
-    const rows = journeyAlerts();
-    return head("Alerts") + `<div class="rh-card__body rh-stack" style="gap:8px">${rows.length ? rows.map(a => `<button type="button" class="rh-btn rh-btn--secondary" data-jfix="${a.id}" style="justify-content:flex-start;height:auto;white-space:normal;text-align:left">${esc(a.text)}</button>`).join("") : `<p>Nothing is unfinished, and every WhatsApp step is within the Twilio limits.</p>`}<p class="rh-label-sm">An alert blocks submit for review. Nothing is sent.</p></div>`;
+    const rows = journeyAlerts(), fails = rows.filter(a => a.level === "fail"), warns = rows.filter(a => a.level !== "fail"), S = jScan(), row = a => `<button type="button" class="jchk is-${a.level}" data-jfix="${a.id}"><span aria-hidden="true">${a.level === "fail" ? "!" : "?"}</span><span>${esc(a.text)}</span></button>`;
+    const good = [[!S.off.size, "Every step is connected"], [!S.loops.length, "Nothing goes round in a circle"], [!S.loops.length && !fails.some(a => /leads nowhere|has no step/.test(a.text)), "Every way through finishes"], [!warns.some(a => /48 hours/.test(a.text)), "Messages are at least 48 hours apart"], [!fails.some(a => /^Set up|criteria/.test(a.text)), "Every step is set up"]].filter(x => x[0]);
+    return head("Flow check") + `<div class="rh-card__body rh-stack" style="gap:12px"><div class="jverdict is-${fails.length ? "fail" : warns.length ? "warn" : "ok"}" role="status"><b>${fails.length ? plural(fails.length, "thing") + " to fix" : warns.length ? "Works, with " + plural(warns.length, "thing") + " to look at" : "This flow is ready"}</b><span>${fails.length ? "Fix these before you send it for review." : warns.length ? "You can send it for review as it is." : "Everyone who enters gets a clear way through."}</span></div>
+      ${rows.length ? `<div class="rh-stack" style="gap:6px">${fails.map(row).join("")}${warns.map(row).join("")}</div>` : ""}
+      ${good.length ? `<ul class="jgood">${good.map(x => `<li><span aria-hidden="true">✓</span>${x[1]}</li>`).join("")}</ul>` : ""}
+      <details class="jways" ${S.routes.length <= 4 ? "open" : ""}><summary>${plural(S.routes.length, "way")} through${S.routes.length >= 60 ? ", or more" : ""}</summary>${S.routes.slice(0, 12).map(r => `<div class="jway"><b>${esc(r.picks.map(p => p.otherwise ? "Otherwise" : p.name || "Path").join(", then ") || "Everyone")}</b><span>${esc(r.ids.map(jNode).filter(s => s.type !== "split").map(s => jLabel(s.id)).join(" → ") || "No steps")}${r.loop ? " → round again" : ""}</span></div>`).join("")}${S.routes.length > 12 ? `<p class="rh-label-sm">Showing the first 12.</p>` : ""}</details>
+      ${fails.length ? "" : `<button type="button" class="rh-btn rh-btn--primary rh-btn--sm" data-jdrawer="status">Submit for review</button>`}</div>`;
   }
   if (j.drawer === "history") return head("History") + `<div class="rh-card__body rh-stack" style="gap:12px">${j.log.map(e => `<article><div class="rh-label-sm">${esc(e.at)} · ${esc(e.who)}</div><b>${esc(e.what)}</b><dl class="rh-kv"><dt>Old</dt><dd>${esc(e.old)}</dd><dt>New</dt><dd>${esc(e.neu)}</dd></dl></article>`).join("")}</div>`;
   if (j.drawer === "preview") {
     const p = PERSONAS.find(x => x.id === j.persona) || PERSONAS[0];
-    const walk = J_WALK[p.id] || J_WALK.alex;
+    const ids = jRoute(p.id), usual = J_WALK[p.id] || J_WALK.alex, walk = { ids, note: ids.filter(id => (jNode(id) || {}).type !== "split" || id === "split1").join() === usual.ids.join() ? usual.note : p.name.split(" ")[0] + " follows the lines as you have drawn them." };
     const msg = jNode(walk.ids.find(id => (jNode(id) || {}).type === "whatsapp"));
     const text = msg ? (msg.body || "").replaceAll("{first_name}", p.name.split(" ")[0]).replaceAll("{course}", p.course).replaceAll("{survey_link}", "survey.bucks.ac.uk/r/example").replaceAll("{resume_at}", "the saved question") : "";
     return head("Preview") + `<div class="rh-card__body rh-stack" style="gap:10px"><div class="rh-row" style="gap:6px;flex-wrap:wrap">${PERSONAS.map(x => `<button type="button" class="rh-btn rh-btn--secondary rh-btn--sm" data-jpersona="${x.id}" aria-pressed="${x.id === p.id}">${esc(x.name.split(" ")[0])}</button>`).join("")}</div><p>${esc(walk.note)}</p><ol class="rh-label-sm">${walk.ids.map(id => `<li>${esc(jTitle(jNode(id)) || id)}</li>`).join("")}</ol>${msg ? `<div class="rh-phone" style="width:100%"><div class="rh-phone__bar"><span class="rh-avatar" style="width:28px;height:28px;background:var(--on-primary);color:var(--primary)">B</span><div>Bucks Careers<small>Business account</small></div></div><div class="rh-phone__chat"><div class="rh-bubble">${esc(text)}<time>09:02</time></div></div></div>` : ""}<p class="rh-label-sm">Example graduate. Nothing is sent. Use Send demo in the header for the allowlist only.</p></div>`;
   }
   const fails = journeyAlerts().filter(a => a.level === "fail");
-  return head("Update status") + `<div class="rh-card__body rh-stack" style="gap:10px"><label class="rh-field"><span class="rh-field__label">Status</span><select class="rh-select" id="jStatus"><option value="draft" selected>Draft</option><option value="review" ${fails.length ? "disabled" : ""}>Submit for review</option></select><span class="rh-field__help">Live is not on this list. Approve and go live stay on Review, and each asks before anything changes.</span></label>${fails.length ? `<div class="rh-banner rh-banner--warning"><span class="rh-banner__mark">!</span><div>${fails.length} alert${fails.length === 1 ? "" : "s"} must be fixed before review. <button type="button" class="linkbtn" data-jdrawer="alerts">View alerts</button></div></div>` : `<p class="rh-label-sm">No alerts. Submitting still does not send, and it does not make this live.</p>`}<button type="button" class="rh-btn rh-btn--primary" data-jstatus>Save status</button></div>`;
+  return head("Update status") + `<div class="rh-card__body rh-stack" style="gap:10px"><label class="rh-field"><span class="rh-field__label">Status</span><select class="rh-select" id="jStatus"><option value="draft" selected>Draft</option><option value="review" ${fails.length ? "disabled" : ""}>Submit for review</option></select><span class="rh-field__help">Live is not on this list. Approve and go live stay on Review, and each asks before anything changes.</span></label>${fails.length ? `<div class="rh-banner rh-banner--warning"><span class="rh-banner__mark">!</span><div>${plural(fails.length, "thing")} to fix before review. <button type="button" class="linkbtn" data-jdrawer="alerts">See the flow check</button></div></div>` : `<p class="rh-label-sm">The flow check passed. Submitting still does not send, and it does not make this live.</p>`}<button type="button" class="rh-btn rh-btn--primary" data-jstatus>Save status</button></div>`;
 }
-function jSlot(pathKey, index) {
-  const j = jState();
+function jSlot(pathKey, index, prev) {
+  const j = jState(), port = !index ? (pathKey === "root" ? "trigger" : pathKey) : prev && prev.type !== "split" && prev.type !== "end" ? prev.id : "";
   const at = pathKey + ":" + index;
   const armed = !!j.pick;
-  return `<div class="jgap"><button type="button" class="jslot ${armed ? "is-armed" : ""}" data-jslot="${at}" aria-label="Add a step here">${armed ? "Add" : "+"}</button>${j.slot === at ? `<div class="jmenu" role="menu">${J_LIB.map(([, items]) => items.map(([type, label]) => `<button type="button" data-jadd="${type}" data-jat="${at}">${jGlyph(type)} ${label}</button>`).join("")).join("")}</div>` : ""}</div>`;
+  return `<div class="jgap">${port ? jPort(port) : ""}<button type="button" class="jslot ${armed ? "is-armed" : ""}" data-jslot="${at}" aria-label="${prev && prev.type === "split" ? "Add a step for everyone after this split" : "Add a step here"}">${armed ? "Add" : "+"}</button>${j.slot === at ? `<div class="jmenu" role="menu">${J_LIB.map(([, items]) => items.map(([type, label]) => `<button type="button" data-jadd="${type}" data-jat="${at}">${jGlyph(type)} ${label}</button>`).join("")).join("")}</div>` : ""}</div>`;
 }
 function jBlurb(s) {
   const raw = s.type === "email" ? (s.subject || s.body || "") : (s.body || "");
@@ -10642,41 +10825,42 @@ function jBlurb(s) {
 }
 function jCard(s) {
   const j = jState();
-  const hot = j.drawer === "preview" && ((J_WALK[j.persona] || J_WALK.alex).ids || []).includes(s.id);
+  const hot = j.drawer === "preview" && jRoute(j.persona).includes(s.id);
   const f = s.type === "whatsapp" ? jWa(s, jReplied(s.id)) : null;
   const bad = !!(f && !f.ok);
   const todo = !s.configured || bad;
-  const badge = bad ? `<span class="rh-badge rh-badge--amber" title="${esc(f.label)}">Not allowed</span>` : !s.configured ? `<span class="rh-badge rh-badge--amber">Set up</span>` : s.stats ? `<span class="rh-badge rh-badge--green">Live</span>` : "";
+  const off = jScan().off.has(s.id), badge = off ? `<span class="rh-badge rh-badge--amber">Not connected</span>` : bad ? `<span class="rh-badge rh-badge--amber" title="${esc(f.label)}">Not allowed</span>` : !s.configured ? `<span class="rh-badge rh-badge--amber">Set up</span>` : s.stats ? `<span class="rh-badge rh-badge--green">Live</span>` : "";
   const line = (s.type === "whatsapp" || s.type === "email") ? jBlurb(s) : jSay(s);
   const cls = s.type === "delay" ? "rh-node--delay" : s.type === "split" ? "rh-node--split" : (s.type === "whatsapp" || s.type === "email" || s.type === "hosted") ? "rh-node--message" : "";
-  return `<div class="jnode rh-node ${cls} ${j.sel === s.id ? "rh-is-selected" : ""} ${todo ? "jnode--todo" : ""} ${hot ? "is-onpath" : ""}" data-jnode="${s.id}" role="button" tabindex="0"><div class="rh-node__head"><div><div class="rh-node__kind">${jGlyph(s.type)} ${jKind(s)}</div><div class="rh-node__title">${esc(jTitle(s))}</div></div>${badge}</div><div class="rh-node__body">${esc(line)}</div>${s.stats ? `<div class="rh-node__body node-stats">${s.stats.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}</div>`;
+  return `<div class="jnode rh-node ${cls} ${j.sel === s.id ? "rh-is-selected" : ""} ${todo || off ? "jnode--todo" : ""} ${off ? "is-off" : ""} ${j.from === s.id ? "is-from" : ""} ${hot ? "is-onpath" : ""}" data-jnode="${s.id}" role="button" tabindex="0"><div class="rh-node__head"><div><div class="rh-node__kind">${jGlyph(s.type)} ${jKind(s)}</div><div class="rh-node__title">${esc(jTitle(s))}</div></div>${badge}</div><div class="rh-node__body">${esc(line)}</div>${s.stats ? `<div class="rh-node__body node-stats">${s.stats.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}</div>`;
 }
 function jTree(steps, key) {
   let html = jSlot(key, 0);
-  steps.forEach((s, i) => {
-    html += jCard(s);
-    if (s.type === "split") html += `<div class="jbranches">${s.paths.map(p => `<div class="rh-branch"><span class="rh-branch__label ${p.otherwise ? "rh-branch__label--no" : ""}">${p.otherwise ? "Otherwise" : esc(p.name || "Path")}</span><p class="jpath">${esc(p.otherwise ? "Everyone else. A missing read receipt takes this path and is not counted as opened." : (p.field ? "If " + p.field.toLowerCase() + " " + p.op + " " + p.value + "." : "Add path criteria"))}</p>${jTree(p.steps, p.id)}</div>`).join("")}</div>`;
-    html += jSlot(key, i + 1);
-  });
+  steps.forEach((s, i) => { html += jCard(s) + jBranches(s) + (steps[i + 1] || !["split", "end"].includes(s.type) ? jSlot(key, i + 1, s) : ""); });
   return html;
 }
+function jBranches(s) {
+  return s.type !== "split" ? "" : `<div class="jbranches">${s.paths.map(p => `<div class="rh-branch"><span class="rh-branch__label ${p.otherwise ? "rh-branch__label--no" : ""}" data-jlab-path="${p.id}">${p.otherwise ? "Otherwise" : esc(p.name || "Path")}</span><p class="jpath">${esc(p.otherwise ? "Everyone else. A missing read receipt takes this path and is not counted as opened." : (p.field ? "If " + p.field.toLowerCase() + " " + p.op + " " + p.value + "." : "Add path criteria"))}</p>${jTree(p.steps, p.id)}</div>`).join("")}</div>`;
+}
+const jLooseRow = () => { const l = (jAll(), jState().loose); return l.length ? `<div class="jloose"><p class="rh-label-sm">Added, not placed yet. Draw a line to connect.</p><div class="jloose__row">${l.map(s => `<div class="rh-branch">${jCard(s)}${jBranches(s)}${s.type === "split" || s.type === "end" ? "" : `<div class="jgap">${jPort(s.id)}</div>`}</div>`).join("")}</div></div>` : ""; };
 function jMap() {
   const j = jState();
-  const hot = j.drawer === "preview" ? ((J_WALK[j.persona] || J_WALK.alex).ids || []) : [];
+  const hot = j.drawer === "preview" ? jRoute(j.persona) : [];
   const rows = [];
-  jWalk(j.steps, s => rows.push(s));
+  jWalk(jAll(), s => rows.push(s));
   return rows.map(s => `<button type="button" data-jnode="${s.id}" class="${j.sel === s.id ? "on" : ""} ${hot.includes(s.id) ? "hot" : ""}" title="${esc(jTitle(s))}"></button>`).join("");
 }
 function journeyView() {
-  const j = jState();
+  const j = jState(), W = jW();
   const fails = journeyAlerts().filter(a => a.level === "fail");
-  return `<div class="split"><div class="rh-row" style="gap:8px"><button type="button" class="rh-btn rh-btn--secondary rh-btn--sm" data-jdrawer="alerts">Alerts${fails.length ? ` · ${fails.length}` : ""}</button><button type="button" class="rh-btn rh-btn--secondary rh-btn--sm" data-jdrawer="history">History</button><button type="button" class="rh-btn rh-btn--secondary rh-btn--sm" data-jdrawer="preview">Preview</button><button type="button" class="rh-btn rh-btn--secondary rh-btn--sm" data-jdrawer="status">Update status</button></div><span class="rh-label-sm">Draft v4 · live v3 stays as it is · nothing is sent</span></div>
+  requestAnimationFrame(jDraw);
+  return `<div class="split"><div class="rh-row" style="gap:8px;flex-wrap:wrap"><button type="button" class="rh-btn rh-btn--primary rh-btn--sm" data-jdrawer="alerts">Check flow${fails.length ? ` · ${fails.length} to fix` : ""}</button><button type="button" class="rh-btn rh-btn--secondary rh-btn--sm" data-jdrawer="history">History</button><button type="button" class="rh-btn rh-btn--secondary rh-btn--sm" data-jdrawer="preview">Preview</button><button type="button" class="rh-btn rh-btn--secondary rh-btn--sm" data-jdrawer="status">Update status</button></div><span class="rh-label-sm">Draft v4 · live v3 stays as it is · nothing is sent</span></div>
     <div class="builder jbuild">
       <aside class="rh-card jside jlib">${jLibrary()}</aside>
       <div class="jstage">
-        <div class="jzoom jzoom--quiet"><button type="button" data-jgrid>${j.grid ? "Hide grid" : "Grid"}</button><button type="button" data-jtop>Top</button></div>
+        <div class="jzoom jzoom--quiet"><button type="button" data-jgrid>${j.grid ? "Hide grid" : "Grid"}</button><button type="button" data-jtop>Top</button>${j.undo ? `<button type="button" data-jundo>Undo line</button>` : ""}</div>${j.from ? `<div class="jhint" role="status">Choose the step that ${esc(j.from === "trigger" ? "Who enters" : jLabel(j.from))} goes to <button type="button" class="linkbtn" data-jstop>Cancel</button></div>` : ""}
         <div class="jzoom"><button type="button" data-jzoom="-1" aria-label="Zoom out">−</button><span>${Math.round(j.zoom * 100)}%</span><button type="button" data-jzoom="1" aria-label="Zoom in">+</button><button type="button" data-jzoom="fit">Fit</button><button type="button" data-jzoom="100">100%</button></div>
-        <div class="rh-canvas jcanvas ${j.grid ? "" : "jcanvas--plain"}" id="jcanvas"><div class="jsizer" style="width:${Math.round(760 * j.zoom)}px"><div class="jinner" style="transform:scale(${j.zoom})"><div class="jnode rh-node rh-node--trigger ${j.sel === "trigger" ? "rh-is-selected" : ""}" data-jnode="trigger" role="button" tabindex="0"><div class="rh-node__head"><div><div class="rh-node__kind">⚡ Trigger</div><div class="rh-node__title">Who enters</div></div></div><div class="rh-node__body">${esc(jSay(j.trigger))}</div></div>${jTree(j.steps, "root")}</div></div></div>
+        <div class="rh-canvas jcanvas ${j.grid ? "" : "jcanvas--plain"} ${j.from ? "is-linking" : ""}" id="jcanvas"><div class="jsizer" style="width:${Math.round(W * j.zoom)}px"><div class="jinner" style="width:${W}px;transform:scale(${j.zoom})"><svg id="jlines" class="jlines" aria-hidden="true"></svg><button type="button" class="rh-btn rh-btn--secondary rh-btn--sm jcut" id="jcut" data-jcut="" hidden>Remove line</button><div class="jnode rh-node rh-node--trigger ${j.sel === "trigger" ? "rh-is-selected" : ""}" data-jnode="trigger" role="button" tabindex="0"><div class="rh-node__head"><div><div class="rh-node__kind">⚡ Trigger</div><div class="rh-node__title">Who enters</div></div></div><div class="rh-node__body">${esc(jSay(j.trigger))}</div></div>${jTree(j.steps, "root")}${jLooseRow()}</div></div></div>
         ${j.mini ? `<div class="jmini" aria-label="Journey map">${jMap()}</div>` : ""}
       </div>
       <aside class="rh-card jside jset">${j.drawer ? jDrawer() : jInspector()}</aside>
@@ -10684,7 +10868,7 @@ function journeyView() {
 }
 function jZoomBy(v) {
   const j = jState();
-  if (v === "fit") { const cv = document.getElementById("jcanvas"); j.zoom = cv ? Math.max(0.45, Math.min(1, (cv.clientWidth - 32) / 760)) : 0.8; }
+  if (v === "fit") { const cv = document.getElementById("jcanvas"); j.zoom = cv ? Math.max(0.45, Math.min(1, (cv.clientWidth - 32) / jW(), (cv.clientHeight - 16) / (cv.querySelector(".jinner").offsetHeight - 60))) : 0.8; j.at = null; }
   else if (v === "100") j.zoom = 1;
   else j.zoom = Math.max(0.4, Math.min(1.4, Math.round((j.zoom + (+v) * 0.1) * 100) / 100));
   render();
@@ -10702,17 +10886,18 @@ document.addEventListener("dragend", () => endJDrag());
 document.addEventListener("dragover", e => {
   if (!document.body.classList.contains("is-jdrag")) return;
   const z = e.target.closest && e.target.closest("[data-jslot]");
-  if (!z) return;
+  if (!z) { if (e.target.closest && e.target.closest("#jcanvas")) e.preventDefault(); document.querySelectorAll(".jslot.is-over").forEach(x => x.classList.remove("is-over")); return; }
   e.preventDefault();
   document.querySelectorAll(".jslot.is-over").forEach(x => { if (x !== z) x.classList.remove("is-over"); });
   z.classList.add("is-over");
 });
 document.addEventListener("drop", e => {
   const z = e.target.closest && e.target.closest("[data-jslot]");
-  if (!z) return;
+  if (!z && !(e.target.closest && e.target.closest("#jcanvas"))) return;
   let d; try { d = JSON.parse(e.dataTransfer.getData("text/plain")); } catch (_) { return; }
   if (!d.jpal) return;
   e.preventDefault();
+  if (!z) { endJDrag(); jLoose(d.jpal); return; }
   const [path, index] = z.dataset.jslot.split(":");
   jInsert(path, +index, d.jpal);
   endJDrag();
@@ -10757,8 +10942,8 @@ document.addEventListener("click", e => {
     J.slot = J.slot === el.dataset.jslot ? null : el.dataset.jslot; render(); return;
   }
   if (el.dataset.jpal) { J.pick = J.pick === el.dataset.jpal ? null : el.dataset.jpal; J.slot = null; render(); return; }
-  if (el.dataset.jfix) { state.fmode = "journey"; J.drawer = null; jSelect(el.dataset.jfix); return; }
-  if (el.dataset.jdrawer) { J.drawer = el.dataset.jdrawer; render(); return; }
+  if (el.dataset.jfix) { state.fmode = "journey"; J.drawer = null; jSelect(el.dataset.jfix); jShow(el.dataset.jfix); return; }
+  if (el.dataset.jdrawer) { J.drawer = el.dataset.jdrawer; render(); requestAnimationFrame(() => document.querySelector(".jset")?.scrollIntoView({ block: "nearest" })); return; }
   if (el.dataset.jzoom) { jZoomBy(el.dataset.jzoom); return; }
   if (el.dataset.jlib != null) { J.lib = !J.lib; if (!J.lib) { J.sel = null; J.drawer = null; } render(); return; }
   if (el.dataset.jgrid != null) { J.grid = !J.grid; render(); return; }
@@ -10766,7 +10951,7 @@ document.addEventListener("click", e => {
   if (el.dataset.jstatus != null) {
     const v = (document.getElementById("jStatus") || {}).value || "draft";
     if (v === "review") {
-      if (journeyAlerts().some(a => a.level === "fail")) { toast("Fix the alerts before review. Nothing was sent.", "error"); return; }
+      if (journeyAlerts().some(a => a.level === "fail")) { toast("Fix what the flow check found before review. Nothing was sent.", "error"); return; }
       const camp = CAMPAIGNS.find(x => x.id === state.campaign); if (camp && (camp.status === "draft" || camp.id === "draft-new")) camp.status = "review";
       state.tabs.builder = "review"; J.drawer = null; toast("Submitted for review. Nothing was sent, and this is not live."); render(); return;
     }
@@ -10826,7 +11011,7 @@ document.addEventListener("wheel", e => {
   j.zoom = Math.max(0.4, Math.min(1.4, j.zoom * (e.deltaY < 0 ? 1.08 : 0.93)));
   const inner = cv.querySelector(".jinner"), sizer = cv.querySelector(".jsizer"), lab = document.querySelector(".jzoom span");
   if (inner) inner.style.transform = "scale(" + j.zoom + ")";
-  if (sizer) sizer.style.width = Math.round(760 * j.zoom) + "px";
+  if (sizer) sizer.style.width = Math.round(jW() * j.zoom) + "px";
   if (lab) lab.textContent = Math.round(j.zoom * 100) + "%";
 }, { passive: false });
 
@@ -11574,7 +11759,7 @@ function fillTokens(text, persona) {
     .replaceAll("{activity}", activityNounV3(p.a))
     .replaceAll("{careers_url}", "bucks.example/careers")
     .replaceAll("{careers_email}", "careers@bucks.example")
-    .replaceAll("{survey_link}", "survey.bucks.ac.uk/r/example").replaceAll("{reward}", (r => r ? rewardSay(r) : "{reward}")(rewardOf((CAMPAIGNS.find(c => c.id === state.campaign) || {}).reward)))
+    .replaceAll("{survey_link}", "survey.bucks.ac.uk/r/example").replaceAll("{reward_details}", (c => c && rewardOf(c.reward) ? rwLine(rewardOf(c.reward), c) : "{reward_details}")(CAMPAIGNS.find(c => c.id === state.campaign))).replaceAll("{reward}", (r => r ? rewardSay(r) : "{reward}")(rewardOf((CAMPAIGNS.find(c => c.id === state.campaign) || {}).reward)))
     .replaceAll("{resume_at}", "the saved question");
 }
 function previewPersona() {
@@ -11823,7 +12008,7 @@ const CX_TODAY = new Date(2026, 10, 9);
 const CX_PURPOSES = ["Careers event", "Information", "Follow-up"];
 const CX_TONES = [["c25", "Navy"], ["pgt", "Teal"], ["c24", "Slate"], ["nur", "Sand"]];
 const CX_FOLLOW = ["Not clicked", "Clicked", "Delivered, read unknown", "Custom"];
-const CX_TOKENS = ["first_name", "course", "adviser", "event_link", "booking_link", "reward"];
+const CX_TOKENS = ["first_name", "course", "adviser", "event_link", "booking_link", "reward_details"];
 const CX_CAP = { paths: 5, messages: 12 };
 const CX_CH = {
   WhatsApp: { key: "wa", icon: "whatsapp", label: "WhatsApp", noun: "WhatsApp", rate: "whatsapp", can: g => /whatsapp/i.test(g.consent) },
@@ -11926,8 +12111,7 @@ function costChip(c) {
 }
 function ensureSurveyLinks() {
   if (typeof jState !== "function" || typeof jWalk !== "function") return;
-  const j = jState();
-  jWalk(j.steps, s => {
+  jWalk(jAll(), s => {
     if ((s.type === "whatsapp" || s.type === "email" || s.type === "sms") && s.body && !/\{survey_link\}|survey\.bucks\.ac\.uk/.test(s.body)) {
       s.body = String(s.body).replace(/\s*$/, "") + (s.type === "email" ? "\n\n" : " ") + "{survey_link} Reply STOP to opt out.";
     }
@@ -12439,7 +12623,7 @@ function cxMsgChecks(s, p, m) {
     const n = String(m.body || "").length;
     if (n > 160) add("warn", "Message", `${n} characters, so it sends as ${Math.ceil(n / 153)} texts.`, "message");
   }
-  const bad = cxTokens(`${m.body} ${m.subject} ${m.button}`).filter(t => !CX_TOKENS.includes(t) && t !== "survey_link");
+  const bad = cxTokens(`${m.body} ${m.subject} ${m.button}`).filter(t => !CX_TOKENS.includes(t) && t !== "survey_link" && t !== "reward");
   if (bad.length) add("warn", "Message", `Unknown personalisation: ${[...new Set(bad)].map(t => `{${t}}`).join(", ")}. It would show as typed.`, "message");
   return out;
 }
@@ -15232,7 +15416,7 @@ function walkPhone(l, first) {
 }
 const whoLine = (w, r) => { const bits = [r.left && `${fmt(r.left)} left out`, r.narrowed && `${fmt(r.narrowed)} not in the groups you ticked`, r.opted && `${fmt(r.opted)} opted out`].filter(Boolean); return bits.length ? bits.join(", ") + "." : "Nobody is left out."; };
 PAGES["survey-send"] = () => {
-  const w = sendNow(), src = outSources(), from = src.find(x => x.key === w.src), r = whoFor(w), n = r.people.length, over = n > PLAN.listAllowance, lib = LIBRARY.filter(l => !l.gone), l = lib.find(x => x.id === w.survey) || lib[0], pk = sendPlan(w), P = pk === "own" ? w.own : remPlan(pk), bad = planBad(P, w.reward || "") || rwMsgBad(w.rwMsg, rewardOf(w.reward)), cost = n ? planCost(P, n, w.reward, askOf(l, w.sl.ch)) : null, known = r.base.some(g => g.completion > 0), name = sendName(w), draft = l.status === "draft" || libDirty(l);
+  const w = sendNow(), src = outSources(), from = src.find(x => x.key === w.src), r = whoFor(w), n = r.people.length, over = n > PLAN.listAllowance, lib = LIBRARY.filter(l => !l.gone), l = lib.find(x => x.id === w.survey) || lib[0], pk = sendPlan(w), P = pk === "own" ? w.own : remPlan(pk), bad = planBad(P, w.reward || "") || rwMsgBad(w.rwMsg, rewardOf(w.reward), w.rwAd), cost = n ? planCost(P, n, w.reward, askOf(l, w.sl.ch)) : null, known = r.base.some(g => g.completion > 0), name = sendName(w), draft = l.status === "draft" || libDirty(l);
   const missing = w.mode === "follow" && !w.lists.length && from ? "" : "";
   const opt = (v, t, s) => `<button type="button" class="ctype__opt" role="radio" aria-checked="${w.mode === v}" data-smode="${v}"><b>${t}</b><span>${s}</span></button>`;
   const step = (i, t, s, body) => `<section class="rh-card sendstep" aria-label="${t}"><div class="rh-card__head"><div><h2 class="rh-card__title"><span class="sendstep__n">${i}</span>${t}</h2>${s ? `<p class="rh-card__sub">${s}</p>` : ""}</div></div><div class="rh-card__body">${body}</div></section>`;
@@ -15260,10 +15444,10 @@ const draftsKeep = () => keepIt(DRAFT_KEY, CAMPAIGNS.filter(c => c.mine && c.sta
 function sendCreate() {
   const w = sendNow(), r = whoFor(w), n = r.people.length, l = LIBRARY.find(x => x.id === w.survey) || LIBRARY[0], src = outSources().find(x => x.key === w.src), name = sendName(w);
   if (!n || n > PLAN.listAllowance || l.status === "draft" || planBad(sendPlan(w) === "own" ? w.own : remPlan(sendPlan(w)), w.reward || "")) return;
-  const oops = rwMsgBad(w.rwMsg, rewardOf(w.reward)); if (oops) { toast(oops, "error"); document.getElementById("rwMsg")?.focus(); return; }
+  const oops = rwMsgBad(w.rwMsg, rewardOf(w.reward), w.rwAd); if (oops) { toast(oops, "error"); document.getElementById("rwMsg")?.focus(); return; }
   const old = CAMPAIGNS.find(c => c.id === "draft-new"); if (old && !old.named) CAMPAIGNS.splice(CAMPAIGNS.indexOf(old), 1);
   const id = CAMPAIGNS.some(c => c.id === "draft-new") ? "draft-" + Date.now().toString(36) : "draft-new";
-  const c = { id, name, cohort: andList(w.lists.map(listNamed)), channel: "WhatsApp first, then email", status: "draft", start: "—", end: "—", audience: n, budget: +w.budget || "", weeks: +w.weeks, sl: clone(w.sl), rwMsg: w.rwMsg || "", named: true, mine: true, listIds: w.lists.slice(), notListIds: w.dont.slice(), fresh: w.mode === "new" };
+  const c = { id, name, cohort: andList(w.lists.map(listNamed)), channel: "WhatsApp first, then email", status: "draft", start: "—", end: "—", audience: n, budget: +w.budget || "", weeks: +w.weeks, sl: clone(w.sl), rwMsg: w.rwMsg || "", rwAd: w.rwAd || "", named: true, mine: true, listIds: w.lists.slice(), notListIds: w.dont.slice(), fresh: w.mode === "new" };
   if (w.mode === "follow" && src) c.followOf = src.name;
   CAMPAIGNS.unshift(c); CAMP_PROG[id] = [0, n, 0]; if (state.campSuccess) delete state.campSuccess[id];
   setCampUses(id, REG_BANK.some(k => libGraph(l).nodes[k]) ? ["tef", "league"] : ["tef"]); useSurvey(c, l); c.reward = w.reward || ""; Object.assign(pushOf(c), { level: sendPlan(w), set: true }); if (sendPlan(w) === "own") { const p = pushOf(c); p.level = "custom"; p.own = clone(w.own); ownSync(p); }
@@ -16517,13 +16701,13 @@ const RM = kept(MSG_KEY, [
   { id: "nudge", name: "Gentle reminder", text: "Hi {first_name}, your check-in is still open. It takes about 5 minutes: {survey_link}" },
   { id: "help", name: "Do you need a hand?", text: "Hi {first_name}, did something stop you finishing your check-in? Reply here and we will help, or carry on: {survey_link}" },
   { id: "resume", name: "Carry on where you stopped", text: "Hi {first_name}, your answers so far are saved. Carry on here: {survey_link}" },
-  { id: "reward", name: "Reminder with the reward", text: "Hi {first_name}, finish your check-in and you get {reward}. {survey_link}" },
+  { id: "reward", name: "Reminder with the reward", text: "Hi {first_name}. {reward_details} by simply filling in our survey: {survey_link}" },
   { id: "last", name: "Last reminder", text: "Hi {first_name}, this is our last reminder about your check-in. It takes about 5 minutes: {survey_link}" }
 ]);
-const MSG_VARS = [["first_name", "First name"], ["course", "Course"], ["adviser", "Their adviser"], ["survey_link", "Survey link"], ["reward", "Reward"]];
+const MSG_VARS = [["first_name", "First name"], ["course", "Course"], ["adviser", "Their adviser"], ["survey_link", "Survey link"], ["reward_details", "Reward details"]];
 const msgOf = id => RM.find(m => m.id === id) || RM[1];
 const stepMsg = (P, i) => P.steps[i].msg || (i && i === P.steps.length - 1 ? "last" : "nudge");
-const fillMsg = (t, rw) => t.replace(/\{([a-z_]+)\}/g, (a, k) => ({ first_name: "Alex", course: "BSc Computing", adviser: "Jas Patel", survey_link: "survey.bucks.ac.uk/r/example", reward: rw ? rewardSay(rw) : "[choose a reward]" }[k] ?? a)) + STOP_LINE;
+const fillMsg = (t, rw, o) => t.replace(/\{([a-z_]+)\}/g, (a, k) => ({ first_name: "Alex", course: "BSc Computing", adviser: "Jas Patel", survey_link: "survey.bucks.ac.uk/r/example", reward: rw ? rewardSay(rw) : "[choose a reward]", reward_details: rw ? rwLine(rw, o) : "[choose a reward]" }[k] ?? a)) + STOP_LINE;
 
 /* ---- Rewards ---- */
 const RW_KEY = "risehe-rewards-v1", GIVEN_KEY = "risehe-rewards-given-v1";
@@ -16543,11 +16727,20 @@ const RW_BRANDS = ["Amazon voucher", "One4all voucher", "Other high-street vouch
 const RW_BY = { rise: ["RISE HE sends the vouchers", "We send them and bill your account."], own: ["We give them out ourselves", "You get the list of graduates who should have one."] };
 const rwCount = r => r.type === "draw" ? r.winners : r.limit || 0, rwTotal = r => r.value * rwCount(r), rwNoun = (r, n) => { const w = r.name.replace(/ draw$/i, "").replace(/^(?!Amazon|One4all)./, c => c.toLowerCase()); return n === 1 || /s$/.test(w) ? w : w + "s"; };
 const rwTarget = attr => attr === "data-srw" ? sendNow() : pushEnt();
-/* The first message, written from the reward. The numbers stay as variables, so they always match the reward. */
-const RW_VARS = [["first_name", "First name"], ["course", "Course"], ["reward_count", "How many"], ["reward_value", "Value"], ["reward_type", "Reward"], ["survey_link", "Survey link"]];
-const rwDefault = r => `Hi {first_name}, congratulations on finishing {course}. How are things going? ${r.type === "draw" ? `Finish this check-in for a chance to win ${r.winners === 1 ? "a" : "one of {reward_count}"} {reward_value} {reward_type}` : "Be one of the first {reward_count} graduates to finish this check-in and get a {reward_value} {reward_type}"}: {survey_link}`;
-const rwFill = (t, r) => r ? t.replace(/\{([a-z_]+)\}/g, (a, k) => ({ first_name: "Alex", course: "BSc Computing", survey_link: "survey.bucks.ac.uk/r/example", reward_count: fmt(rwCount(r)), reward_value: money0(r.value), reward_type: rwNoun(r, r.type === "draw" ? r.winners : 1), reward: rewardSay(r) }[k] ?? a)) + STOP_LINE : "";
-const rwMsgBad = (t, r) => !r || !t ? "" : !t.includes("{survey_link}") ? "Add the survey link to the reward message." : (t.match(/\{[^}]*\}/g) || []).some(k => ![...RW_VARS, ...MSG_VARS].some(v => `{${v[0]}}` === k)) ? "The reward message has a detail we cannot fill in." : "";
+/* The reward line: how the university advertises the reward. {reward_details} drops it into any message, the way {first_name} drops in a name.
+   A reward keeps its own line. One send can use different wording without changing the others. */
+const RW_AD_VARS = [["reward_count", "How many"], ["reward_value", "Value"], ["reward_type", "Reward"]];
+const rwAdDefault = r => r.type === "draw" ? `Be in for the chance to win ${r.winners === 1 ? "a" : "1 of {reward_count}"} {reward_value} {reward_type}` : "Be one of the first {reward_count} graduates to get a {reward_value} {reward_type}";
+const rwAdFill = (t, r) => t.replace(/\{([a-z_]+)\}/g, (a, k) => ({ reward_count: fmt(rwCount(r)), reward_value: money0(r.value), reward_type: rwNoun(r, r.type === "draw" ? r.winners : 1) }[k] ?? a));
+const rwAdText = (r, o) => (o && o.rwAd || r.ad || "").trim() || rwAdDefault(r), rwLine = (r, o) => rwAdFill(rwAdText(r, o), r);
+const rwAdBad = t => { const k = (t.match(/\{[^}]*\}/g) || []).find(x => !RW_AD_VARS.some(v => `{${v[0]}}` === x)); return k ? `${k} cannot be used in the reward line` : ""; };
+/* Typed numbers are allowed, but they should match what is really on offer. */
+const rwAdOff = (t, r) => (rwAdFill(t, r).replace(r.name, "").match(/£?\d[\d,]*(\.\d+)?/g) || []).some(x => { const n = +x.replace(/[£,]/g, ""); return x[0] === "£" ? n !== r.value && n !== rwTotal(r) : n !== 1 && n !== rwCount(r); }) ? `Check the numbers. This reward is ${fmt(rwCount(r))} × ${money0(r.value)}.` : "";
+const rwChips = (list, into, label) => `<div class="atypes" role="group" aria-label="${label}">${list.map(v => `<button type="button" class="achip" data-rwvar="${v[0]}" data-rwinto="${into}">${v[1]}</button>`).join("")}</div>`;
+const RW_VARS = [["first_name", "First name"], ["course", "Course"], ["reward_details", "Reward details"], ["survey_link", "Survey link"]];
+const rwDefault = () => "Hi {first_name}, congratulations on finishing {course}. {reward_details} by simply filling in our survey: {survey_link}";
+const rwFill = (t, r, o) => r ? rwAdFill(t.replace(/\{([a-z_]+)\}/g, (a, k) => ({ first_name: "Alex", course: "BSc Computing", survey_link: "survey.bucks.ac.uk/r/example", reward: rewardSay(r), reward_details: rwLine(r, o) }[k] ?? a)), r) + STOP_LINE : "";
+const rwMsgBad = (t, r, ad) => !r ? "" : rwAdBad(ad || "") ? rwAdBad(ad) : !t ? "" : !t.includes("{survey_link}") ? "Add the survey link to the reward message." : (t.match(/\{[^}]*\}/g) || []).some(k => ![...RW_VARS, ...RW_AD_VARS, ...MSG_VARS, ["reward"]].some(v => `{${v[0]}}` === k)) ? "The reward message has a detail we cannot fill in." : "";
 const rewardMax = (r, n) => !r ? 0 : r.type === "draw" ? r.value * Math.min(r.winners, n) : r.value * Math.min(r.limit || n, n);
 { const c = CAMPAIGNS.find(x => x.id === "c25"); if (c && c.reward === undefined) c.reward = "coffee"; }
 /* who has earned a reward from one survey, in the order they finished */
@@ -16561,11 +16754,12 @@ const RW_SEEDED = 88; /* example: the first 88 were handed out before today */
 const givenOf = (x, i) => { const v = GIVEN[x.c.id + ":" + x.g.key]; return v ? v.at ? v : null : x.c.id === "c25" && x.r.id === "coffee" && i < RW_SEEDED ? { at: "2 Nov 2026", by: "Euan M" } : null; };
 const ledger = () => CAMPAIGNS.flatMap(c => earned(c).map((x, i) => ({ ...x, given: givenOf(x, i) })));
 const rewardPick = (id, attr) => {
-  const r = rewardOf(id), type = r ? r.type : "", mine = REWARDS.filter(x => (!x.gone || x === r) && x.type === type), o = rwTarget(attr), msg = r ? o.rwMsg || rwDefault(r) : "";
+  const r = rewardOf(id), type = r ? r.type : "", mine = REWARDS.filter(x => (!x.gone || x === r) && x.type === type), o = rwTarget(attr), msg = r ? o.rwMsg || rwDefault() : "", ad = r ? rwAdText(r, o) : "";
   return `<div class="rh-stack" style="gap:16px"><div class="sendplans" role="radiogroup" aria-label="Reward">${RW_TYPES.map(x => `<button type="button" role="radio" aria-checked="${type === x[0]}" data-rwkind="${attr}:${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join("")}</div>
   ${r ? `<div class="rh-field"><span class="rh-field__label" id="rwMine">Your saved rewards</span><div class="sendplans" role="radiogroup" aria-labelledby="rwMine">${mine.map(x => `<button type="button" role="radio" aria-checked="${x === r}" ${attr}="${x.id}"><b>${money0(x.value)} ${esc(rwNoun(x, 1))}</b><span>${rewardWho(x)}</span><span>Up to ${money0(rwTotal(x))} in total</span></button>`).join("")}</div></div>
   <div class="rh-row" style="gap:10px;flex-wrap:wrap"><button type="button" class="rh-btn rh-btn--secondary rh-btn--sm" data-rwedit="${r.id}" data-rwfor="${attr}">Change this reward</button><button type="button" class="rh-btn rh-btn--ghost rh-btn--sm" data-rwedit="" data-rwfor="${attr}" data-rwas="${type}">${icon("plus", 14)} New reward</button><span class="rh-label-sm">${RW_BY[r.by || "own"][0]}. ${RW_BY[r.by || "own"][1]}</span></div>
-  <div class="rwmsg"><div class="split"><label class="rh-field__label" for="rwMsg">First message, with the reward in it</label>${o.rwMsg && o.rwMsg !== rwDefault(r) ? `<button type="button" class="linkbtn" data-rwmsgx="${attr}">Put back our wording</button>` : ""}</div><textarea class="rh-textarea" id="rwMsg" rows="4" maxlength="900" data-rwmsg="${attr}">${esc(msg)}</textarea><div class="atypes" aria-label="Add a detail">${RW_VARS.map(v => `<button type="button" class="achip" data-rwvar="${v[0]}">${v[1]}</button>`).join("")}</div><p class="rh-label-sm" style="margin:0">Change the wording if you like. The number and value come from the reward above, so they always match.</p><div class="mmprev"><span class="rh-label-sm">What a graduate sees</span><p id="rwPrev">${esc(rwFill(msg, r))}</p></div></div>` : `<span class="rh-label-sm">A reward never depends on the answers someone gives.${REWARDS.some(x => !x.gone) ? "" : " You have not saved any rewards yet. Pick a kind to add your first."}</span>`}</div>`;
+  <div class="rwmsg"><div class="split"><label class="rh-field__label" for="rwAd">How you advertise the reward</label>${o.rwAd && o.rwAd !== rwAdText(r) ? `<button type="button" class="linkbtn" data-rwadx="${attr}">Put back the saved wording</button>` : ""}</div><textarea class="rh-textarea" id="rwAd" rows="2" maxlength="200" data-rwad="${attr}" aria-describedby="rwAdH">${esc(ad)}</textarea>${rwChips(RW_AD_VARS, "rwAd", "Add a reward detail")}<p class="rh-label-sm" id="rwAdH" style="margin:0">Reads as: “<b id="rwAdPrev">${esc(rwLine(r, o))}</b>”. Add it to any message with <b>Reward details</b>.</p><p class="pushwarn" id="rwAdWarn" aria-live="polite" ${rwAdBad(ad) || rwAdOff(ad, r) ? "" : "hidden"}>${esc(rwAdBad(ad) || rwAdOff(ad, r))}</p></div>
+  <div class="rwmsg"><div class="split"><label class="rh-field__label" for="rwMsg">First message</label>${o.rwMsg && o.rwMsg !== rwDefault() ? `<button type="button" class="linkbtn" data-rwmsgx="${attr}">Put back our wording</button>` : ""}</div><textarea class="rh-textarea" id="rwMsg" rows="4" maxlength="900" data-rwmsg="${attr}">${esc(msg)}</textarea>${rwChips(RW_VARS, "rwMsg", "Add a detail")}<p class="rh-label-sm" style="margin:0">Reward details puts in the line above.</p><div class="mmprev"><span class="rh-label-sm">What a graduate sees</span><p id="rwPrev">${esc(rwFill(msg, r, o))}</p></div></div>` : `<span class="rh-label-sm">A reward never depends on the answers someone gives.${REWARDS.some(x => !x.gone) ? "" : " You have not saved any rewards yet. Pick a kind to add your first."}</span>`}</div>`;
 };
 function rewardModal(id, forAttr, as) {
   const r = rewardOf(id) || { type: as || "each", name: RW_BRANDS[0], value: 10, limit: 50, winners: 5, by: "rise", how: "Code by email", terms: "" }, n = rwCount(r) || 50; state.rwFor = forAttr || "";
@@ -16576,9 +16770,16 @@ function rewardModal(id, forAttr, as) {
     <fieldset class="lkeep"><legend class="rh-field__label">Who gives them out?</legend>${Object.entries(RW_BY).map(([k, v]) => `<label><input type="radio" name="rwBy" value="${k}" ${(r.by || "own") === k ? "checked" : ""}><span><b>${v[0]}</b><span class="rh-label-sm">${v[1]}</span></span></label>`).join("")}</fieldset>
     <div class="form-grid"><label class="rh-field"><span class="rh-field__label">What it is</span><select class="rh-select" id="rwBrand">${RW_BRANDS.map(b => `<option ${r.name === b ? "selected" : ""}>${b}</option>`).join("")}<option value="" ${own ? "selected" : ""}>Something else</option></select><span class="rh-field__help">Example choices. Suppliers are not confirmed.</span></label><label class="rh-field"><span class="rh-field__label">How they get it</span><select class="rh-select" id="rwHow">${["Code by email", "Code by text message", "Collect on campus", "Gift to a charity"].map(h => `<option ${h === r.how ? "selected" : ""}>${h}</option>`).join("")}</select></label></div>
     <div id="rwNameW" ${own ? "" : "hidden"}>${field("Name of the reward", "rwName", own ? r.name : "", "text", 'maxlength="50" placeholder="Campus shop voucher"')}</div>
+    <div class="rh-field"><label class="rh-field__label" for="rwAdM">How you advertise it</label><textarea class="rh-textarea" id="rwAdM" rows="2" maxlength="200">${esc(rwAdText(r))}</textarea>${rwChips(RW_AD_VARS, "rwAdM", "Add a reward detail")}<span class="rh-field__help">Reads as: “<b id="rwAdMP"></b>”. Add it to any message with Reward details.</span></div>
     <label class="rh-field"><span class="rh-field__label">Rules graduates can read</span><textarea class="rh-textarea" id="rwTerms" rows="3" placeholder="Left empty, we write these for you">${esc(r.terms)}</textarea></label>`, `data-rwsave="${id || ""}"`, "Save reward", 600); rwSum();
 }
-const rwSum = () => { const b = document.getElementById("rwTot"), n = +val("rwN") || 0, v = +val("rwVal") || 0; if (b) b.textContent = `${fmt(n)} × ${money0(v)} = ${money0(n * v)}`; };
+const rwSum = () => { const b = document.getElementById("rwTot"), n = +val("rwN") || 0, v = +val("rwVal") || 0; if (b) b.textContent = `${fmt(n)} × ${money0(v)} = ${money0(n * v)}`; rwAdMDraw(); };
+/* The reward as it stands in the open form */
+const rwFormNow = () => { const type = document.querySelector('[data-rwtype][aria-checked="true"]').dataset.rwtype, n = Math.round(+val("rwN")) || 0; return { type, name: val("rwBrand") || val("rwName") || "voucher", value: +val("rwVal") || 0, limit: n, winners: n }; };
+function rwAdMDraw() {
+  const a = document.getElementById("rwAdM"), p = document.getElementById("rwAdMP"); if (!a || !p) return;
+  const r = rwFormNow(); if (["each", "draw"].some(t => [1, 2].some(w => a.value === rwAdDefault({ type: t, winners: w })))) a.value = rwAdDefault(r); p.textContent = rwAdFill(a.value.trim() || rwAdDefault(r), r);
+}
 const rwTerms = r => r.type === "draw" ? `One entry for each graduate who finishes before the survey closes. ${plural(r.winners, "winner")} picked at random and told within 14 days.` : `One for each of the first ${fmt(r.limit)} graduates who finish the survey.`;
 ROUTES.push("rewards"); PARENT.rewards = "outreach"; PAGE_SECTION.rewards = "Outreach"; ASK_CTX.rewards = "Rewards"; OUT_GO.rewards = "rewards"; NAV_SUBS.outreach[1].push(["rewards", "Rewards"]);
 const __outTabN = outTab; outTab = r => r === "rewards" ? "rewards" : __outTabN(r);
@@ -16599,7 +16800,7 @@ PAGES.rewards = () => {
   const draws = CAMPAIGNS.filter(c => (rewardOf(c.reward) || {}).type === "draw" && c.id === "c25" && !earned(c).length);
   const used = r => CAMPAIGNS.filter(c => c.reward === r.id);
   return { head: head({ crumbs: [["Outreach", "outreach"], ["Rewards"]], title: "Rewards", sub: "Rewards your university has saved, and who is waiting for theirs", actions: `<button type="button" class="rh-btn rh-btn--primary" data-rwedit="">${icon("plus", 15)} New reward</button>` }), body: `<div class="rh-stack">
-    ${REWARDS.some(r => !r.gone) ? "" : `<div class="rh-empty"><div style="font-weight:600">You have not saved any rewards yet</div><button type="button" class="linkbtn" data-rwedit="">Add your first reward</button></div>`}<div class="rwgrid">${REWARDS.filter(r => !r.gone).map(r => `<section class="rh-card iscard" data-flip="rw:${r.id}">${anHead(esc(r.name), rewardWho(r))}<div class="rwval">${money0(r.value)}</div><p class="rh-label-sm">${rewardWho(r) && `Up to ${money0(rwTotal(r))} in total · `}${RW_BY[r.by || "own"][0]} · ${used(r).length ? `used by ${esc(andList(used(r).map(c => c.name)))}` : "not used yet"}</p><p class="rwterms">${esc(r.terms)}</p><div class="rh-row" style="gap:8px"><button type="button" class="rh-btn rh-btn--secondary rh-btn--sm" data-rwedit="${r.id}" aria-label="Change ${esc(r.name)}">Change</button><button type="button" class="rh-btn rh-btn--ghost rh-btn--sm" data-rwdel="${r.id}" aria-label="Remove ${esc(r.name)}">Remove</button></div></section>`).join("")}</div>
+    ${REWARDS.some(r => !r.gone) ? "" : `<div class="rh-empty"><div style="font-weight:600">You have not saved any rewards yet</div><button type="button" class="linkbtn" data-rwedit="">Add your first reward</button></div>`}<div class="rwgrid">${REWARDS.filter(r => !r.gone).map(r => `<section class="rh-card iscard" data-flip="rw:${r.id}">${anHead(esc(r.name), rewardWho(r))}<div class="rwval">${money0(r.value)}</div><p class="rh-label-sm">${rewardWho(r) && `Up to ${money0(rwTotal(r))} in total · `}${RW_BY[r.by || "own"][0]} · ${used(r).length ? `used by ${esc(andList(used(r).map(c => c.name)))}` : "not used yet"}</p><p style="margin:0">“${esc(rwLine(r))}”</p><p class="rwterms">${esc(r.terms)}</p><div class="rh-row" style="gap:8px"><button type="button" class="rh-btn rh-btn--secondary rh-btn--sm" data-rwedit="${r.id}" aria-label="Change ${esc(r.name)}">Change</button><button type="button" class="rh-btn rh-btn--ghost rh-btn--sm" data-rwdel="${r.id}" aria-label="Remove ${esc(r.name)}">Remove</button></div></section>`).join("")}</div>
     ${draws.map(drawCard).join("")}
     ${ledgerCard()}</div>` };
 };
@@ -16613,7 +16814,7 @@ const pick1 = (list, k) => (list.find(x => x[0] === k) || list[0])[1];
 const fromName = i => i ? `reminder ${i}` : "the invite";
 const ruleSay = r => `If ${r.who ? pick1(ruleWho(), r.who) : "they"} ${pick1(RULE_ON, r.on)} within ${plural(r.days, "day")} of ${fromName(r.from)}, ${r.act === "send" ? `${r.msg === "same" ? "send the same message again" : `send “${msgOf(r.msg).name}”`} by ${r.ch === "best" ? "their usual channel" : REM_CH[r.ch][0].replace("Text", "text").replace("Email", "email")}` : pick1(RULE_DO, r.act)}.`;
 const newRule = () => ({ on: "opened", from: 0, days: 3, act: "send", msg: "help", ch: "best", who: "" });
-const usesReward = P => [...P.steps.map((s, i) => stepMsg(P, i)), ...(P.rules || []).filter(r => r.act === "send" && r.msg !== "same").map(r => r.msg)].map(msgOf).find(m => m.text.includes("{reward}"));
+const usesReward = P => [...P.steps.map((s, i) => stepMsg(P, i)), ...(P.rules || []).filter(r => r.act === "send" && r.msg !== "same").map(r => r.msg)].map(msgOf).find(m => /\{reward(_details)?\}/.test(m.text));
 function planBad(P, reward) {
   if (!P.steps.length) return "Add at least one reminder.";
   const least = REM.over ? Math.min(2, REM.gap) : REM.gap;
@@ -16674,7 +16875,7 @@ function msgModal(id, then) {
   const m = id ? msgOf(id) : { name: "", text: "Hi {first_name}, \n{survey_link}" }; state.msgThen = then || null;
   form(id ? "Edit message" : "New message", `${field("Name", "mmName", m.name, "text", 'maxlength="40" placeholder="Only your team sees this"')}<label class="rh-field"><span class="rh-field__label">Message</span><textarea class="rh-textarea" id="mmText" rows="5" maxlength="900">${esc(m.text)}</textarea></label><div class="atypes" aria-label="Add a detail">${MSG_VARS.map(v => `<button type="button" class="achip" data-mmvar="${v[0]}">${v[1]}</button>`).join("")}</div><div class="mmprev"><span class="rh-label-sm">What a student sees</span><p id="mmPrev"></p></div><p class="rh-label-sm" style="margin:0">${id ? "This changes the message in every plan that uses it. " : ""}“Reply STOP to opt out” is always added. WhatsApp messages need approval by Meta before you can send them.</p>`, `data-mmsave="${id || ""}"`, "Save message", 560); mmDraw();
 }
-const mmDraw = () => { const p = document.getElementById("mmPrev"); if (p) p.textContent = fillMsg(document.getElementById("mmText").value, rewardOf(currentRoute() === "survey-send" ? sendNow().reward : currentRoute() === "builder" ? pushEnt().reward : "") || null); };
+const mmDraw = () => { const p = document.getElementById("mmPrev"), o = currentRoute() === "survey-send" ? sendNow() : currentRoute() === "builder" ? pushEnt() : null; if (p) p.textContent = fillMsg(document.getElementById("mmText").value, o && rewardOf(o.reward), o); };
 const pfSet = (o, path, v) => { const ks = path.split("."), l = ks.pop(); ks.forEach(k => { o = o[k]; }); o[l] = v; };
 
 /* ---- A survey that is being set up ---- */
@@ -16697,7 +16898,7 @@ const __pushEditN = pushEdit;
 pushEdit = function (k, v) { const x = pushEnt(); if (k !== "level" || currentRoute() === "flow-canvas") { __pushEditN(k, v); return; } const from = clone(planOf(x)); __pushEditN(k, v); const p = pushT(); delete p.own; if (v === "custom") { p.own = { name: "Your own plan", rules: [], ...from }; p.own.rules = p.own.rules || []; ownSync(p); } render(); };
 const __schedN = scheduleView; scheduleView = camp => (camp.pushNext || pushOf(camp)).own ? pushPanel(camp) : __schedN(camp);
 const __reviewN = reviewChecks;
-reviewChecks = function () { const g = __reviewN(), c = CAMPAIGNS.find(x => x.id === state.campaign) || CAMPAIGNS[0], t = g.find(x => x[0] === "Goals and timing"), bad = planBad(planOf(c), c.reward || ""); if (t && bad) t[1].push(["fail", bad, "", "builder:schedule"]); if (t && +c.budget && c.audience) { const k = planCost(planOf(c), c.audience, "", askFor(c)), over = c.audience * k.msgs > +c.budget; t[1].push([over ? "warn" : "pass", over ? `These reminders could cost up to ${pay(c.audience * k.msgs)}, which is over the budget of ${money0(+c.budget)}. Reminders stop when it is reached` : `Budget of ${money0(+c.budget)} covers these settings`, "", "builder:schedule"]); } if (t && rewardOf(c.reward)) t[1].push(["pass", `Reward: ${rewardSay(rewardOf(c.reward))}, up to ${money0(rewardMax(rewardOf(c.reward), c.audience))}`, "", "builder:schedule"]); return g; };
+reviewChecks = function () { const g = __reviewN(), c = CAMPAIGNS.find(x => x.id === state.campaign) || CAMPAIGNS[0], t = g.find(x => x[0] === "Goals and timing"), bad = planBad(planOf(c), c.reward || ""); if (t && bad) t[1].push(["fail", bad, "", "builder:schedule"]); if (t && +c.budget && c.audience) { const k = planCost(planOf(c), c.audience, "", askFor(c)), over = c.audience * k.msgs > +c.budget; t[1].push([over ? "warn" : "pass", over ? `These reminders could cost up to ${pay(c.audience * k.msgs)}, which is over the budget of ${money0(+c.budget)}. Reminders stop when it is reached` : `Budget of ${money0(+c.budget)} covers these settings`, "", "builder:schedule"]); } const sd = g.find(x => x[0] === "Survey design"); if (sd && surveyKey() === c.id) { const f = journeyAlerts().filter(a => a.level === "fail"); sd[1].push([f.length ? "fail" : "pass", f.length ? `The message flow has ${plural(f.length, "thing")} to fix. Open Messages and press Check flow` : "Every message step is connected and finishes", "", "builder:flow"]); } const rwBad = rwMsgBad(c.rwMsg, rewardOf(c.reward), c.rwAd); if (t && rwBad) t[1].push(["fail", rwBad, "", "builder:schedule"]); if (t && rewardOf(c.reward)) t[1].push(["pass", `Reward: ${rewardSay(rewardOf(c.reward))}, up to ${money0(rewardMax(rewardOf(c.reward), c.audience))}`, "", "builder:schedule"]); return g; };
 const askFor = c => askOf(libOf(c), c.sl && c.sl.ch);
 costChip = c => c.audience ? costHtml(planCost(planOf(c), c.audience, c.reward, askFor(c))) : costNone();
 /* one-off messages: the same two figures, from the paths and follow-ups */
@@ -16709,8 +16910,8 @@ cxCostChip = function (s) {
   const lo = x => x.l.reduce((t, r) => t + r[2], 0), up = x => x.l.reduce((t, r) => t + r[1], 0), top = sets.slice().sort((a, b) => up(b) - up(a))[0], low = sets.slice().sort((a, b) => lo(a) - lo(b))[0], r = rewardOf(s.reward), each = r && r.type === "each" ? r.value : 0;
   return costHtml({ n, least: low.l.filter(x => x[2]).length, most: top.l.length, lines: top.l, min: lo(low), max: up(top) + each, r, each, prize: rewardMax(r, n), tmin: sets.reduce((t, x) => t + roots(x.p).reduce((a, m) => a + cxStats(s, x.p, m).reach * hi(m)[0], 0), 0), tmax: cxCost(s).max + rewardMax(r, n) });
 };
-const cxRewardPick = s => `<label class="rh-field"><span class="rh-field__label">Reward to mention</span><select class="rh-select" data-cxreward><option value="">None</option>${REWARDS.filter(r => !r.gone).map(r => `<option value="${r.id}" ${s.reward === r.id ? "selected" : ""}>${money0(r.value)} ${esc(r.name)}</option>`).join("")}</select><span class="rh-field__help">Add {reward} to the message to show it.</span></label>`;
-const cxRewardVal = () => { const s = SENDS.find(x => x.id === state.campaign), r = s && rewardOf(s.reward); return r ? { reward: rewardSay(r) } : {}; };
+const cxRewardPick = s => `<label class="rh-field"><span class="rh-field__label">Reward to mention</span><select class="rh-select" data-cxreward><option value="">None</option>${REWARDS.filter(r => !r.gone).map(r => `<option value="${r.id}" ${s.reward === r.id ? "selected" : ""}>${money0(r.value)} ${esc(r.name)}</option>`).join("")}</select><span class="rh-field__help">${rewardOf(s.reward) ? `Add {reward_details} to the message. It says: “${esc(rwLine(rewardOf(s.reward)))}”` : "Pick one, then add {reward_details} to the message."}</span></label>`;
+const cxRewardVal = () => { const s = SENDS.find(x => x.id === state.campaign), r = s && rewardOf(s.reward); return r ? { reward: rewardSay(r), reward_details: rwLine(r) } : {}; };
 /* the reward shows on the student's profile */
 const __activeN = activeCard;
 activeCard = function (g) { const rows = ledger().filter(x => x.g.key === g.key); return __activeN(g).replace('<button type="button" class="linkbtn" data-tab="grad:everything">', rows.map(x => `<p class="rh-label-sm" style="margin:0">Reward: ${esc(rewardSay(x.r).replace(/^a /, ""))}, ${x.given ? "given" : "waiting to be sent"}. <button type="button" class="linkbtn" data-outgo="rewards">See rewards</button></p>`).join("") + '<button type="button" class="linkbtn" data-tab="grad:everything">'); };
@@ -16719,15 +16920,16 @@ document.addEventListener("click", e => {
   const t = s => e.target.closest && e.target.closest(s), stop = () => { e.preventDefault(); e.stopPropagation(); }; let el;
   if (t("[data-costopen]")) { stop(); if (COST) costModal(COST); return; }
   if ((el = t("[data-mmvar]"))) { stop(); const a = document.getElementById("mmText"); a.setRangeText(`{${el.dataset.mmvar}}`, a.selectionStart, a.selectionEnd, "end"); a.focus(); mmDraw(); return; }
-  if ((el = t("[data-mmsave]"))) { stop(); const n = val("mmName"), x = val("mmText"), bad = !n ? "Give the message a name" : !x.includes("{survey_link}") ? "Add the survey link" : (x.match(/\{[^}]*\}/g) || []).find(k => !MSG_VARS.some(v => `{${v[0]}}` === k)); if (bad) { toast(bad.startsWith("{") ? `${bad} is not a detail we can fill in` : bad, "error"); return; } let m = el.dataset.mmsave && RM.find(k => k.id === el.dataset.mmsave); if (m) Object.assign(m, { name: n, text: x }); else { m = { id: "m" + riseNow().toString(36) + RM.length, name: n, text: x }; RM.push(m); } keepIt(MSG_KEY, RM); const th = state.msgThen; if (th) { pfSet(PLN[th[0]].get(), th[1], m.id); PLN[th[0]].touch(); } closeModal(); render(); toast("Message saved. Nothing was sent."); return; }
+  if ((el = t("[data-mmsave]"))) { stop(); const n = val("mmName"), x = val("mmText"), bad = !n ? "Give the message a name" : !x.includes("{survey_link}") ? "Add the survey link" : (x.match(/\{[^}]*\}/g) || []).find(k => k !== "{reward}" && !MSG_VARS.some(v => `{${v[0]}}` === k)); if (bad) { toast(bad.startsWith("{") ? `${bad} is not a detail we can fill in` : bad, "error"); return; } let m = el.dataset.mmsave && RM.find(k => k.id === el.dataset.mmsave); if (m) Object.assign(m, { name: n, text: x }); else { m = { id: "m" + riseNow().toString(36) + RM.length, name: n, text: x }; RM.push(m); } keepIt(MSG_KEY, RM); const th = state.msgThen; if (th) { pfSet(PLN[th[0]].get(), th[1], m.id); PLN[th[0]].touch(); } closeModal(); render(); toast("Message saved. Nothing was sent."); return; }
   if ((el = t("[data-rwedit]"))) { stop(); rewardModal(el.dataset.rwedit, el.dataset.rwfor, el.dataset.rwas); return; }
-  if ((el = t("[data-rwkind]"))) { stop(); const [attr, k] = el.dataset.rwkind.split(":"), o = rwTarget(attr), hit = REWARDS.find(x => !x.gone && x.type === k); if (k && !hit) { rewardModal("", attr, k); return; } if ((rewardOf(o.reward) || { type: "" }).type !== k) { o.reward = k ? hit.id : ""; o.rwMsg = ""; if (attr === "data-crw") { if (o.status !== "draft") { o.status = "draft"; toast("Moved back to draft, because the reward changed. Send it for review again."); } draftsKeep(); } } render(); document.querySelector(`[data-rwkind="${attr}:${k}"]`)?.focus({ preventScroll: true }); return; }
+  if ((el = t("[data-rwkind]"))) { stop(); const [attr, k] = el.dataset.rwkind.split(":"), o = rwTarget(attr), hit = REWARDS.find(x => !x.gone && x.type === k); if (k && !hit) { rewardModal("", attr, k); return; } if ((rewardOf(o.reward) || { type: "" }).type !== k) { o.reward = k ? hit.id : ""; o.rwMsg = o.rwAd = ""; if (attr === "data-crw") { if (o.status !== "draft") { o.status = "draft"; toast("Moved back to draft, because the reward changed. Send it for review again."); } draftsKeep(); } } render(); document.querySelector(`[data-rwkind="${attr}:${k}"]`)?.focus({ preventScroll: true }); return; }
   if ((el = t("[data-rwmsgx]"))) { stop(); rwTarget(el.dataset.rwmsgx).rwMsg = ""; render(); document.getElementById("rwMsg")?.focus({ preventScroll: true }); return; }
-  if ((el = t("[data-rwvar]"))) { stop(); const a = document.getElementById("rwMsg"); a.setRangeText(`{${el.dataset.rwvar}}`, a.selectionStart, a.selectionEnd, "end"); a.focus(); a.dispatchEvent(new Event("input", { bubbles: true })); return; }
+  if ((el = t("[data-rwadx]"))) { stop(); const o = rwTarget(el.dataset.rwadx); o.rwAd = ""; rwTouched(el.dataset.rwadx, o); render(); document.getElementById("rwAd")?.focus({ preventScroll: true }); return; }
+  if ((el = t("[data-rwvar]"))) { stop(); const a = document.getElementById(el.dataset.rwinto); a.setRangeText(`{${el.dataset.rwvar}}`, a.selectionStart, a.selectionEnd, "end"); a.focus(); a.dispatchEvent(new Event("input", { bubbles: true })); return; }
   if ((el = t("[data-repgo]"))) { stop(); state.campaign = el.dataset.repgo; state.tabs.rep = "rewards"; go("campaign-report"); return; }
   if ((el = t("[data-rwtype]"))) { stop(); document.querySelectorAll("[data-rwtype]").forEach(b => b.setAttribute("aria-checked", b === el)); const draw = el.dataset.rwtype === "draw", a = document.getElementById("rwN"), b = document.getElementById("rwNR"); document.querySelector('label[for="rwN"]').textContent = draw ? "Number of winners" : "How many graduates get one"; b.max = draw ? 50 : 500; if (draw && +a.value > 50) a.value = 5; b.value = a.value; rwSum(); return; }
   if ((el = t("[data-rwsave]"))) { stop(); const type = document.querySelector('[data-rwtype][aria-checked="true"]').dataset.rwtype, brand = val("rwBrand"), name = brand || val("rwName"), value = +val("rwVal"), n = Math.round(+val("rwN")), bad = !name ? "Say what the reward is" : !(value > 0 && value <= 1000) ? "The value must be from £1 to £1,000" : !(n >= 1) ? type === "draw" ? "Add the number of winners" : "Say how many graduates get one" : ""; if (bad) { toast(bad, "error"); return; }
-    const x = { name, brand, type, value, by: document.querySelector('[name="rwBy"]:checked').value, how: val("rwHow"), terms: val("rwTerms"), limit: type === "each" ? n : 0, winners: type === "draw" ? n : 0 }; if (!x.terms || x.terms === rwTerms(rewardOf(el.dataset.rwsave) || x)) x.terms = rwTerms(x); let r = rewardOf(el.dataset.rwsave); if (r) { if (CAMPAIGNS.some(c => c.reward === r.id && ["live", "paused"].includes(c.status)) && (r.type !== type || value < r.value || (type === "each" ? (n || 1e9) < (r.limit || 1e9) : n < r.winners))) { toast("Students have already been offered this. You can improve it, but not reduce it.", "error"); return; } Object.assign(r, x); } else { r = { id: "r" + riseNow().toString(36) + REWARDS.length, ...x }; REWARDS.push(r); if (state.rwFor) Object.assign(rwTarget(state.rwFor), { reward: r.id, rwMsg: "" }); } keepIt(RW_KEY, REWARDS); auditAdd("system", "saved", "Reward", rewardSay(r)); closeModal(); render(); toast("Reward saved. Nothing was sent."); return; }
+    const x = { name, brand, type, value, by: document.querySelector('[name="rwBy"]:checked').value, how: val("rwHow"), terms: val("rwTerms"), limit: type === "each" ? n : 0, winners: type === "draw" ? n : 0 }; const ad = val("rwAdM"), adBad = rwAdBad(ad) || rwAdOff(ad, x); if (adBad) { toast(adBad, "error"); document.getElementById("rwAdM").focus(); return; } x.ad = ad === rwAdDefault(x) ? "" : ad; if (!x.terms || x.terms === rwTerms(rewardOf(el.dataset.rwsave) || x)) x.terms = rwTerms(x); let r = rewardOf(el.dataset.rwsave); if (r) { if (CAMPAIGNS.some(c => c.reward === r.id && ["live", "paused"].includes(c.status)) && (r.type !== type || value < r.value || (type === "each" ? (n || 1e9) < (r.limit || 1e9) : n < r.winners))) { toast("Students have already been offered this. You can improve it, but not reduce it.", "error"); return; } if ((r.ad || "") !== x.ad) CAMPAIGNS.forEach(c => { if (c.reward === r.id && c.status !== "draft" && !c.rwAd) c.rwAd = rwAdText(r); }); Object.assign(r, x); } else { r = { id: "r" + riseNow().toString(36) + REWARDS.length, ...x }; REWARDS.push(r); if (state.rwFor) Object.assign(rwTarget(state.rwFor), { reward: r.id, rwMsg: "", rwAd: "" }); } keepIt(RW_KEY, REWARDS); auditAdd("system", "saved", "Reward", rewardSay(r)); closeModal(); render(); toast("Reward saved. Nothing was sent."); return; }
   if ((el = t("[data-rwdel]"))) { stop(); const r = rewardOf(el.dataset.rwdel); if (CAMPAIGNS.some(c => c.reward === r.id)) { toast("A survey offers this reward, so it cannot be removed", "error"); return; } r.gone = true; keepIt(RW_KEY, REWARDS); render(); toast("Reward removed"); return; }
   if ((el = t("[data-rwshow]"))) { stop(); state.rwShow = el.dataset.rwshow; state.rwAll = false; render(); return; }
   if (t("[data-rwmore]")) { stop(); state.rwAll = !state.rwAll; render(); return; }
@@ -16737,8 +16939,8 @@ document.addEventListener("click", e => {
   if (t("[data-rwallok]")) { stop(); const l = ledgerNow().filter(x => !x.given); l.forEach(x => give(x, true)); keepIt(GIVEN_KEY, GIVEN); auditAdd("system", "marked as given", "Rewards", plural(l.length, "student")); closeModal(); render(); toast(`${plural(l.length, "reward")} marked as given`); return; }
   if (t("[data-rwcsv]")) { stop(); const f = state.rwShow || "due", l = ledgerNow().filter(x => f === "all" || (f === "given") === !!x.given); csvSave("rewards.csv", [["Student ID", "Name", "Email", "Survey", "Reward", "Worth", "How", "Given"], ...l.map(x => [x.g.sid, x.g.name, CR.acc(x.g).personal || x.g.email, x.c.name, x.r.name, x.r.value, x.r.how, x.given ? x.given.at : ""])]); auditAdd("export", "exported", "Rewards", plural(l.length, "row")); return; }
   if ((el = t("[data-rwdraw]"))) { stop(); const c = CAMPAIGNS.find(x => x.id === el.dataset.rwdraw), r = rewardOf(c.reward), all = POOL.filter(g => g.completion === 100); if (c.status !== "completed") return; for (let i = 0; i < r.winners && all.length; i++) { const u = crypto.getRandomValues(new Uint32Array(1))[0]; GIVEN[c.id + ":" + all.splice(u % all.length, 1)[0].key] = { won: true, at: "" }; } keepIt(GIVEN_KEY, GIVEN); auditAdd("system", "picked winners for", "Prize draw", c.name); render(); toast("Winners picked at random"); return; }
-  if ((el = t("[data-srw]"))) { stop(); Object.assign(sendNow(), { reward: el.dataset.srw, rwMsg: "" }); render(); document.querySelector(`[data-srw="${el.dataset.srw}"]`)?.focus({ preventScroll: true }); return; }
-  if ((el = t("[data-crw]"))) { stop(); const x = pushEnt(); x.reward = el.dataset.crw; x.rwMsg = ""; if (x.status !== "draft") { x.status = "draft"; toast("Moved back to draft, because the reward changed. Send it for review again."); } render(); document.querySelector(`[data-crw="${el.dataset.crw}"]`)?.focus({ preventScroll: true }); return; }
+  if ((el = t("[data-srw]"))) { stop(); Object.assign(sendNow(), { reward: el.dataset.srw, rwMsg: "", rwAd: "" }); render(); document.querySelector(`[data-srw="${el.dataset.srw}"]`)?.focus({ preventScroll: true }); return; }
+  if ((el = t("[data-crw]"))) { stop(); const x = pushEnt(); x.reward = el.dataset.crw; x.rwMsg = x.rwAd = ""; if (x.status !== "draft") { x.status = "draft"; toast("Moved back to draft, because the reward changed. Send it for review again."); } render(); document.querySelector(`[data-crw="${el.dataset.crw}"]`)?.focus({ preventScroll: true }); return; }
   if ((el = t("[data-slhand]"))) { stop(); const k = el.dataset.slhand; if (k === "send") { const w = sendNow(), p = clone(sendPlan(w) === "own" ? w.own : remPlan(sendPlan(w))); w.sl.hand = true; w.own = { ...p, name: "Your own schedule", rules: p.rules || [] }; w.push = "own"; state.sendTab = "rem"; } else { const x = pushEnt(); x.sl.hand = true; draftsKeep(); } render(); document.querySelector("[data-slback], .pushopt")?.focus({ preventScroll: true }); return; }
   if (t("[data-slback]")) { stop(); if (currentRoute() === "survey-send") { const w = state.send18; w.sl.hand = false; w.push = "own"; } else { const x = pushEnt(); x.sl.hand = false; slSync(x); } render(); document.querySelector("[data-sl]")?.focus({ preventScroll: true }); return; }
   if ((el = t("[data-slreset]"))) { stop(); const o = el.dataset.slreset === "send" ? sendNow() : pushEnt(), d = slNew(); Object.assign(o.sl, { gap: d.gap, max: d.max }); if (el.dataset.slreset === "draft") slSync(o); render(); document.querySelector("[data-sl]")?.focus({ preventScroll: true }); return; }
@@ -16759,6 +16961,7 @@ document.addEventListener("input", e => { if (e.target.id === "mmText") mmDraw()
 document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.rwsl; if (!k) return; const o = document.getElementById(k); if (+e.target.value > +o.max && o.type === "range") o.max = e.target.value; o.value = e.target.value; rwSum(); });
 const BUD_KEY = "risehe-budget-v1", BUD = kept(BUD_KEY, {});
 { const c = CAMPAIGNS.find(x => x.id === "c25"); if (c) Object.assign(c, { budget: BUD.c25 || 400, spent: 332, weeks: 8 }); }
+function rwTouched(attr, o) { if (attr !== "data-crw") return; if (o.status !== "draft") { o.status = "draft"; toast("Moved back to draft, because the reward message changed. Send it for review again."); } draftsKeep(); }
 function slSync(x) { const p = pushT(); p.level = "custom"; p.own = slPlan(x.sl); p.set = true; ownSync(p); draftsKeep(); }
 function slPatch(key) {
   const T = slOf(key), t = slSay(T), out = { ...t, name: esc(T.P.name), bud: +T.o.budget ? money0(+T.o.budget) : "No limit", msgs: `1 to ${T.cost.most}` };
@@ -16770,7 +16973,12 @@ document.addEventListener("input", e => {
   const el = e.target, d = el.dataset || {};
   if (d.sl) { const [key, k] = d.sl.split(":"), o = key === "send" ? sendNow() : pushEnt(); o.sl[k] = +el.value; if (key === "draft") slSync(o); slPatch(key); }
   if (d.slbud) { const o = d.slbud === "send" ? sendNow() : pushEnt(); o.budget = Math.max(0, Math.round(+el.value)) || ""; if (d.slbud === "draft") draftsKeep(); slPatch(d.slbud); }
-  if (d.rwmsg) { const o = rwTarget(d.rwmsg); o.rwMsg = el.value; if (d.rwmsg === "data-crw") draftsKeep(); const p = document.getElementById("rwPrev"); if (p) p.textContent = rwFill(el.value, rewardOf(o.reward)); }
+  if (el.id === "rwAdM" || el.id === "rwName") rwAdMDraw();
+  if (d.rwmsg || d.rwad) {
+    const at = d.rwmsg || d.rwad, o = rwTarget(at), r = rewardOf(o.reward), put = (id, v) => { const x = document.getElementById(id); if (x) x.textContent = v; };
+    if (d.rwad) { o.rwAd = el.value.trim() === rwAdText(r) ? "" : el.value; const why = rwAdBad(el.value) || rwAdOff(rwAdText(r, o), r); put("rwAdPrev", rwLine(r, o)); put("rwAdWarn", why); document.getElementById("rwAdWarn").hidden = !why; } else o.rwMsg = el.value;
+    put("rwPrev", rwFill(o.rwMsg || rwDefault(), r, o)); rwTouched(at, o);
+  }
 });
 document.addEventListener("change", e => {
   const el = e.target, d = el.dataset || {}, focus = s => document.querySelector(s)?.focus({ preventScroll: true }), back = s => { render(); focus(s); }, of = k => k === "send" ? sendNow() : pushEnt();
@@ -17127,9 +17335,45 @@ html body .app > #cmpanel:not([hidden]) { animation: gpDock .28s cubic-bezier(.3
 .jcanvas.rh-canvas { display: block; height: calc(100dvh - 248px); min-height: 480px; overflow: auto; align-items: stretch; }
 .jcanvas--plain { background-image: none; }
 .jsizer { min-height: 100%; }
-.jinner { display: flex; flex-direction: column; align-items: center; width: 760px; margin: 0 auto; padding: 28px 0 96px; transform-origin: top center; }
-.jgap { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 36px; }
-.jslot { width: 22px; height: 22px; border-radius: var(--radius-full); border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted-foreground); cursor: pointer; font: 500 14px/1 var(--font-mono); }
+.jinner { position: relative; display: flex; flex-direction: column; align-items: center; padding: 28px 0 96px; transform-origin: top left; }
+.jsizer { margin: 0 auto; }
+.jlines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.jl { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+.jl__hit { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; cursor: pointer; }
+.jlg.is-own .jl { stroke: var(--link); stroke-width: 2; }
+.jlg:hover .jl, .jlg.is-on .jl, .jl--new { stroke: var(--link); stroke-width: 2.5; }
+.jlg.is-loop .jl { stroke: var(--warning-ink); stroke-dasharray: 6 4; }
+.jl--new { stroke-dasharray: 6 4; }
+.jinner .jnode, .jinner .rh-branch__label { position: relative; z-index: 1; }
+.jnode.is-off .rh-node__head { flex-wrap: wrap; }
+.jnode.is-off .rh-node__title { color: var(--muted-foreground); }
+.jnode.is-from { box-shadow: 0 0 0 2px var(--link); }
+.jnode.is-aim, .is-linking .jinner .jnode:not(.is-from):not(.rh-node--trigger):is(:hover, :focus-visible) { box-shadow: 0 0 0 3px var(--link); }
+.is-jline, .is-jline * { cursor: crosshair !important; user-select: none; }
+.jport { position: relative; z-index: 2; width: 24px; height: 24px; margin: -12px 0 -4px; padding: 0; border: 0; background: none; cursor: crosshair; touch-action: none; }
+.jport::before { content: ""; position: absolute; inset: 6px; border-radius: var(--radius-full); border: 2px solid var(--link); background: var(--surface); transition: inset .12s; }
+.jport:hover::before, .jport:focus-visible::before { inset: 3px; background: var(--link); }
+.jcut { position: absolute; z-index: 3; transform: translate(-50%, -50%); white-space: nowrap; }
+.jcut[hidden] { display: none; }
+.jhint { position: absolute; top: 52px; left: 50%; z-index: 4; transform: translateX(-50%); width: max-content; max-width: calc(100% - 20px); padding: 8px 14px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--link); font-size: 13px; }
+.jloose { align-self: stretch; margin: 24px 24px 0; padding: 12px; border: 1px dashed var(--border-strong); border-radius: var(--radius-xl); text-align: center; }
+.jloose__row { display: flex; justify-content: center; align-items: flex-start; gap: 16px; padding-top: 24px; }
+.jverdict { display: grid; gap: 2px; padding: 12px 14px; border-radius: var(--radius-lg); background: var(--surface-muted); border-left: 4px solid var(--warning-ink); font-size: 13px; }
+.jverdict b { font-size: 16px; }
+.jverdict.is-ok { border-left-color: var(--teal); }
+.jchk { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--foreground); font: 400 13px/18px var(--font-sans); text-align: left; cursor: pointer; }
+.jchk:hover { border-color: var(--link); }
+.jchk > :first-child { display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--radius-full); background: var(--surface-muted); font-weight: 600; }
+.jchk.is-fail > :first-child { background: var(--warning-ink); color: var(--surface); }
+.jgood { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+.jgood span { display: inline-block; width: 22px; color: var(--teal); font-weight: 600; }
+.jways summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.jway { display: grid; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px; line-height: 16px; }
+.jway:last-child { border-bottom: 0; }
+.jway span { color: var(--muted-foreground); }
+.jgap { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 64px; pointer-events: none; }
+.jgap > * { pointer-events: auto; }
+.jslot { position: relative; z-index: 2; width: 22px; height: 22px; border-radius: var(--radius-full); border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted-foreground); cursor: pointer; font: 500 14px/1 var(--font-mono); }
 .jslot:hover, .jslot.is-armed { border-color: var(--link); color: var(--link); }
 body.is-jdrag .jslot { box-shadow: 0 0 0 3px var(--ring); }
 .jslot.is-over { width: 240px; height: 64px; border-radius: var(--radius-xl); border-style: dashed; background: var(--primary-soft); }
@@ -17139,8 +17383,9 @@ body.is-jdrag .jslot { box-shadow: 0 0 0 3px var(--ring); }
 .jnode { cursor: pointer; text-align: left; }
 .jnode--todo { border-style: dashed; }
 .jnode.is-onpath { box-shadow: 0 0 0 2px var(--teal); }
-.jbranches { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; width: 100%; padding-top: 8px; }
-.jpath { max-width: 230px; margin: 0 0 8px; text-align: center; font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+.jbranches { display: flex; gap: 16px; justify-content: center; padding-top: 32px; }
+.jbranches > .rh-branch { flex: none; min-width: 280px; }
+.rh-branch > .jpath { position: relative; z-index: 1; padding: 0 0 6px; border: 0; background: var(--background); max-width: 230px; margin: 0 0 8px; text-align: center; font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
 .jzoom { position: absolute; top: 10px; right: 10px; z-index: 3; display: flex; gap: 4px; align-items: center; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
 .jzoom button { border: 0; background: none; font: inherit; font-size: 13px; padding: 4px 8px; border-radius: 7px; cursor: pointer; color: inherit; }
 .jzoom button:hover { background: var(--surface-muted); }

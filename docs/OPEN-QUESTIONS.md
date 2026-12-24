@@ -198,7 +198,8 @@ Recorded in `docs/DECISIONS.md`. Left here so they are not asked again.
 - [ ] Should low life satisfaction have its own flag? It used to make a light red. Now it only shows on the profile.
 - [ ] Is it right that use of skills decides alone for self-employed graduates and volunteers, who are not asked the progression question?
 - [ ] Default surveys: the check-in was described as about 15 questions and the short one as 7 or 8. The bank holds 48 and 8, though nobody is asked all 48. Which questions should go?
-- [ ] Can the reward message be edited freely, including its numbers, and which details must it contain?
+- [x] Can the reward message be edited freely, including its numbers? Yes. The university writes the reward line, and we warn if typed numbers do not match the reward (24 Dec 2026).
+- [ ] Which details must a reward message contain by law or university policy?
 - [ ] Who supplies vouchers (Amazon, One4all, other), and how would RISE HE bill for them?
 - [ ] Does the budget include reward money? The portal keeps them apart.
 - [ ] Partner model: is teaching institution enough, or does a partner need its own login and view? What should it be called?
